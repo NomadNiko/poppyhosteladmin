@@ -60,7 +60,8 @@ h3 + .text { margin-top: 1rem; }
 
 .booking cb-immersive-experience { display: block; }
 .hero-side { width: 20.25rem; max-width: 100%; }
-.hero-side cb-property-date-picker { display: block; margin-top: 1.25rem; }
+.hero-side h3 { margin-top: 1.25rem; font-size: 1.375rem; }
+.hero-side cb-property-date-picker { display: block; margin-top: .625rem; }
 
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; text-align: center; }
 .badge { display: flex; align-items: center; justify-content: center; width: 6rem; height: 6rem; margin: 0 auto 2rem; border: 1px solid var(--line); border-radius: 1rem; background: #f5f7ff; }
