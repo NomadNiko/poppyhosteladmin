@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-const { photos, label, wide = false } = Astro.props;
+// focus: how far down a tall photo to centre the crop.
+const { photos, label, wide = false, focus = '35%' } = Astro.props;
 const shown = photos.filter((p) => p.image);
 // Flyers and panoramas are shown whole, over a blurred copy of themselves; ordinary photos fill the frame.
 const isBanner = (image) => image.width / image.height > 1.9;
 ---
 {shown.length > 0 && (
-  <div class:list={['carousel', { wide }]} role="group" aria-roledescription="carousel" aria-label={label}>
+  <div class:list={['carousel', { wide }]} style={`--focus: ${focus}`} role="group" aria-roledescription="carousel" aria-label={label}>
     <div class="frame">
       <ul class="slides" tabindex="0" aria-label={label}>
         {shown.map((p, i) => (

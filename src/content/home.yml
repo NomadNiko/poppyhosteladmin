@@ -76,6 +76,26 @@ accommodation:
       text: Excepteur sint occaecat cupidatat non proident.
       buttonLabel: Select
       buttonUrl: "#"
+bar:
+  eyebrow: Open 10:00 to 01:00
+  title: Poppy Bar
+  text: |-
+    Connected to the hostel, Poppy Bar is the biggest karaoke bar in Pai and the place to meet everyone. Sing, play pool or sink into the sofas after a heavy night out.
+
+    Try our Easy as Pai shot, made with blue curaçao, SangSom, orange juice and Red Bull, and take a shot for your country on the scoreboard.
+  buttons:
+    - label: See this week's events
+      url: "#events"
+      color: pink
+  photos:
+    - image: ../assets/site/bar-counter.jpg
+      alt: Smiling guests with drinks at the bar under woven lamps
+    - image: ../assets/site/bar-karaoke-singer.jpg
+      alt: Guests singing karaoke under colourful lights
+    - image: ../assets/site/bar-pool-table.jpg
+      alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
+    - image: ../assets/site/bar-karaoke-crowd.jpg
+      alt: Two people singing karaoke above a crowd in pink and green light
 events:
   eyebrow: Every week at Poppy
   title: EVENTS

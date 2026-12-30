@@ -82,6 +82,25 @@ content:
               - { name: text, label: Text, type: text }
               - { name: buttonLabel, label: Button label, type: string }
               - { name: buttonUrl, label: Button link, type: string }
+      - name: bar
+        label: Bar
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - name: buttons
+            label: Buttons
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
+          - name: photos
+            label: Carousel photos
+            type: object
+            list: { collapsible: { summary: '{alt}' } }
+            fields:
+              - { name: image, label: Photo, type: image, options: { media: site } }
+              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: events
         label: Events
         type: object

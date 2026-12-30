@@ -94,7 +94,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .slides::-webkit-scrollbar { display: none; }
 .slides:focus-visible { outline: 3px solid var(--indigo); outline-offset: -3px; border-radius: 1rem; }
 .slides li { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
-.slides img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+.slides img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus); }
 .slides img.whole { object-fit: contain; object-position: center; }
 .slides li { position: relative; overflow: hidden; }
 .slides img { position: relative; }
@@ -107,6 +107,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .dots button { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: radial-gradient(circle, #b4bbd6 .3rem, transparent .35rem); cursor: pointer; }
 .dots button[aria-current] { background-image: radial-gradient(circle, var(--indigo) .35rem, transparent .4rem); }
 
+.bar { grid-template-columns: calc(40% - 2rem) calc(60% - 2rem); }
 .tubing { align-items: start; }
 .tubing .price { margin: .5rem 0 .75rem; }
 .details { margin-top: 1.5rem; }
@@ -157,7 +158,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   h3 + .text { margin-top: .75rem; }
   .price { margin: .75rem 0 .65625rem; font-size: 3rem; }
   .buttons { margin-top: 1.6875rem; justify-content: center; }
-  .split, .features, .rooms { grid-template-columns: minmax(0, 1fr); }
+  .split, .bar, .features, .rooms { grid-template-columns: minmax(0, 1fr); }
   .split { gap: 3rem; text-align: center; }
   .photo { height: 19.375rem; margin-inline: auto; }
   .features { gap: 3rem; }

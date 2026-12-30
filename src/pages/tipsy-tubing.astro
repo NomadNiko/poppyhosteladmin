@@ -45,7 +45,7 @@ const { data } = (await getEntry('tubing', 'tipsy-tubing'))!;
 
   {data.photos.length > 0 && (
     <section class="wrap" aria-label="Photos">
-      <Carousel photos={data.photos} label="Tipsy Tubing photos" wide />
+      <Carousel photos={data.photos} label="Tipsy Tubing photos" focus="65%" wide />
     </section>
   )}
 
