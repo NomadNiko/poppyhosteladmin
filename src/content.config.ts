@@ -48,7 +48,7 @@ const home = defineCollection({
           text,
         }),
       ),
-      tubing: z.object({ eyebrow: text, title: text, text, buttons, image: photo, imageAlt: text }),
+      tubing: z.object({ eyebrow: text, title: text, text, buttons, photos: list(z.object({ image: photo, alt: text })) }),
       accommodation: z.object({
         eyebrow: text,
         title: text,
@@ -83,6 +83,23 @@ const hostel = defineCollection({
     }),
 })
 
+const tubing = defineCollection({
+  loader: glob({ base: './src/content', pattern: 'tipsy-tubing.yml' }),
+  schema: z.object({
+    title: text,
+    description: text,
+    intro: text,
+    ticketTitle: text,
+    price: text,
+    details: list(z.object({ label: text, text })),
+    extrasTitle: text,
+    extrasText: text,
+    extras: list(z.object({ name: text, price: text })),
+    recommendTitle: text,
+    recommendText: text,
+  }),
+})
+
 const thankYou = defineCollection({
   loader: glob({ base: './src/content', pattern: 'thank-you.yml' }),
   schema: ({ image }) =>
@@ -95,4 +112,4 @@ const thankYou = defineCollection({
     }),
 })
 
-export const collections = { blog, home, hostel, thankYou }
+export const collections = { blog, home, hostel, tubing, thankYou }

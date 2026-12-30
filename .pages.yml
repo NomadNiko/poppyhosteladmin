@@ -58,8 +58,13 @@ content:
             type: object
             list: { collapsible: { summary: '{label}' } }
             fields: *buttons
-          - { name: image, label: Photo, type: image, options: { media: site } }
-          - { name: imageAlt, label: Photo description, type: string }
+          - name: photos
+            label: Carousel photos (also on the Tipsy Tubing page)
+            type: object
+            list: { collapsible: { summary: '{alt}' } }
+            fields:
+              - { name: image, label: Photo, type: image, options: { media: site } }
+              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: accommodation
         label: Accommodation
         type: object
@@ -121,6 +126,34 @@ content:
           - { name: items, label: Items, type: string, list: true }
       - { name: rulesTitle, label: Rules title, type: string }
       - { name: body, label: Rules, type: rich-text, options: { media: false } }
+      - { name: description, label: Description for search results, type: text }
+  - name: tipsy-tubing
+    label: Tipsy Tubing page
+    type: file
+    path: src/content/tipsy-tubing.yml
+    fields:
+      - { name: title, label: Big heading, type: string, description: 'To change the photos, go to Home page, then Tipsy Tubing.' }
+      - { name: ticketTitle, label: Ticket title, type: string }
+      - { name: price, label: Ticket price, type: string }
+      - { name: intro, label: Text, type: text }
+      - name: details
+        label: Ticket details
+        type: object
+        list: { collapsible: { summary: '{label}: {text}' } }
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: text, label: Text, type: string }
+      - { name: extrasTitle, label: Extras title, type: string }
+      - { name: extrasText, label: Extras text, type: text }
+      - name: extras
+        label: Extras
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{name}: {price}' } }
+        fields:
+          - { name: name, label: Extra, type: string }
+          - { name: price, label: Price, type: string }
+      - { name: recommendTitle, label: Recommendation title, type: string }
+      - { name: recommendText, label: Recommendation, type: text }
       - { name: description, label: Description for search results, type: text }
   - name: thank-you
     label: Thank you page

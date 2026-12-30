@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
+import Carousel from '../components/Carousel.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Text from '../components/Text.astro';
@@ -60,7 +61,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
 
   <section class="band">
     <div class="wrap split photo-first">
-      <Photo src={tubing.image} alt={tubing.imageAlt} />
+      <Carousel photos={tubing.photos} label="Tipsy Tubing photos" />
       <div>
         {tubing.eyebrow && <p class="eyebrow">{tubing.eyebrow}</p>}
         <h2>{tubing.title}</h2>

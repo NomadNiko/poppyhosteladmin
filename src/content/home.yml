@@ -40,7 +40,7 @@ features:
     title: Sed do eiusmod tempor
     text: Mi odio aliquet ata enim elementum ac nec feugiat cubilia mus metus.
 tubing:
-  eyebrow: Turpis Odio Lorem
+  eyebrow: ""
   title: Tipsy Tubing with Poppy
   text: >-
     Join us every Tuesday and Friday for the 'OG' Tipsy Tubing event. Grab your
@@ -48,11 +48,14 @@ tubing:
 
     We also offer extra packages including drinks and Tubing must haves
   buttons:
-    - label: Aliquam dolor
-      url: "#"
+    - label: Tubing info and prices
+      url: /tipsy-tubing/
       color: green
-  image: ../assets/site/pod-dorm.jpg
-  imageAlt: Sleeping-pod bunk beds in a dorm room
+  photos:
+    - image: ../assets/site/tipsy-tubing-flyer.jpg
+      alt: Tipsy Tubing with Poppy Hostel flyer with ticket and extras prices
+    - image: ../assets/site/tubing-river-dog.jpg
+      alt: Guests floating down the river on tubes, one with a dog on his tube
 accommodation:
   eyebrow: Urna Laoreet Nulla
   title: ACCOMMODATION

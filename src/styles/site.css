@@ -85,6 +85,38 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .gallery li:first-child { grid-area: span 2 / span 2; aspect-ratio: auto; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 
+.carousel { min-width: 0; }
+.carousel .frame { position: relative; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 1rem; background: var(--ink); overflow: hidden; }
+.carousel.wide .frame { aspect-ratio: 16 / 9; }
+.slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slides:focus-visible { outline: 3px solid var(--indigo); outline-offset: -3px; border-radius: 1rem; }
+.slides li { flex: 0 0 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.slides img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
+.slides img.whole { object-fit: contain; object-position: center; }
+.slides li { position: relative; overflow: hidden; }
+.slides img { position: relative; }
+.slides img.backdrop { position: absolute; inset: 0; filter: blur(1.25rem) brightness(.8); transform: scale(1.2); }
+.controls { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .75rem; }
+.arrow { width: 2.75rem; height: 2.75rem; padding-bottom: .25rem; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--indigo); font: 700 1.75rem/1 Inter, sans-serif; cursor: pointer; }
+.arrow:hover { border-color: var(--indigo); }
+.arrow:focus-visible, .dots button:focus-visible { outline: 3px solid var(--indigo); }
+.dots { display: flex; flex-wrap: wrap; justify-content: center; }
+.dots button { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: radial-gradient(circle, #b4bbd6 .3rem, transparent .35rem); cursor: pointer; }
+.dots button[aria-current] { background-image: radial-gradient(circle, var(--indigo) .35rem, transparent .4rem); }
+
+.tubing { align-items: start; }
+.tubing .price { margin: .5rem 0 .75rem; }
+.details { margin-top: 1.5rem; }
+.details div { padding: .75rem 0; border-top: 1px solid var(--line); }
+.details dt { font-weight: 700; }
+.details dd { color: var(--muted); }
+.extras { margin-top: 1.5rem; padding: .5rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; text-align: left; }
+.extras li { display: flex; justify-content: space-between; gap: 1rem; padding: .625rem 0; }
+.extras li + li { border-top: 1px solid var(--line); }
+.extras strong { font-weight: 700; white-space: nowrap; }
+.recommend { width: auto; margin-bottom: 0; text-align: center; }
+
 .facilities { columns: 3; column-gap: 2rem; margin-top: 2rem; padding: 3rem 3rem 1rem; border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; }
 .facilities > li { break-inside: avoid; padding-bottom: 2rem; }
 .facilities ul { margin-top: .5rem; padding-left: 1.125rem; color: var(--muted); list-style: disc; }
