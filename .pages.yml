@@ -36,7 +36,7 @@ content:
         label: Cloudbeds booking
         type: object
         fields:
-          - { name: show, label: Show the booking widget, type: boolean }
+          - { name: show, label: Show the booking widget (home and Hostel pages), type: boolean }
           - { name: propertyCode, label: Cloudbeds property code, type: string }
       - name: features
         label: Three highlights
@@ -81,7 +81,7 @@ content:
               - { name: price, label: Price, type: string }
               - { name: text, label: Text, type: text }
               - { name: buttonLabel, label: Button label, type: string }
-              - { name: buttonUrl, label: Button link, type: string }
+              - { name: buttonUrl, label: Button link, type: string, description: '#book jumps to the booking widget.' }
       - name: bar
         label: Bar
         type: object

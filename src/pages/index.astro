@@ -3,6 +3,8 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 import Carousel from '../components/Carousel.astro';
+import CloudbedsLoader from '../components/CloudbedsLoader.astro';
+import CloudbedsWidget from '../components/CloudbedsWidget.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Text from '../components/Text.astro';
@@ -15,15 +17,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
 <Base title={seo.title} description={seo.description}>
   <Fragment slot="head">
     {Astro.site && <meta property="og:image" content={new URL('/card.jpg', Astro.site)} />}
-    {showBooking && (
-      <script
-        is:inline
-        data-entry="immersive"
-        src="https://static1.cloudbeds.com/booking-engine/latest/loader.js"
-        integrity="sha384-hd98w88pqnDT+lRLwyII/mRmbacols+VWYZF3HKdxnIlTYO+cF38GA1/I/+V8U4a"
-        crossorigin="anonymous"
-      />
-    )}
+    {showBooking && <CloudbedsLoader />}
   </Fragment>
 
   <h1 class="wrap">{heading}</h1>
@@ -39,11 +33,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </div>
   </section>
 
-  {showBooking && (
-    <section class="wrap booking" aria-label="Book a room">
-      <cb-immersive-experience mode="standard" property-code={booking.propertyCode}></cb-immersive-experience>
-    </section>
-  )}
+  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   {features.length > 0 && (
     <section class="wrap">

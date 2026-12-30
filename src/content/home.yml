@@ -63,19 +63,19 @@ accommodation:
   rooms:
     - name: 8 Bed Standard Mixed Dorm
       price: 265THB
-      text: Sed do eiusmod tempor incididunt ut labore.
-      buttonLabel: Select
-      buttonUrl: "#"
+      text: Our lowest-priced dorm, with bunk beds, air-conditioning and a mountain view.
+      buttonLabel: Book Now
+      buttonUrl: "#book"
     - name: 4 Bed Standard Mixed Dorm
       price: 320THB
-      text: Ut enim ad minim veniam, quis nostrud exercitation.
-      buttonLabel: Select
-      buttonUrl: "#"
+      text: Our smallest dorm, shared by just four, with air-conditioning and a mountain view.
+      buttonLabel: Book Now
+      buttonUrl: "#book"
     - name: 8 Bed Sleeping-Pod Mixed Dorm
       price: 370THB
-      text: Excepteur sint occaecat cupidatat non proident.
-      buttonLabel: Select
-      buttonUrl: "#"
+      text: Your own pod with a privacy curtain, plus air-conditioning and a mountain view.
+      buttonLabel: Book Now
+      buttonUrl: "#book"
 bar:
   eyebrow: Open 10:00 to 01:00
   title: Poppy Bar
