@@ -32,12 +32,6 @@ content:
               - { name: color, label: Color, type: select, options: { values: [blue, pink, green] } }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
-      - name: booking
-        label: Cloudbeds booking
-        type: object
-        fields:
-          - { name: show, label: Show the booking widget (home and Hostel pages), type: boolean }
-          - { name: propertyCode, label: Cloudbeds property code, type: string }
       - name: features
         label: Three highlights
         type: object
@@ -101,6 +95,12 @@ content:
               - { name: text, label: Text, type: text }
               - { name: buttonLabel, label: Button label, type: string }
               - { name: buttonUrl, label: Button link, type: string, description: '#book jumps to the booking widget.' }
+      - name: booking
+        label: Cloudbeds booking
+        type: object
+        fields:
+          - { name: show, label: Show the booking widget (home and Hostel pages), type: boolean }
+          - { name: propertyCode, label: Cloudbeds property code, type: string }
       - name: events
         label: Events
         type: object

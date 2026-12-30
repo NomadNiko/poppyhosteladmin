@@ -38,9 +38,6 @@ welcome:
       color: blue
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
-booking:
-  show: true
-  propertyCode: sxlQ4Z
 features:
   - icon: location
     title: In the heart of Pai
@@ -108,6 +105,9 @@ accommodation:
       text: Your own pod with a privacy curtain, plus air-conditioning and a mountain view.
       buttonLabel: Book Now
       buttonUrl: "#book"
+booking:
+  show: true
+  propertyCode: sxlQ4Z
 events:
   eyebrow: Every week at Poppy
   title: EVENTS

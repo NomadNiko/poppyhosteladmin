@@ -33,8 +33,6 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </div>
   </section>
 
-  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
-
   {features.length > 0 && (
     <section class="wrap">
       <ul class="features">
@@ -91,6 +89,8 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
       </ul>
     </section>
   )}
+
+  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   {events.days.length > 0 && (
     <section class="band" id="events">
