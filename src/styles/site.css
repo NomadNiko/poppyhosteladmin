@@ -76,12 +76,12 @@ main:has(> .hero) { padding-top: 0; }
 .hero-text { padding-block: 5rem 3.5rem; }
 .hero h1 { max-width: 7em; line-height: 1; text-align: left; }
 .hero .text { max-width: 27rem; margin-top: 1.5rem; color: rgb(255 255 255 / .9); font-size: calc(1.125rem * var(--text)); line-height: 1.6; }
-.book-card { padding: 1.5rem 2rem 1.75rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .35); color: var(--ink); }
-.book-card cb-property-date-picker { display: block; min-height: 3.5rem; margin-top: 1rem; }
+.book-card { max-width: 640px; padding: 1.5rem 2rem 1.75rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .35); color: var(--ink); }
+.book-card cb-property-date-picker { display: block; min-height: 58px; margin-top: 1rem; }
 /* Cloudbeds' own picker, matched to the site: no card inside the card, and a green button. The id outranks their rules. */
 #book-now .cb-search-card { padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; border-radius: 0; }
 #book-now .cb-search-card > div { border: 1px solid var(--line); border-radius: .75rem; }
-#book-now [data-testid$="search-button"] { height: 3.5rem; border-radius: .75rem; background: #4de805; color: var(--ink); font-weight: 700; }
+#book-now [data-testid$="search-button"] { height: 58px; border-radius: .75rem; background: #4de805; color: var(--ink); font-weight: 700; }
 #book-now [data-testid$="search-button"] * { color: inherit; font-weight: inherit; }
 #book-now [data-testid$="search-button"]:hover:not(:disabled) { background: #74ff51; }
 #book-now [data-testid$="search-button"]:disabled { opacity: 1; pointer-events: none; }
@@ -222,7 +222,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .hero-text { padding-block: 9.5rem 2rem; text-align: center; }
   .hero h1 { max-width: none; text-align: center; }
   .hero .text { margin: 1rem auto 0; font-size: calc(1rem * var(--text)); }
-  .book-card { padding: 1.5rem 1.25rem; text-align: center; }
+  .book-card { max-width: none; padding: 1.5rem 1.25rem; text-align: center; }
   #book-now .cb-search-card > div { padding: 0; border: 0; }
   #book-now .cb-search-card { gap: .75rem; }
   #book-now .cb-search-card [data-testid$="-date-picker"] { padding: .375rem; border: 1px solid var(--line); border-radius: .75rem; }

@@ -11,8 +11,8 @@ welcome:
     - label: Book Now
       url: "#book"
       color: green
-    - label: Accommodation
-      url: "#accommodation"
+    - label: Hostel
+      url: /hostel/
       color: blue
     - label: Hostel Info & Rules
       url: /hostel/
