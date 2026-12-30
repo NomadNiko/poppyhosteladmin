@@ -1,24 +1,28 @@
-seo:
-  title: poppyhostel.com
-  description: poppyhostel.com
 heading: POPPY HOSTEL
 welcome:
   title: Welcome to Poppy Hostel and Bar
-  text: |-
-    We are a social and relaxed hostel by day and a party hostel and bar by night. Located at the end of Pai Walking Street, we are the perfect location to experience and enjoy Pai's popular bars, coffee shops and the amazing street food along the main street.
+  text: >-
+    We are a social and relaxed hostel by day and a party hostel and bar by
+    night. Located at the end of Pai Walking Street, we are the perfect location
+    to experience and enjoy Pai's popular bars, coffee shops and the amazing
+    street food along the main street.
 
-    As well as this we offer many amenities including a daily and nightly activity schedule, TIPSY TUBING, 2 pool tables, beer pong, nightly karaoke, room balconies and much more!
+
+    As well as this we offer many amenities including a daily and nightly
+    activity schedule, TIPSY TUBING, 2 pool tables, beer pong, nightly karaoke,
+    room balconies and much more!
+
 
     See quick links below:
   buttons:
     - label: Accomodation
-      url: '#accommodation'
+      url: "#accommodation"
       color: blue
     - label: Instagram
       url: https://www.instagram.com/poppybar_pai/
       color: pink
     - label: Button
-      url: '#'
+      url: "#"
       color: green
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
@@ -38,12 +42,14 @@ features:
 tubing:
   eyebrow: Turpis Odio Lorem
   title: Tipsy Tubing with Poppy
-  text: |-
-    Join us every Tuesday and Friday for the 'OG' Tipsy Tubing event. Grab your ticket for just 450THB at the bar when you check in.
+  text: >-
+    Join us every Tuesday and Friday for the 'OG' Tipsy Tubing event. Grab your
+    ticket for just 450THB at the bar when you check in.
+
     We also offer extra packages including drinks and Tubing must haves
   buttons:
     - label: Aliquam dolor
-      url: '#'
+      url: "#"
       color: green
   image: ../assets/site/pod-dorm.jpg
   imageAlt: Sleeping-pod bunk beds in a dorm room
@@ -56,28 +62,33 @@ accommodation:
       price: 265THB
       text: Sed do eiusmod tempor incididunt ut labore.
       buttonLabel: Select
-      buttonUrl: '#'
+      buttonUrl: "#"
     - name: 4 Bed Standard Mixed Dorm
       price: 320THB
       text: Ut enim ad minim veniam, quis nostrud exercitation.
       buttonLabel: Select
-      buttonUrl: '#'
+      buttonUrl: "#"
     - name: 8 Bed Sleeping-Pod Mixed Dorm
       price: 370THB
       text: Excepteur sint occaecat cupidatat non proident.
       buttonLabel: Select
-      buttonUrl: '#'
+      buttonUrl: "#"
 signup:
   eyebrow: Et Accumsan Rhoncus
   title: Arcu montes euismod
-  text: Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.
+  text: >-
+    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+    ad minim veniam, quis nostrud exercitation ullamco laboris nisi.
   buttonLabel: Subscribe
 social:
   - icon: x
-    url: '#'
+    url: "#"
   - icon: facebook
-    url: '#'
+    url: "#"
   - icon: instagram
-    url: '#'
+    url: "#"
   - icon: email
-    url: mailto:user@domain.ext
+    url: mailto:info@poppyhostel.com
+seo:
+  title: poppyhostel.com
+  description: poppyhostel.com
