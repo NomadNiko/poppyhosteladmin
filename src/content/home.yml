@@ -30,15 +30,15 @@ booking:
   show: true
   propertyCode: sxlQ4Z
 features:
-  - icon: check
-    title: Lorem ipsum dolor
-    text: Sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt.
-  - icon: person
-    title: Consectetur adipiscing
-    text: Ut enim ad minim veniam, quis nostrud exercitation ullamco.
-  - icon: refresh
-    title: Sed do eiusmod tempor
-    text: Mi odio aliquet ata enim elementum ac nec feugiat cubilia mus metus.
+  - icon: location
+    title: In the heart of Pai
+    text: At the entrance of Bar Street, close to bars, restaurants, shops and a 7-Eleven.
+  - icon: music
+    title: Pai's biggest karaoke bar
+    text: The hostel is connected to Poppy Bar, our social area with nightly karaoke, a pool table, sofas and games.
+  - icon: bed
+    title: Comfy beds, mountain views
+    text: Brand new beds, air-conditioning, hot showers and a stunning mountain view from every room.
 tubing:
   eyebrow: ""
   title: Tipsy Tubing with Poppy

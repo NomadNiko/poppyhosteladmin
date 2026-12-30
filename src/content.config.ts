@@ -43,7 +43,7 @@ const home = defineCollection({
       booking: z.object({ show: z.boolean().nullish(), propertyCode: text }),
       features: list(
         z.object({
-          icon: z.enum(['check', 'person', 'refresh']).nullish().transform((v) => v ?? 'check'),
+          icon: z.enum(['location', 'music', 'bed', 'check', 'person', 'refresh']).nullish().transform((v) => v ?? 'check'),
           title: text,
           text,
         }),

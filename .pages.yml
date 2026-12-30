@@ -43,7 +43,7 @@ content:
         type: object
         list: { collapsible: { summary: '{title}' } }
         fields:
-          - { name: icon, label: Icon, type: select, options: { values: [check, person, refresh] } }
+          - { name: icon, label: Icon, type: select, options: { values: [location, music, bed, check, person, refresh] } }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
       - name: tubing
