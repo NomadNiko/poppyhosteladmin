@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+const { src, alt } = Astro.props;
+---
+{src && (
+  <div class="photo">
+    <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 736px) 90vw, 432px" />
+  </div>
+)}

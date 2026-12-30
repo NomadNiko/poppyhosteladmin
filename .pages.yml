@@ -1,7 +1,113 @@
 media:
-  input: src/assets/blog
-  output: ../../assets/blog
+  - name: site
+    label: Site photos
+    input: src/assets/site
+    output: ../assets/site
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: blog
+    label: Blog photos
+    input: src/assets/blog
+    output: ../../assets/blog
 content:
+  - name: home
+    label: Home page
+    type: file
+    path: src/content/home.yml
+    fields:
+      - { name: heading, label: Big heading, type: string }
+      - name: welcome
+        label: Welcome
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text, description: Leave an empty line to start a new paragraph. }
+          - name: buttons
+            label: Buttons
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: &buttons
+              - { name: label, label: Label, type: string }
+              - { name: url, label: Link, type: string, description: 'A full address, or #accommodation to jump to the rooms.' }
+              - { name: color, label: Color, type: select, options: { values: [blue, pink, green] } }
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
+      - name: booking
+        label: Cloudbeds booking
+        type: object
+        fields:
+          - { name: show, label: Show the booking widget, type: boolean }
+          - { name: propertyCode, label: Cloudbeds property code, type: string }
+      - name: features
+        label: Three highlights
+        type: object
+        list: { collapsible: { summary: '{title}' } }
+        fields:
+          - { name: icon, label: Icon, type: select, options: { values: [check, person, refresh] } }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: tubing
+        label: Tipsy Tubing
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - name: buttons
+            label: Buttons
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: imageAlt, label: Photo description, type: string }
+      - name: accommodation
+        label: Accommodation
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - name: rooms
+            label: Rooms
+            type: object
+            list: { collapsible: { summary: '{name}: {price}' } }
+            fields:
+              - { name: name, label: Room, type: string }
+              - { name: price, label: Price, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: buttonLabel, label: Button label, type: string }
+              - { name: buttonUrl, label: Button link, type: string }
+      - name: signup
+        label: Email sign-up
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: buttonLabel, label: Button label, type: string }
+      - name: social
+        label: Social links
+        type: object
+        list: { collapsible: { summary: '{icon}' } }
+        fields:
+          - { name: icon, label: Icon, type: select, required: true, options: { values: [x, facebook, instagram, email] } }
+          - { name: url, label: Link, type: string, description: 'For email, write mailto: and then the address.' }
+      - name: seo
+        label: Browser tab and search results
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: description, label: Description, type: text }
+  - name: thank-you
+    label: Thank you page
+    type: file
+    path: src/content/thank-you.yml
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: buttonLabel, label: Button label, type: string }
+      - { name: image, label: Picture, type: image, options: { media: site } }
+      - { name: imageAlt, label: Picture description, type: string }
   - name: blog
     label: Blog
     type: collection
@@ -11,6 +117,6 @@ content:
       - { name: title, type: string, required: true }
       - { name: description, type: text }
       - { name: author, type: string }
-      - { name: cover, type: image }
+      - { name: cover, type: image, options: { media: blog } }
       - { name: date, type: date, required: true }
-      - { name: body, type: rich-text }
+      - { name: body, type: rich-text, options: { media: blog } }

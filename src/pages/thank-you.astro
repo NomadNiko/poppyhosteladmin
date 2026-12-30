@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Buttons from '../components/Buttons.astro';
+import Photo from '../components/Photo.astro';
+import Text from '../components/Text.astro';
+
+const { data } = (await getEntry('thankYou', 'thank-you'))!;
+---
+<Base title={data.title} description="">
+  <section class="wrap center thanks">
+    <div class="panel">
+      <h1 class="plain">{data.title}</h1>
+      <Text text={data.text} />
+      <Buttons buttons={[{ label: data.buttonLabel, url: '/', color: 'green' }]} />
+    </div>
+    <Photo src={data.image} alt={data.imageAlt} />
+  </section>
+</Base>

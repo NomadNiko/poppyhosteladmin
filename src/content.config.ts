@@ -17,4 +17,64 @@ const blog = defineCollection({
     }),
 })
 
-export const collections = { blog }
+// Editors can clear any field in the CMS. Treat a cleared field as empty
+// instead of failing the build, so their other changes still go live.
+const text = z.coerce.string().nullish().transform((v) => (v ?? '').trim())
+const link = text.transform((v) => v || '#')
+const list = <T extends z.ZodType>(item: T) =>
+  z.array(item).nullish().transform((v) => v ?? [])
+
+const buttons = list(
+  z.object({
+    label: text,
+    url: link,
+    color: z.enum(['blue', 'pink', 'green']).nullish().transform((v) => v ?? 'green'),
+  }),
+)
+
+const home = defineCollection({
+  loader: glob({ base: './src/content', pattern: 'home.yml' }),
+  schema: ({ image }) => {
+    const photo = z.preprocess((v) => v || undefined, image().optional())
+    return z.object({
+      seo: z.object({ title: text, description: text }),
+      heading: text,
+      welcome: z.object({ title: text, text, buttons, image: photo, imageAlt: text }),
+      booking: z.object({ show: z.boolean().nullish(), propertyCode: text }),
+      features: list(
+        z.object({
+          icon: z.enum(['check', 'person', 'refresh']).nullish().transform((v) => v ?? 'check'),
+          title: text,
+          text,
+        }),
+      ),
+      tubing: z.object({ eyebrow: text, title: text, text, buttons, image: photo, imageAlt: text }),
+      accommodation: z.object({
+        eyebrow: text,
+        title: text,
+        text,
+        rooms: list(
+          z.object({ name: text, price: text, text, buttonLabel: text, buttonUrl: link }),
+        ),
+      }),
+      signup: z.object({ eyebrow: text, title: text, text, buttonLabel: text }),
+      social: list(
+        z.object({ icon: z.enum(['x', 'facebook', 'instagram', 'email']), url: link }),
+      ),
+    })
+  },
+})
+
+const thankYou = defineCollection({
+  loader: glob({ base: './src/content', pattern: 'thank-you.yml' }),
+  schema: ({ image }) =>
+    z.object({
+      title: text,
+      text,
+      buttonLabel: text,
+      image: z.preprocess((v) => v || undefined, image().optional()),
+      imageAlt: text,
+    }),
+})
+
+export const collections = { blog, home, thankYou }

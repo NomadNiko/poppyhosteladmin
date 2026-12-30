@@ -1,0 +1,9 @@
+---
+const { buttons } = Astro.props;
+const shown = buttons.filter((b) => b.label);
+---
+{shown.length > 0 && (
+  <ul class="buttons">
+    {shown.map((b) => <li><a class:list={['button', b.color]} href={b.url}>{b.label}</a></li>)}
+  </ul>
+)}

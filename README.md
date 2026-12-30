@@ -1,12 +1,12 @@
-# Astro 7.5.1 blog with Pages CMS
+# Poppy Hostel
 
-Four Markdown stories and local cover images, ready to edit in [Pages CMS](https://app.pagescms.org/). The content and configuration live in your GitHub repository.
+A copy of [poppyhostel.com](https://poppyhostel.com) built with Astro and edited in Pages CMS.
 
-## Start a project
+- Edit: https://poppyhosteladmin.nomadsoft.us
+- Preview: https://poppyhostel.nomadsoft.us (rebuilds a minute or two after each push to `main`)
 
-1. [Use this template](https://github.com/pagescms/astro-blog-template/generate) to create a GitHub repository.
-2. Open [Pages CMS](https://app.pagescms.org/), sign in with GitHub and grant the GitHub App access to the new repository.
-3. Choose the repository and open **Blog**. Edit **Swimming before sunrise** and save. Check the commit in `src/content/blog/`.
+Home page text, links and photos are in `src/content/home.yml`; photos are in `src/assets/site/`.
+The design is in `src/styles/site.css`. The sign-up form isn't connected to a mailing list yet.
 
 ## Run locally
 
@@ -19,16 +19,4 @@ npm run dev
 
 Open [localhost:4321](http://localhost:4321/). Pull the latest commit after saving in Pages CMS.
 
-## Edit content
-
-- [`.pages.yml`](.pages.yml) defines the editor fields and upload locations.
-- [`src/content/blog/`](src/content/blog/) contains the posts and their YAML front matter.
-- [`src/assets/blog/`](src/assets/blog/) stores images. Select a cover in the editor.
-
-The collection in `src/content.config.ts` checks front matter at build time. Keep posts directly inside `src/content/blog` so the relative cover paths resolve. Astro optimizes each cover and the homepage displays the full stories, newest first. Set **Date** to change the order. Each title links to that story on the homepage.
-
-## Build and deploy
-
-Run `npm run build` and publish the contents of `dist/` at your domain root. Configure your host to build from your publishing branch after each push. Pages CMS commits the files to GitHub. Your host runs the build and deploys the result.
-
-[Astro setup guide](https://pagescms.org/docs/integrations/astro/) · [Pages CMS configuration](https://pagescms.org/docs/configuration/) · [MIT license](LICENSE)
+MIT license: [LICENSE](LICENSE)
