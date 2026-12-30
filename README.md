@@ -5,7 +5,7 @@ A copy of [poppyhostel.com](https://poppyhostel.com) built with Astro and edited
 - Edit: https://poppyhosteladmin.nomadsoft.us
 - Preview: https://poppyhostel.nomadsoft.us (rebuilds a minute or two after each push to `main`)
 
-Home page text, links and photos are in `src/content/home.yml`; photos are in `src/assets/site/`.
+Home page content is in `src/content/home.yml` and the `/hostel` page is in `src/content/hostel.md`; photos are in `src/assets/site/`.
 The design is in `src/styles/site.css`. The sign-up form isn't connected to a mailing list yet.
 
 ## Run locally

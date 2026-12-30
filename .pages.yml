@@ -98,6 +98,22 @@ content:
         fields:
           - { name: title, label: Title, type: string }
           - { name: description, label: Description, type: text }
+  - name: hostel
+    label: Hostel page
+    type: file
+    path: src/content/hostel.md
+    fields:
+      - { name: title, label: Big heading, type: string }
+      - name: photos
+        label: Photos
+        type: object
+        list: { collapsible: { summary: '{alt}' } }
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+      - { name: rulesTitle, label: Rules title, type: string }
+      - { name: body, label: Rules, type: rich-text, options: { media: false } }
+      - { name: description, label: Description for search results, type: text }
   - name: thank-you
     label: Thank you page
     type: file

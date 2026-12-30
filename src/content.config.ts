@@ -65,6 +65,22 @@ const home = defineCollection({
   },
 })
 
+const hostel = defineCollection({
+  loader: glob({ base: './src/content', pattern: 'hostel.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: text,
+      description: text,
+      photos: list(
+        z.object({
+          image: z.preprocess((v) => v || undefined, image().optional()),
+          alt: text,
+        }),
+      ),
+      rulesTitle: text,
+    }),
+})
+
 const thankYou = defineCollection({
   loader: glob({ base: './src/content', pattern: 'thank-you.yml' }),
   schema: ({ image }) =>
@@ -77,4 +93,4 @@ const thankYou = defineCollection({
     }),
 })
 
-export const collections = { blog, home, thankYou }
+export const collections = { blog, home, hostel, thankYou }

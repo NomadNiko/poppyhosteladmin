@@ -79,6 +79,24 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .social svg { display: block; width: 100%; height: 100%; fill: var(--indigo); }
 .social a:hover svg { fill: var(--indigo-light); }
 
+/* The first photo is the large one; the rest fill in beside and below it. */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.gallery li { aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+.gallery li:first-child { grid-area: span 2 / span 2; aspect-ratio: auto; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+
+.prose { max-width: 54rem; color: var(--muted); }
+.prose > * + * { margin-top: 1.25rem; }
+.prose h2, .prose h3, .prose strong { color: var(--ink); }
+.prose strong { font-weight: 700; }
+.prose h3 { margin-top: 2.5rem; }
+.prose ul, .prose ol { padding-left: 1.5rem; }
+.prose ul { list-style: disc; }
+.prose li + li { margin-top: .5rem; }
+.prose li::marker { color: var(--indigo); font-weight: 700; }
+.prose a { color: var(--indigo); }
+.home-link .buttons { justify-content: center; margin-top: 0; }
+
 .panel { width: 30rem; max-width: 100%; margin: 0 auto 4rem; padding: 3rem; border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; }
 .thanks .buttons { justify-content: center; }
 .thanks .photo { margin-inline: auto; }
@@ -106,6 +124,8 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .badge { margin-bottom: 1.5rem; }
   .rooms > li { padding: 3rem 2rem; }
   form { justify-items: center; }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .gallery li:first-child { grid-area: auto; aspect-ratio: 4 / 3; }
 }
 
 @media (max-width: 480px) {
