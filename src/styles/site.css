@@ -103,6 +103,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .arrow { width: 2.75rem; height: 2.75rem; padding-bottom: .25rem; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--indigo); font: 700 1.75rem/1 Inter, sans-serif; cursor: pointer; }
 .arrow:hover { border-color: var(--indigo); }
 .arrow:focus-visible, .dots button:focus-visible { outline: 3px solid var(--indigo); }
+.count { min-width: 5rem; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 .dots { display: flex; flex-wrap: wrap; justify-content: center; }
 .dots button { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: radial-gradient(circle, #b4bbd6 .3rem, transparent .35rem); cursor: pointer; }
 .dots button[aria-current] { background-image: radial-gradient(circle, var(--indigo) .35rem, transparent .4rem); }
