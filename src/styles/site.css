@@ -71,6 +71,15 @@ h3 + .text { margin-top: 1rem; }
 .week { margin-top: 3rem; padding: 0 2.5rem; border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; }
 .week > li { display: grid; grid-template-columns: 8rem repeat(2, minmax(0, 1fr)); gap: 2rem; padding: 2rem 0; }
 .week > li + li { border-top: 1px solid var(--line); }
+.week > li[hidden], .day-buttons[hidden] { display: none; }
+.day-buttons { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
+.day-buttons button { flex: 0 1 4.5rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .375rem; background: #fff; color: var(--indigo); font: 700 .875rem Inter, sans-serif; cursor: pointer; }
+.day-buttons button:hover { border-color: var(--indigo); }
+.day-buttons button[aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo); color: #fff; }
+.day-buttons button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.week.compact { margin-top: 1.25rem; }
+.week.compact > li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; border-top: 0; }
+.week.compact h3 { grid-column: 1 / -1; }
 .week h4 { font-size: 1rem; font-weight: 700; line-height: 1.5; }
 .week h4 a { color: var(--indigo); }
 .week .picture { display: block; aspect-ratio: 3 / 2; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
@@ -178,7 +187,8 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .badge { margin-bottom: 1.5rem; }
   .rooms > li { padding: 3rem 2rem; }
   .week { margin-top: 2rem; padding: 0 1.5rem; }
-  .week > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem 0; }
+  .day-buttons { gap: .25rem; }
+  .week > li, .week.compact > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem 0; }
   .gallery { grid-template-columns: minmax(0, 1fr); }
   .facilities { columns: 2; column-gap: 1.5rem; padding: 2rem 1.5rem 0; }
   .gallery li:first-child { grid-area: auto; aspect-ratio: 4 / 3; }

@@ -1,9 +1,10 @@
 ---
 // The weekly events table. With `pictures`, each event also shows the picture from its event page.
+// With `compact`, day buttons show one day at a time, starting with today.
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Text from './Text.astro';
-const { days, pictures = false } = Astro.props;
+const { days, pictures = false, compact = false } = Astro.props;
 const pages = new Map((await getCollection('events')).map((e) => [`/events/${e.id}`, e.data]));
 const pictureFor = (url) => {
   const page = pictures && pages.get(url.replace(/\/$/, ''));
@@ -17,7 +18,12 @@ for (const { url } of days.flatMap((d) => d.events)) {
   if (photo) credits.set(src, photo);
 }
 ---
-<ul class:list={['week', { pictures }]}>
+{compact && (
+  <div class="day-buttons" role="group" aria-label="Choose a day" hidden>
+    {days.map((d) => <button type="button" data-day={d.day} aria-label={d.day} aria-pressed="false">{d.day.slice(0, 3)}</button>)}
+  </div>
+)}
+<ul class:list={['week', { compact }]}>
   {days.map((d) => (
     <li>
       <h3>{d.day}</h3>
@@ -44,3 +50,19 @@ for (const { url } of days.flatMap((d) => d.events)) {
     Photos: {[...credits.values()].map((p, i) => <>{i > 0 && '; '}{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</>)}
   </p>
 )}
+
+<script>
+  // Without JavaScript the whole week simply stays visible.
+  for (const bar of document.querySelectorAll<HTMLElement>('.day-buttons')) {
+    const buttons = [...bar.querySelectorAll('button')];
+    const days = [...bar.nextElementSibling!.children] as HTMLElement[];
+    const show = (n: number) => {
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      days.forEach((d, i) => { d.hidden = i !== n; });
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'Asia/Bangkok' }).format(new Date());
+    show(Math.max(0, buttons.findIndex((b) => b.dataset.day === today)));
+    bar.hidden = false;
+  }
+</script>

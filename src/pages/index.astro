@@ -101,8 +101,8 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
           <h2>{events.title}</h2>
           <Text text={events.text} />
         </div>
-        <WeekBoard days={events.days} />
-        <div class="home-link more"><Buttons buttons={[{ label: 'See events with photos', url: '/events/', color: 'pink' }]} /></div>
+        <WeekBoard days={events.days} pictures compact />
+        <div class="home-link more"><Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'pink' }]} /></div>
       </div>
     </section>
   )}
