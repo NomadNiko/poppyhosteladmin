@@ -1,0 +1,54 @@
+---
+import QRCode from 'qrcode';
+import Base from '../layouts/Base.astro';
+
+const instagram = 'https://www.instagram.com/poppyhostelbar';
+const links = [
+  { label: 'Book Now', path: '/#book' },
+  { label: 'Hostel', path: '/hostel/' },
+  { label: 'Events', path: '/events/' },
+  { label: 'Tipsy Tubing', path: '/events/tipsy-tubing/' },
+  { label: 'Instagram', url: instagram },
+];
+const sites = [
+  { name: 'Dev', origin: 'https://poppyhostel.nomadsoft.us' },
+  { name: 'Prod', origin: 'https://poppyhostel.com' },
+];
+const groups = await Promise.all(sites.map(async (site) => ({
+  ...site,
+  codes: await Promise.all(links.map(async ({ label, path, url = site.origin + path }) => ({
+    label,
+    url,
+    svg: await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'M', margin: 4 }),
+  }))),
+})));
+---
+<Base title="QR codes | Poppy Hostel" description="QR codes for Poppy Hostel links.">
+  <meta slot="head" name="robots" content="noindex" />
+  <h1 class="wrap event-title" style="--letters: 5">QR codes</h1>
+  {groups.map((group) => (
+    <section class="wrap qr-group">
+      <h2>{group.name}</h2>
+      <p class="text">{group.origin.replace('https://', '')}</p>
+      <ul class="qr-list">
+        {group.codes.map((code) => (
+          <li>
+            <h3>{code.label}</h3>
+            <div class="qr" role="img" aria-label={`QR code for ${code.url}`} set:html={code.svg} />
+            <a href={code.url}>{code.url.replace(/^https:\/\/(www\.)?/, '')}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+<style>
+  .qr-group { text-align: center; }
+  .qr-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .qr-list li { padding: 1.5rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--card); break-inside: avoid; }
+  /* Always dark on white, so the codes scan in dark mode too. */
+  .qr { max-width: 16rem; margin: 1rem auto; border-radius: .75rem; background: #fff; overflow: hidden; }
+  .qr :global(svg) { display: block; width: 100%; height: auto; }
+  .qr-list a { color: var(--indigo); font-size: .8125rem; }
+  @media print { .qr-group + .qr-group { break-before: page; } }
+</style>
