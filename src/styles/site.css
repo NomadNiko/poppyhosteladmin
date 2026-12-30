@@ -59,6 +59,8 @@ h3 + .text { margin-top: 1rem; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 
 .booking cb-immersive-experience { display: block; }
+.hero-side { width: 20.25rem; max-width: 100%; }
+.hero-side cb-property-date-picker { display: block; margin-top: 1.25rem; }
 
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; text-align: center; }
 .badge { display: flex; align-items: center; justify-content: center; width: 6rem; height: 6rem; margin: 0 auto 2rem; border: 1px solid var(--line); border-radius: 1rem; background: #f5f7ff; }
@@ -180,6 +182,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .buttons { margin-top: 1.6875rem; justify-content: center; }
   .split, .bar, .features { grid-template-columns: minmax(0, 1fr); }
   .split { gap: 3rem; text-align: center; }
+  .hero-side { margin-inline: auto; }
   .photo { height: 19.375rem; margin-inline: auto; }
   .features { gap: 3rem; }
   .badge { margin-bottom: 1.5rem; }

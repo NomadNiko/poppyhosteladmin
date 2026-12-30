@@ -30,7 +30,12 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
         <Text text={welcome.text} />
         <div class="quick-links"><Buttons buttons={welcome.buttons} /></div>
       </div>
-      <Photo src={welcome.image} alt={welcome.imageAlt} />
+      <div class="hero-side">
+        <Photo src={welcome.image} alt={welcome.imageAlt} />
+        {showBooking && (
+          <cb-property-date-picker property-code={booking.propertyCode} layout="vertical" button-label="Check availability"></cb-property-date-picker>
+        )}
+      </div>
     </div>
   </section>
 
