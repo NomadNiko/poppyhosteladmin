@@ -77,6 +77,8 @@ const hostel = defineCollection({
           alt: text,
         }),
       ),
+      facilitiesTitle: text,
+      facilities: list(z.object({ title: text, items: list(text) })),
       rulesTitle: text,
     }),
 })

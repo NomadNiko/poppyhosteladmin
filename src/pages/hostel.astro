@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 
 const entry = (await getEntry('hostel', 'hostel'))!;
-const { title, description, photos, rulesTitle } = entry.data;
+const { title, description, photos, facilitiesTitle, facilities, rulesTitle } = entry.data;
 const { Content } = await render(entry);
 const shown = photos.filter((p) => p.image);
 ---
@@ -18,6 +18,20 @@ const shown = photos.filter((p) => p.image);
         {shown.map((p, i) => (
           <li>
             <Image src={p.image} alt={p.alt} widths={[480, 800, 1024]} sizes={i === 0 ? '(max-width: 736px) 90vw, 600px' : '(max-width: 736px) 90vw, 300px'} loading={i === 0 ? 'eager' : 'lazy'} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {facilities.length > 0 && (
+    <section class="wrap" id="facilities">
+      <h2 class="center">{facilitiesTitle}</h2>
+      <ul class="facilities">
+        {facilities.map((group) => (
+          <li>
+            <h3>{group.title}</h3>
+            <ul>{group.items.filter(Boolean).map((item) => <li>{item}</li>)}</ul>
           </li>
         ))}
       </ul>

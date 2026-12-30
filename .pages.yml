@@ -111,6 +111,14 @@ content:
         fields:
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+      - { name: facilitiesTitle, label: Facilities title, type: string }
+      - name: facilities
+        label: Facilities
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{title}' } }
+        fields:
+          - { name: title, label: Group, type: string }
+          - { name: items, label: Items, type: string, list: true }
       - { name: rulesTitle, label: Rules title, type: string }
       - { name: body, label: Rules, type: rich-text, options: { media: false } }
       - { name: description, label: Description for search results, type: text }

@@ -8,6 +8,47 @@ photos:
     alt: Two views of a dorm with curtained metal bunk beds
   - image: ../assets/site/bunk-bed.jpg
     alt: Lower bunk with navy bedding behind the bunk ladder
+facilitiesTitle: Facilities
+facilities:
+  - title: Free
+    items:
+      - Free Parking
+      - Free Luggage Storage
+  - title: Services
+    items:
+      - Luggage Storage
+      - Parking
+      - Housekeeping
+      - Reception (limited hours)
+  - title: Entertainment
+    items:
+      - Nightclub
+      - Pool Table
+  - title: Food & Drinks
+    items:
+      - Bar
+      - Cafe
+  - title: Wellness
+    items:
+      - Hot Showers
+  - title: Outdoors
+    items:
+      - Outdoor Terrace
+  - title: Safety & Security
+    items:
+      - 24 Hour Security
+      - CCTV in Common Areas
+  - title: Social Areas
+    items:
+      - Common Room
+  - title: Bedroom
+    items:
+      - Air Conditioning
+      - Towels Not Included
+      - Charging Plugs
+  - title: Available for a Fee
+    items:
+      - Breakfast Not Included
 rulesTitle: Hostel Rules
 ---
 
@@ -26,7 +67,6 @@ rulesTitle: Hostel Rules
 We are a new, low-budget hostel in the heart of Pai, for young backpackers from all over the world who want a comfortable place to sleep close to the bustling nightlife. We're still developing, so facilities are limited, and our low price reflects that.
 
 - **Beds:** all our sleeping equipment is brand new and of the highest standard.
-- **Air-conditioning:** yes.
 - **Rooms:** every room has a stunning mountain view. Only the 8-person dorm has a balcony.
 - **Lobby:** downstairs you'll find the best 9 ft pool table, ready for highly skilled players looking for a challenge.
 
