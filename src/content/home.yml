@@ -9,7 +9,7 @@ welcome:
   text: A social, relaxed hostel by day and a party hostel and bar by night, at the end of Pai Walking Street.
   buttons:
     - label: Book Now
-      url: "#book"
+      url: https://hotels.cloudbeds.com/reservation/sxlQ4Z
       color: green
     - label: Hostel
       url: /hostel/
