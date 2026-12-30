@@ -42,6 +42,8 @@ h3 + .text { margin-top: 1rem; }
   cursor: pointer; transition: transform .25s, background-color .25s;
 }
 .button:hover { transform: scale(1.025); background-color: var(--indigo-light); }
+.quick-links .buttons { gap: .625rem; margin-top: 1.25rem; }
+.quick-links .button { height: 2.25rem; padding: 0 .875rem; font-size: .8125rem; line-height: calc(2.25rem - 2px); }
 .green { background-color: #4de805; }
 .blue { background-color: #00a3ff; }
 .pink { background-color: #fa055d; }
@@ -181,6 +183,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 @media (max-width: 480px) {
   .photo { height: 15.5rem; }
   .buttons { flex-direction: column; }
+  .quick-links .buttons { flex-direction: row; }
 }
 
 @media (max-width: 360px) {

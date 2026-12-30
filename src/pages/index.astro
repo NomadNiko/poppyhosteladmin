@@ -27,7 +27,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
       <div>
         <h2 class="large">{welcome.title}</h2>
         <Text text={welcome.text} />
-        <Buttons buttons={welcome.buttons} />
+        <div class="quick-links"><Buttons buttons={welcome.buttons} /></div>
       </div>
       <Photo src={welcome.image} alt={welcome.imageAlt} />
     </div>
