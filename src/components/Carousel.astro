@@ -1,10 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import { widths, quality, sizes } from '../utils/images';
 // focus: how far down a tall photo to centre the crop.
 const { photos, label, wide = false, focus = '35%' } = Astro.props;
-const shown = photos.filter((p) => p.image);
 // Flyers, posters and panoramas are shown whole, over a blurred copy of themselves; ordinary photos fill the frame.
 const showWhole = (p) => p.whole || p.image.width / p.image.height > 1.5;
+// How wide the photo is drawn compared with its frame: narrower when shown whole, wider when cropped at the sides.
+const scale = (p) => {
+  const ratio = p.image.width / p.image.height / (wide ? 16 / 9 : 3 / 2);
+  return showWhole(p) ? Math.min(1, ratio) : Math.max(1, ratio);
+};
+// `large` is only downloaded when a visitor opens the photo.
+const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => ({
+  ...p,
+  large: (await getImage({ src: p.image, width: Math.min(p.image.width, 2400), quality: 80 })).src,
+})));
 ---
 {shown.length > 0 && (
   <div class:list={['carousel', { wide }]} style={`--focus: ${focus}`} role="group" aria-roledescription="carousel" aria-label={label}>
@@ -12,15 +22,16 @@ const showWhole = (p) => p.whole || p.image.width / p.image.height > 1.5;
       <ul class="slides" tabindex="0" aria-label={label}>
         {shown.map((p, i) => (
           <li>
-            {showWhole(p) && <Image class="backdrop" src={p.image} alt="" width={160} />}
-            <Image
+            {showWhole(p) && <Image class="backdrop" src={p.image} alt="" width={160} quality={50} />}
+            <a href={p.large} aria-label={`Enlarge photo: ${p.alt || label}`}><Image
               src={p.image}
               alt={p.alt}
               class:list={{ whole: showWhole(p) }}
-              widths={[480, 800, 1200, 1824]}
-              sizes={wide ? '(max-width: 1040px) 90vw, 912px' : '(max-width: 736px) 90vw, 500px'}
+              widths={widths}
+              quality={quality}
+              sizes={wide ? sizes(90 * scale(p), 912 * scale(p), 1040) : sizes(90 * scale(p), 515 * scale(p))}
               loading="lazy"
-            />
+            /></a>
           </li>
         ))}
       </ul>
@@ -42,6 +53,36 @@ const showWhole = (p) => p.whole || p.image.width / p.image.height > 1.5;
 )}
 
 <script>
+  // Clicking a photo opens its large version. Without JavaScript the link simply opens the picture.
+  let viewer: HTMLDialogElement | undefined;
+  function enlarge(link: HTMLAnchorElement) {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'viewer';
+      viewer.innerHTML = '<img alt=""><button type="button" aria-label="Close photo">×</button>';
+      viewer.addEventListener('click', () => viewer!.close());
+      document.body.append(viewer);
+    }
+    const small = link.querySelector('img')!;
+    const image = viewer.querySelector('img')!;
+    // Show the small picture at once, then swap in the large one when it arrives.
+    image.src = small.currentSrc || small.src;
+    image.alt = small.alt;
+    viewer.setAttribute('aria-label', small.alt || 'Photo');
+    const large = new Image();
+    large.onload = () => { if (image.dataset.large === link.href) image.src = link.href; };
+    image.dataset.large = link.href;
+    large.src = link.href;
+    viewer.showModal();
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.slides a')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      enlarge(link);
+    });
+  }
+
   for (const carousel of document.querySelectorAll('.carousel')) {
     const slides = carousel.querySelector<HTMLElement>('.slides')!;
     const dots = [...carousel.querySelectorAll('.dots button')];

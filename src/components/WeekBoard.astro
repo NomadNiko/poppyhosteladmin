@@ -3,6 +3,7 @@
 // With `compact`, day buttons show one day at a time, starting with today.
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+import { widths, quality, sizes } from '../utils/images';
 import Text from './Text.astro';
 const { days, pictures = false, compact = false } = Astro.props;
 const pages = new Map((await getCollection('events')).map((e) => [`/events/${e.id}`, e.data]));
@@ -33,7 +34,7 @@ for (const { url } of days.flatMap((d) => d.events)) {
           <div>
             {picture && (
               <a class="picture" href={e.url} tabindex="-1" aria-hidden="true">
-                <Image src={picture} alt="" widths={[360, 720]} sizes="(max-width: 736px) 85vw, 340px" loading="lazy" />
+                <Image src={picture} alt="" widths={widths} quality={quality} sizes={sizes(75 * Math.max(1, picture.width / picture.height / 1.5), (compact ? 395 : 320) * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />
               </a>
             )}
             {e.time && <p class="time">{e.time}</p>}
