@@ -15,14 +15,14 @@ welcome:
 
     See quick links below:
   buttons:
-    - label: Accomodation
+    - label: Accommodation
       url: "#accommodation"
       color: blue
     - label: Instagram
       url: https://www.instagram.com/poppybar_pai/
       color: pink
-    - label: Button
-      url: "#"
+    - label: Hostel
+      url: /hostel/
       color: green
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
@@ -56,7 +56,7 @@ tubing:
 accommodation:
   eyebrow: Urna Laoreet Nulla
   title: ACCOMMODATION
-  text: We have 3 different rooms on offer i our
+  text: We have 3 different rooms on offer in our hostel
   rooms:
     - name: 8 Bed Standard Mixed Dorm
       price: 265THB
