@@ -80,7 +80,7 @@ We are a new, low-budget hostel in the heart of Pai, for young backpackers from 
 
 ### Poppy Bar
 
-The hostel is connected to Poppy Bar, the biggest karaoke bar in Pai, where we aim to do karaoke every night. It's also the hostel's social area, open from 10:00 to 01:00. With a new 7 ft pool table, sofas, a lounge set and games, it's the perfect place to chill and recover after a heavy night out.
+The hostel is connected to Poppy Bar, the biggest karaoke bar in Pai, where we aim to do karaoke every night. It's also the hostel's social area, open from 17:00 to 01:00. With a new 7 ft pool table, sofas, a lounge set and games, it's the perfect place to chill and recover after a heavy night out.
 
 ### Around the corner
 
