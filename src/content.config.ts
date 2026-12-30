@@ -53,9 +53,7 @@ const home = defineCollection({
         eyebrow: text,
         title: text,
         text,
-        rooms: list(
-          z.object({ name: text, price: text, text, buttonLabel: text, buttonUrl: link }),
-        ),
+        buttons,
       }),
       bar: z.object({ eyebrow: text, title: text, text, buttons, photos: list(z.object({ image: photo, alt: text })) }),
       events: z.object({

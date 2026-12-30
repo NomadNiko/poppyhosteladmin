@@ -111,22 +111,10 @@ accommodation:
   eyebrow: Stay with us
   title: ACCOMMODATION
   text: We have 3 different rooms on offer in our hostel
-  rooms:
-    - name: 8 Bed Standard Mixed Dorm
-      price: 265THB
-      text: Our lowest-priced dorm, with bunk beds, air-conditioning and a mountain view.
-      buttonLabel: Book Now
-      buttonUrl: "#book"
-    - name: 4 Bed Standard Mixed Dorm
-      price: 320THB
-      text: Our smallest dorm, shared by just four, with air-conditioning and a mountain view.
-      buttonLabel: Book Now
-      buttonUrl: "#book"
-    - name: 8 Bed Sleeping-Pod Mixed Dorm
-      price: 370THB
-      text: Your own pod with a privacy curtain, plus air-conditioning and a mountain view.
-      buttonLabel: Book Now
-      buttonUrl: "#book"
+  buttons:
+    - label: See the hostel
+      url: /hostel/
+      color: green
 booking:
   show: true
   propertyCode: sxlQ4Z

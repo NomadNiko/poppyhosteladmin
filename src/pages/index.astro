@@ -74,22 +74,8 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     {accommodation.eyebrow && <p class="eyebrow">{accommodation.eyebrow}</p>}
     <h2>{accommodation.title}</h2>
     <Text text={accommodation.text} />
+    <Buttons buttons={accommodation.buttons} />
   </section>
-
-  {accommodation.rooms.length > 0 && (
-    <section class="wrap" aria-label="Rooms">
-      <ul class="rooms">
-        {accommodation.rooms.map((room) => (
-          <li>
-            <h3>{room.name}</h3>
-            <p class="price">{room.price}</p>
-            <Text text={room.text} />
-            <Buttons buttons={[{ label: room.buttonLabel, url: room.buttonUrl, color: 'green' }]} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
 
   {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 

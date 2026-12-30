@@ -85,16 +85,11 @@ content:
           - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
-          - name: rooms
-            label: Rooms
+          - name: buttons
+            label: Buttons
             type: object
-            list: { collapsible: { summary: '{name}: {price}' } }
-            fields:
-              - { name: name, label: Room, type: string }
-              - { name: price, label: Price, type: string }
-              - { name: text, label: Text, type: text }
-              - { name: buttonLabel, label: Button label, type: string }
-              - { name: buttonUrl, label: Button link, type: string, description: '#book jumps to the booking widget.' }
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
       - name: booking
         label: Cloudbeds booking
         type: object

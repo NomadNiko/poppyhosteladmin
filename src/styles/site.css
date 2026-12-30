@@ -22,6 +22,7 @@ main > * + * { margin-top: var(--gap); }
 main > .intro { margin-top: calc(var(--gap) + 1rem); }
 .wrap { width: 100%; max-width: 65rem; margin-inline: auto; padding-inline: var(--side); }
 .center { text-align: center; }
+.center > .buttons { justify-content: center; }
 
 h1 { color: #74ff51; font-size: 5.75rem; font-weight: 800; line-height: 1.25; letter-spacing: -.05rem; text-align: center; }
 h2, h1.plain { color: var(--ink); font-size: 1.75rem; font-weight: 700; line-height: 1.375; letter-spacing: -.075rem; }
@@ -63,10 +64,7 @@ h3 + .text { margin-top: 1rem; }
 .badge { display: flex; align-items: center; justify-content: center; width: 6rem; height: 6rem; margin: 0 auto 2rem; border: 1px solid var(--line); border-radius: 1rem; background: #f5f7ff; }
 .badge svg { width: 60%; height: 60%; fill: var(--indigo); }
 
-.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; text-align: center; overflow: hidden; }
-.rooms > li { display: flex; flex-direction: column; justify-content: center; padding: 3rem; box-shadow: -1px 0 var(--line), 0 -1px var(--line); }
 .price { margin: 1rem 0 .75rem; color: #030503; font-size: 3.125rem; font-weight: 700; line-height: 1.375; white-space: nowrap; }
-.rooms .buttons { justify-content: center; }
 
 .week { margin-top: 3rem; padding: 0 2.5rem; border: 1px solid var(--line); border-radius: 1.5rem; background: #fff; }
 .week > li { display: grid; grid-template-columns: 8rem repeat(2, minmax(0, 1fr)); gap: 2rem; padding: 2rem 0; }
@@ -180,12 +178,11 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   h3 + .text { margin-top: .75rem; }
   .price { margin: .75rem 0 .65625rem; font-size: 3rem; }
   .buttons { margin-top: 1.6875rem; justify-content: center; }
-  .split, .bar, .features, .rooms { grid-template-columns: minmax(0, 1fr); }
+  .split, .bar, .features { grid-template-columns: minmax(0, 1fr); }
   .split { gap: 3rem; text-align: center; }
   .photo { height: 19.375rem; margin-inline: auto; }
   .features { gap: 3rem; }
   .badge { margin-bottom: 1.5rem; }
-  .rooms > li { padding: 3rem 2rem; }
   .week { margin-top: 2rem; padding: 0 1.5rem; }
   .day-buttons { gap: .25rem; }
   .week > li, .week.compact > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem 0; }
@@ -207,7 +204,6 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   h2.large { font-size: 2rem; }
   .photo { height: 13.5625rem; }
   .buttons { gap: .9375rem; }
-  .rooms > li { padding: 2.25rem 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
