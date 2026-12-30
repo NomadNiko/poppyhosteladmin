@@ -51,6 +51,26 @@ features:
   - icon: bed
     title: Comfy beds, mountain views
     text: Brand new beds, air-conditioning, hot showers and a stunning mountain view from every room.
+bar:
+  eyebrow: Open 10:00 to 01:00
+  title: Poppy Bar
+  text: |-
+    Connected to the hostel, Poppy Bar is the biggest karaoke bar in Pai and the place to meet everyone. Sing, play pool or sink into the sofas after a heavy night out.
+
+    Try our Easy as Pai shot, made with blue curaçao, SangSom, orange juice and Red Bull, and take a shot for your country on the scoreboard.
+  buttons:
+    - label: See this week's events
+      url: "#events"
+      color: pink
+  photos:
+    - image: ../assets/site/bar-counter.jpg
+      alt: Smiling guests with drinks at the bar under woven lamps
+    - image: ../assets/site/bar-karaoke-singer.jpg
+      alt: Guests singing karaoke under colourful lights
+    - image: ../assets/site/bar-pool-table.jpg
+      alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
+    - image: ../assets/site/bar-karaoke-crowd.jpg
+      alt: Two people singing karaoke above a crowd in pink and green light
 tubing:
   eyebrow: ""
   title: Tipsy Tubing with Poppy
@@ -88,26 +108,6 @@ accommodation:
       text: Your own pod with a privacy curtain, plus air-conditioning and a mountain view.
       buttonLabel: Book Now
       buttonUrl: "#book"
-bar:
-  eyebrow: Open 10:00 to 01:00
-  title: Poppy Bar
-  text: |-
-    Connected to the hostel, Poppy Bar is the biggest karaoke bar in Pai and the place to meet everyone. Sing, play pool or sink into the sofas after a heavy night out.
-
-    Try our Easy as Pai shot, made with blue curaçao, SangSom, orange juice and Red Bull, and take a shot for your country on the scoreboard.
-  buttons:
-    - label: See this week's events
-      url: "#events"
-      color: pink
-  photos:
-    - image: ../assets/site/bar-counter.jpg
-      alt: Smiling guests with drinks at the bar under woven lamps
-    - image: ../assets/site/bar-karaoke-singer.jpg
-      alt: Guests singing karaoke under colourful lights
-    - image: ../assets/site/bar-pool-table.jpg
-      alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
-    - image: ../assets/site/bar-karaoke-crowd.jpg
-      alt: Two people singing karaoke above a crowd in pink and green light
 events:
   eyebrow: Every week at Poppy
   title: EVENTS
@@ -117,7 +117,7 @@ events:
       events:
         - name: Landmarks Tour
           time: "12:45pm – 7pm"
-          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          text: Chinese Village, waterfall, White Buddha, then Pai Canyon for sunset. Buy tickets at the bar.
           url: /events/landmarks-tour/
         - name: Music Bingo, then karaoke
           time: "8pm – 10pm"
@@ -137,17 +137,17 @@ events:
       events:
         - name: Half Day Tour
           time: "12:45pm – 7pm"
-          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          text: White Buddha, Yun Lai Viewpoint, Chinese Village, Pam Bok Waterfall, coffee stop, Bamboo Bridge and Pai Canyon.
           url: /events/half-day-tour/
         - name: Poppy Pub Crawl
-          time: Night
-          text: ""
+          time: Starting 8pm
+          text: Poppy Bar, Paizy Bar, Why Not and Yellow Sun, then back to Poppy for karaoke.
           url: /events/poppy-pub-crawl/
     - day: Thursday
       events:
         - name: Landmarks Tour
           time: "12:45pm – 7pm"
-          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          text: Chinese Village, waterfall, White Buddha, then Pai Canyon for sunset. Buy tickets at the bar.
           url: /events/landmarks-tour/
         - name: Poppy Pub Quiz
           time: "8pm – 10pm"
@@ -167,11 +167,11 @@ events:
       events:
         - name: Half Day Tour
           time: "12:45pm – 7pm"
-          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          text: White Buddha, Yun Lai Viewpoint, Chinese Village, Pam Bok Waterfall, coffee stop, Bamboo Bridge and Pai Canyon.
           url: /events/half-day-tour/
         - name: Tournament Night
           time: Night
-          text: Pool, table football and beer pong tournaments.
+          text: Pool, table football and beer pong tournaments. Pool is 200THB to enter and the winner takes 50%.
           url: /events/tournament-night/
     - day: Sunday
       events:
@@ -180,8 +180,8 @@ events:
           text: Explore Lod Cave with a guide and a bamboo raft ride (when river levels allow), plus the Sai Ngam hot spring, the Kiew Lom viewpoint and the sunset.
           url: /events/lod-cave-tour/
         - name: Poppy Pub Crawl
-          time: Night
-          text: ""
+          time: Starting 8pm
+          text: Poppy Bar, Paizy Bar, Why Not and Yellow Sun, then back to Poppy for karaoke.
           url: /events/poppy-pub-crawl/
 social:
   - icon: x

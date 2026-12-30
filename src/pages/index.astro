@@ -49,6 +49,16 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </section>
   )}
 
+  <section class="wrap split bar" id="bar">
+    <div>
+      {bar.eyebrow && <p class="eyebrow">{bar.eyebrow}</p>}
+      <h2>{bar.title}</h2>
+      <Text text={bar.text} />
+      <Buttons buttons={bar.buttons} />
+    </div>
+    <Carousel photos={bar.photos} label="Poppy Bar photos" />
+  </section>
+
   <section class="band">
     <div class="wrap split photo-first">
       <Carousel photos={tubing.photos} label="Tipsy Tubing photos" focus="65%" />
@@ -81,16 +91,6 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
       </ul>
     </section>
   )}
-
-  <section class="wrap split bar" id="bar">
-    <div>
-      {bar.eyebrow && <p class="eyebrow">{bar.eyebrow}</p>}
-      <h2>{bar.title}</h2>
-      <Text text={bar.text} />
-      <Buttons buttons={bar.buttons} />
-    </div>
-    <Carousel photos={bar.photos} label="Poppy Bar photos" />
-  </section>
 
   {events.days.length > 0 && (
     <section class="band" id="events">

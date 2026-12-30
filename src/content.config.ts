@@ -108,7 +108,13 @@ const events = defineCollection({
     recommendText: text,
     photoFocus: z.enum(['top', 'middle', 'bottom']).nullish().catch('middle').transform((v) => v ?? 'middle'),
     photos: list(
-      z.object({ image: z.preprocess((v) => v || undefined, image().optional()), alt: text }),
+      z.object({
+        image: z.preprocess((v) => v || undefined, image().optional()),
+        alt: text,
+        whole: z.boolean().nullish(),
+        credit: text,
+        creditUrl: text,
+      }),
     ),
   }),
 })

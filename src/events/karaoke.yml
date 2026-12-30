@@ -1,13 +1,13 @@
 title: Karaoke
-description: Karaoke at Poppy Bar, the biggest karaoke bar in Pai, every Tuesday and Friday from 7pm and Monday after Music Bingo.
+description: Karaoke at Poppy Bar, the biggest karaoke bar in Pai, every Tuesday and Friday from 7pm, and after Music Bingo and the Pub Crawl.
 infoTitle: About this night
 price: ""
 intro: Pick a song and take the mic at the biggest karaoke bar in Pai. On Tuesdays and Fridays it starts as Tipsy Tubing finishes.
 details:
   - label: Days
-    text: Monday, Tuesday and Friday
+    text: Monday, Tuesday, Wednesday, Friday and Sunday
   - label: Time
-    text: From 7pm on Tuesday and Friday, and after Music Bingo on Monday
+    text: From 7pm on Tuesday and Friday, after Music Bingo on Monday, and after the Pub Crawl on Wednesday and Sunday
   - label: Where
     text: Poppy Bar
 photoFocus: top

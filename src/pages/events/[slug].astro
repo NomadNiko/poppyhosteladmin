@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 
 const { data } = Astro.props.event;
 const hasExtras = data.extras.length > 0;
+const credits = data.photos.filter((p) => p.image && p.credit);
 const focus = { top: '35%', middle: '50%', bottom: '65%' }[data.photoFocus];
 ---
 <Base title={`${data.title} | Poppy Hostel`} description={data.description}>
@@ -57,6 +58,11 @@ const focus = { top: '35%', middle: '50%', bottom: '65%' }[data.photoFocus];
   {data.photos.some((p) => p.image) && (
     <section class="wrap" aria-label="Photos">
       <Carousel photos={data.photos} label={`${data.title} photos`} focus={focus} wide />
+      {credits.length > 0 && (
+        <p class="credits">
+          Photos: {credits.map((p, i) => <>{i > 0 && '; '}{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</>)}
+        </p>
+      )}
     </section>
   )}
 

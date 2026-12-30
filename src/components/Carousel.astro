@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 const { photos, label, wide = false, focus = '35%' } = Astro.props;
 const shown = photos.filter((p) => p.image);
 // Flyers, posters and panoramas are shown whole, over a blurred copy of themselves; ordinary photos fill the frame.
-const isBanner = (image) => image.width / image.height > 1.5;
+const showWhole = (p) => p.whole || p.image.width / p.image.height > 1.5;
 ---
 {shown.length > 0 && (
   <div class:list={['carousel', { wide }]} style={`--focus: ${focus}`} role="group" aria-roledescription="carousel" aria-label={label}>
@@ -12,11 +12,11 @@ const isBanner = (image) => image.width / image.height > 1.5;
       <ul class="slides" tabindex="0" aria-label={label}>
         {shown.map((p, i) => (
           <li>
-            {isBanner(p.image) && <Image class="backdrop" src={p.image} alt="" width={160} />}
+            {showWhole(p) && <Image class="backdrop" src={p.image} alt="" width={160} />}
             <Image
               src={p.image}
               alt={p.alt}
-              class:list={{ whole: isBanner(p.image) }}
+              class:list={{ whole: showWhole(p) }}
               widths={[480, 800, 1200, 1824]}
               sizes={wide ? '(max-width: 1040px) 90vw, 912px' : '(max-width: 736px) 90vw, 500px'}
               loading="lazy"

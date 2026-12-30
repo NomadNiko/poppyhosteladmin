@@ -108,6 +108,8 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .dots button[aria-current] { background-image: radial-gradient(circle, var(--indigo) .35rem, transparent .4rem); }
 
 .bar { grid-template-columns: calc(40% - 2rem) calc(60% - 2rem); }
+.credits { margin-top: 1rem; color: var(--muted); font-size: .75rem; text-align: center; }
+.credits a { color: inherit; }
 .event-title { text-transform: uppercase; }
 .event { align-items: start; }
 .event .price { margin: .5rem 0 .75rem; }

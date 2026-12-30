@@ -2,13 +2,32 @@ title: Landmarks Tour
 description: Landmarks Tour with Poppy Hostel in Pai, every Monday and Thursday, 12:45pm to 7pm, ending with the sunset at Pai Canyon.
 infoTitle: About this tour
 price: ""
-intro: See the best-known sights around Pai in one afternoon, then finish with the sunset at Pai Canyon.
+intro: See four of the best-known sights around Pai in one afternoon, finishing with the sunset at Pai Canyon.
 details:
   - label: Days
     text: Monday and Thursday
   - label: Time
     text: 12:45pm to 7pm
   - label: Stops
-    text: White Buddha, a viewpoint, a waterfall, the Chinese Village, the Bamboo Bridge and Pai Canyon
+    text: Chinese Village, waterfall, White Buddha, then Pai Canyon for sunset
+  - label: Tickets
+    text: Buy your ticket at the bar
 photoFocus: middle
-photos: []
+photos:
+  - image: ../assets/site/pai-canyon-sunset.jpg
+    alt: Low sun over the hills at Pai Canyon
+    credit: Visions of Domino, CC BY 2.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Pai_Canyon_(23660043922).jpg
+  - image: ../assets/site/chinese-village-bridge.jpg
+    alt: Wooden bridge over the lake at the Chinese Village
+    credit: WalkOnWater93, CC BY-SA 4.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Bridge_in_Santichon_Village.jpg
+  - image: ../assets/site/white-buddha.jpg
+    alt: The White Buddha statue above Pai
+    whole: true
+    credit: Christophe95, CC BY-SA 4.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Pai_Big_Buddha_1.jpg
+  - image: ../assets/site/pai-canyon-path.jpg
+    alt: Narrow sandy path along the top of Pai Canyon
+    credit: Visions of Domino, CC BY 2.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Pai_Canyon_(23400616919).jpg

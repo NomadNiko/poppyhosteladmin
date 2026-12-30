@@ -14,4 +14,16 @@ details:
   - label: Stops
     text: Lod Cave, Sai Ngam hot spring, Kiew Lom viewpoint and a sunset stop
 photoFocus: middle
-photos: []
+photos:
+  - image: ../assets/site/lod-cave-rafts.jpg
+    alt: Bamboo rafts on the river inside Lod Cave
+    credit: Tinss, CC BY-SA 3.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Bamboo_rafts_in_the_Tham_Lot_cave.JPG
+  - image: ../assets/site/lod-cave-river.jpg
+    alt: Rock formations beside the river in Lod Cave
+    credit: Vyacheslav Argenberg, CC BY 4.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Tham_Lot_(cave),_Nam_Lod,_Thailand.jpg
+  - image: ../assets/site/sai-ngam-hot-spring.jpg
+    alt: Clear pools at Sai Ngam hot spring, surrounded by trees
+    credit: Christophe95, CC BY-SA 4.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Sai_Ngam_Hot_Spring_1.jpg

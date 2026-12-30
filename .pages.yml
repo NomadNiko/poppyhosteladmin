@@ -46,6 +46,25 @@ content:
           - { name: icon, label: Icon, type: select, options: { values: [location, music, bed, check, person, refresh] } }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+      - name: bar
+        label: Bar
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - name: buttons
+            label: Buttons
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
+          - name: photos
+            label: Carousel photos
+            type: object
+            list: { collapsible: { summary: '{alt}' } }
+            fields:
+              - { name: image, label: Photo, type: image, options: { media: site } }
+              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: tubing
         label: Tipsy Tubing
         type: object
@@ -82,25 +101,6 @@ content:
               - { name: text, label: Text, type: text }
               - { name: buttonLabel, label: Button label, type: string }
               - { name: buttonUrl, label: Button link, type: string, description: '#book jumps to the booking widget.' }
-      - name: bar
-        label: Bar
-        type: object
-        fields:
-          - { name: eyebrow, label: Small text above the title, type: string }
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: text }
-          - name: buttons
-            label: Buttons
-            type: object
-            list: { collapsible: { summary: '{label}' } }
-            fields: *buttons
-          - name: photos
-            label: Carousel photos
-            type: object
-            list: { collapsible: { summary: '{alt}' } }
-            fields:
-              - { name: image, label: Photo, type: image, options: { media: site } }
-              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: events
         label: Events
         type: object
@@ -198,6 +198,9 @@ content:
         fields:
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+          - { name: whole, label: Show the whole photo without cropping, type: boolean }
+          - { name: credit, label: Photo credit, type: string, description: Needed for photos you did not take. }
+          - { name: creditUrl, label: Credit link, type: string }
       - { name: description, label: Description for search results, type: text }
   - name: thank-you
     label: Thank you page

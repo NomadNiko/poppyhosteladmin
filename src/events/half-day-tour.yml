@@ -1,14 +1,35 @@
 title: Half Day Tour
-description: Half Day Tour with Poppy Hostel in Pai, every Wednesday and Saturday, 12:45pm to 7pm, ending with the sunset at Pai Canyon.
+description: Half Day Tour with Poppy Hostel in Pai, every Wednesday and Saturday, 12:45pm to 7pm, with seven stops from the White Buddha to Pai Canyon.
 infoTitle: About this tour
 price: ""
-intro: See the best-known sights around Pai in one afternoon, then finish with the sunset at Pai Canyon.
+intro: Our fuller tour of the sights around Pai, with seven stops including a coffee break, finishing at Pai Canyon.
 details:
   - label: Days
     text: Wednesday and Saturday
   - label: Time
     text: 12:45pm to 7pm
   - label: Stops
-    text: White Buddha, a viewpoint, a waterfall, the Chinese Village, the Bamboo Bridge and Pai Canyon
+    text: White Buddha, Yun Lai Viewpoint, Chinese Village, Pam Bok Waterfall, a coffee stop, the Bamboo Bridge and Pai Canyon
 photoFocus: middle
-photos: []
+photos:
+  - image: ../assets/site/bamboo-bridge.jpg
+    alt: Bamboo Bridge crossing bright green rice fields
+    credit: Eerin25, CC0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Rice_paddy_in_Thailand_(Boon_Kho_Ku_Sui_Bridge).jpg
+  - image: ../assets/site/white-buddha.jpg
+    alt: The White Buddha statue above Pai
+    whole: true
+    credit: Christophe95, CC BY-SA 4.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Pai_Big_Buddha_1.jpg
+  - image: ../assets/site/yun-lai-viewpoint.jpg
+    alt: Low sun over misty hills from Yun Lai Viewpoint
+    credit: Visions of Domino, CC BY 2.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Yun_Lai_Viewpoint,_Pai_(23300304183).jpg
+  - image: ../assets/site/chinese-village-green.jpg
+    alt: Thatched buildings around the green at the Chinese Village
+    credit: WalkOnWater93, CC BY-SA 4.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Santichon_Village.jpg
+  - image: ../assets/site/pai-canyon-path.jpg
+    alt: Narrow sandy path along the top of Pai Canyon
+    credit: Visions of Domino, CC BY 2.0
+    creditUrl: https://commons.wikimedia.org/wiki/File:Pai_Canyon_(23400616919).jpg
