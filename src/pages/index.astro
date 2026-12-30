@@ -8,7 +8,7 @@ import Photo from '../components/Photo.astro';
 import Text from '../components/Text.astro';
 
 const { data } = (await getEntry('home', 'home'))!;
-const { seo, heading, welcome, booking, features, tubing, accommodation, signup, social } = data;
+const { seo, heading, welcome, booking, features, tubing, accommodation, events, social } = data;
 const showBooking = booking.show && booking.propertyCode;
 const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', email: 'Email' };
 ---
@@ -92,21 +92,31 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </section>
   )}
 
-  <section class="band">
-    <div class="wrap split">
-      <div>
-        {signup.eyebrow && <p class="eyebrow">{signup.eyebrow}</p>}
-        <h2>{signup.title}</h2>
-        <Text text={signup.text} />
+  {events.days.length > 0 && (
+    <section class="band" id="events">
+      <div class="wrap">
+        <div class="center">
+          {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
+          <h2>{events.title}</h2>
+          <Text text={events.text} />
+        </div>
+        <ul class="week">
+          {events.days.map((d) => (
+            <li>
+              <h3>{d.day}</h3>
+              {d.events.map((e) => (
+                <div>
+                  {e.time && <p class="time">{e.time}</p>}
+                  <h4>{e.url ? <a href={e.url}>{e.name}</a> : e.name}</h4>
+                  {e.text && <Text text={e.text} />}
+                </div>
+              ))}
+            </li>
+          ))}
+        </ul>
       </div>
-      <form id="signup">
-        <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" maxlength="128" required />
-        <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" maxlength="128" required />
-        <button class="button indigo">{signup.buttonLabel || 'Subscribe'}</button>
-        <p class="notice" role="status"></p>
-      </form>
-    </div>
-  </section>
+    </section>
+  )}
 
   {social.length > 0 && (
     <ul class="wrap social">
@@ -114,14 +124,3 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </ul>
   )}
 </Base>
-
-<script>
-  // Not connected to a mailing list yet. Say so rather than pretend it worked.
-  // Once connected, send people to /thank-you after a successful sign-up.
-  const form = document.querySelector<HTMLFormElement>('#signup')!;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    form.querySelector('.notice')!.textContent =
-      'Sign-up isn’t connected on this preview site yet, so nothing was sent.';
-  });
-</script>

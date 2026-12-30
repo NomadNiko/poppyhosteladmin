@@ -57,7 +57,14 @@ const home = defineCollection({
           z.object({ name: text, price: text, text, buttonLabel: text, buttonUrl: link }),
         ),
       }),
-      signup: z.object({ eyebrow: text, title: text, text, buttonLabel: text }),
+      events: z.object({
+        eyebrow: text,
+        title: text,
+        text,
+        days: list(
+          z.object({ day: text, events: list(z.object({ name: text, time: text, text, url: text })) }),
+        ),
+      }),
       social: list(
         z.object({ icon: z.enum(['x', 'facebook', 'instagram', 'email']), url: link }),
       ),

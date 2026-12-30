@@ -82,14 +82,28 @@ content:
               - { name: text, label: Text, type: text }
               - { name: buttonLabel, label: Button label, type: string }
               - { name: buttonUrl, label: Button link, type: string }
-      - name: signup
-        label: Email sign-up
+      - name: events
+        label: Events
         type: object
         fields:
           - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
-          - { name: buttonLabel, label: Button label, type: string }
+          - name: days
+            label: Days
+            type: object
+            list: { collapsible: { collapsed: true, summary: '{day}' } }
+            fields:
+              - { name: day, label: Day, type: string }
+              - name: events
+                label: Events
+                type: object
+                list: { collapsible: { summary: '{name}: {time}' } }
+                fields:
+                  - { name: name, label: Event, type: string }
+                  - { name: time, label: Time, type: string }
+                  - { name: text, label: Text, type: text }
+                  - { name: url, label: Link, type: string, description: 'Optional. For example, /tipsy-tubing/.' }
       - name: social
         label: Social links
         type: object

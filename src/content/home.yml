@@ -57,7 +57,7 @@ tubing:
     - image: ../assets/site/tubing-river-dog.jpg
       alt: Guests floating down the river on tubes, one with a dog on his tube
 accommodation:
-  eyebrow: Urna Laoreet Nulla
+  eyebrow: Stay with us
   title: ACCOMMODATION
   text: We have 3 different rooms on offer in our hostel
   rooms:
@@ -76,13 +76,81 @@ accommodation:
       text: Excepteur sint occaecat cupidatat non proident.
       buttonLabel: Select
       buttonUrl: "#"
-signup:
-  eyebrow: Et Accumsan Rhoncus
-  title: Arcu montes euismod
-  text: >-
-    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-    ad minim veniam, quis nostrud exercitation ullamco laboris nisi.
-  buttonLabel: Subscribe
+events:
+  eyebrow: Every week at Poppy
+  title: EVENTS
+  text: Something on every day and every night.
+  days:
+    - day: Monday
+      events:
+        - name: Landmarks Tour
+          time: "12:45pm – 7pm"
+          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          url: ""
+        - name: Music Bingo, then karaoke
+          time: "8pm – 10pm"
+          text: Karaoke starts after the bingo.
+          url: ""
+    - day: Tuesday
+      events:
+        - name: Tipsy Tubing
+          time: "12pm – 7pm"
+          text: Float down the river with us. Get your ticket at the bar.
+          url: /tipsy-tubing/
+        - name: Karaoke
+          time: Starting 7pm
+          text: ""
+          url: ""
+    - day: Wednesday
+      events:
+        - name: Half Day Tour
+          time: "12:45pm – 7pm"
+          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          url: ""
+        - name: Poppy Pub Crawl
+          time: Night
+          text: ""
+          url: ""
+    - day: Thursday
+      events:
+        - name: Landmarks Tour
+          time: "12:45pm – 7pm"
+          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          url: ""
+        - name: Poppy Pub Quiz
+          time: "8pm – 10pm"
+          text: ""
+          url: ""
+    - day: Friday
+      events:
+        - name: Tipsy Tubing
+          time: "12pm – 7pm"
+          text: Float down the river with us. Get your ticket at the bar.
+          url: /tipsy-tubing/
+        - name: Karaoke
+          time: Starting 7pm
+          text: ""
+          url: ""
+    - day: Saturday
+      events:
+        - name: Half Day Tour
+          time: "12:45pm – 7pm"
+          text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
+          url: ""
+        - name: Tournament Night
+          time: Night
+          text: Pool, table football and beer pong tournaments.
+          url: ""
+    - day: Sunday
+      events:
+        - name: Lod Cave Tour
+          time: "12:45pm – 7pm"
+          text: Explore Lod Cave with a guide and a bamboo raft ride (when river levels allow), plus the Sai Ngam hot spring, the Kiew Lom viewpoint and the sunset.
+          url: ""
+        - name: Poppy Pub Crawl
+          time: Night
+          text: ""
+          url: ""
 social:
   - icon: x
     url: "#"
