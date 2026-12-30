@@ -169,6 +169,7 @@ content:
     view: { primary: title, fields: [title, description], sort: [title] }
     fields:
       - { name: title, label: Event name, type: string, required: true, description: 'To put an event on the weekly board, go to Home page, then Events.' }
+      - { name: picture, label: Picture on the events list, type: image, options: { media: site }, description: 'Shown at /events/. If empty, the first carousel photo is used.' }
       - { name: infoTitle, label: Title above the text, type: string }
       - { name: price, label: Price, type: string, description: Optional. }
       - { name: intro, label: Text, type: text }

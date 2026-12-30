@@ -8,6 +8,7 @@ import CloudbedsWidget from '../components/CloudbedsWidget.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Text from '../components/Text.astro';
+import WeekBoard from '../components/WeekBoard.astro';
 
 const { data } = (await getEntry('home', 'home'))!;
 const { seo, heading, welcome, booking, features, tubing, accommodation, bar, events, social } = data;
@@ -100,20 +101,8 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
           <h2>{events.title}</h2>
           <Text text={events.text} />
         </div>
-        <ul class="week">
-          {events.days.map((d) => (
-            <li>
-              <h3>{d.day}</h3>
-              {d.events.map((e) => (
-                <div>
-                  {e.time && <p class="time">{e.time}</p>}
-                  <h4>{e.url ? <a href={e.url}>{e.name}</a> : e.name}</h4>
-                  {e.text && <Text text={e.text} />}
-                </div>
-              ))}
-            </li>
-          ))}
-        </ul>
+        <WeekBoard days={events.days} />
+        <div class="home-link more"><Buttons buttons={[{ label: 'See events with photos', url: '/events/', color: 'pink' }]} /></div>
       </div>
     </section>
   )}

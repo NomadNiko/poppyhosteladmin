@@ -139,71 +139,71 @@ events:
       events:
         - name: Landmarks Tour
           time: "12:45pm – 7pm"
-          text: Chinese Village, waterfall, White Buddha, then Pai Canyon for sunset. Buy tickets at the bar.
+          text: "See Pai's best-known sights in one afternoon. Visit the Chinese Village, a waterfall and the White Buddha, then watch the sun go down over Pai Canyon. Buy tickets at the bar."
           url: /events/landmarks-tour/
         - name: Music Bingo, then karaoke
           time: "8pm – 10pm"
-          text: Karaoke starts after the bingo.
+          text: "Bingo with songs instead of numbers. Listen for the tunes, mark your card and shout when you win. The mic opens for karaoke as soon as the bingo ends."
           url: /events/music-bingo/
     - day: Tuesday
       events:
         - name: Tipsy Tubing
           time: "12pm – 7pm"
-          text: Float down the river with us. Get your ticket at the bar.
+          text: "Pai's river, a tube, a drink and a big crowd of new friends. Tickets are 450THB at the bar, including free taxi pick-up and drop-off from the hostel."
           url: /events/tipsy-tubing/
         - name: Karaoke
           time: Starting 7pm
-          text: ""
+          text: "Pick a song and take the mic at the biggest karaoke bar in Pai. Sing solo, drag your friends up with you or cheer from the bar."
           url: /events/karaoke/
     - day: Wednesday
       events:
         - name: Half Day Tour
           time: "12:45pm – 7pm"
-          text: White Buddha, Yun Lai Viewpoint, Chinese Village, Pam Bok Waterfall, coffee stop, Bamboo Bridge and Pai Canyon.
+          text: "Our fullest tour, with seven stops: the White Buddha, Yun Lai Viewpoint, the Chinese Village, Pam Bok Waterfall, a coffee stop, the Bamboo Bridge and Pai Canyon."
           url: /events/half-day-tour/
         - name: Poppy Pub Crawl
           time: Starting 8pm
-          text: Poppy Bar, Paizy Bar, Why Not and Yellow Sun, then back to Poppy for karaoke.
+          text: "Meet at Poppy Bar at 8pm, then head to Paizy Bar, Why Not and Yellow Sun with the group. We finish back at Poppy for karaoke."
           url: /events/poppy-pub-crawl/
     - day: Thursday
       events:
         - name: Landmarks Tour
           time: "12:45pm – 7pm"
-          text: Chinese Village, waterfall, White Buddha, then Pai Canyon for sunset. Buy tickets at the bar.
+          text: "See Pai's best-known sights in one afternoon. Visit the Chinese Village, a waterfall and the White Buddha, then watch the sun go down over Pai Canyon. Buy tickets at the bar."
           url: /events/landmarks-tour/
         - name: Poppy Pub Quiz
           time: "8pm – 10pm"
-          text: ""
+          text: "Get a team together, order a round and find out who really knows their stuff. Travelling solo? It's an easy way to meet people."
           url: /events/poppy-pub-quiz/
     - day: Friday
       events:
         - name: Tipsy Tubing
           time: "12pm – 7pm"
-          text: Float down the river with us. Get your ticket at the bar.
+          text: "Pai's river, a tube, a drink and a big crowd of new friends. Tickets are 450THB at the bar, including free taxi pick-up and drop-off from the hostel."
           url: /events/tipsy-tubing/
         - name: Karaoke
           time: Starting 7pm
-          text: ""
+          text: "Pick a song and take the mic at the biggest karaoke bar in Pai. Sing solo, drag your friends up with you or cheer from the bar."
           url: /events/karaoke/
     - day: Saturday
       events:
         - name: Half Day Tour
           time: "12:45pm – 7pm"
-          text: White Buddha, Yun Lai Viewpoint, Chinese Village, Pam Bok Waterfall, coffee stop, Bamboo Bridge and Pai Canyon.
+          text: "Our fullest tour, with seven stops: the White Buddha, Yun Lai Viewpoint, the Chinese Village, Pam Bok Waterfall, a coffee stop, the Bamboo Bridge and Pai Canyon."
           url: /events/half-day-tour/
         - name: Tournament Night
           time: Night
-          text: Pool, table football and beer pong tournaments. Pool is 200THB to enter and the winner takes 50%.
+          text: "Compete at pool, table football and beer pong. Pool is 200THB to enter and the winner takes 50%."
           url: /events/tournament-night/
     - day: Sunday
       events:
         - name: Lod Cave Tour
           time: "12:45pm – 7pm"
-          text: Explore Lod Cave with a guide and a bamboo raft ride (when river levels allow), plus the Sai Ngam hot spring, the Kiew Lom viewpoint and the sunset.
+          text: "Explore the caverns of Lod Cave with a guide, riding a bamboo raft when river levels allow. Then it's on to the Sai Ngam hot spring, the Kiew Lom viewpoint and the sunset."
           url: /events/lod-cave-tour/
         - name: Poppy Pub Crawl
           time: Starting 8pm
-          text: Poppy Bar, Paizy Bar, Why Not and Yellow Sun, then back to Poppy for karaoke.
+          text: "Meet at Poppy Bar at 8pm, then head to Paizy Bar, Why Not and Yellow Sun with the group. We finish back at Poppy for karaoke."
           url: /events/poppy-pub-crawl/
 social:
   - icon: x

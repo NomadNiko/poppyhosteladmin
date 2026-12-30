@@ -1,0 +1,46 @@
+---
+// The weekly events table. With `pictures`, each event also shows the picture from its event page.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Text from './Text.astro';
+const { days, pictures = false } = Astro.props;
+const pages = new Map((await getCollection('events')).map((e) => [`/events/${e.id}`, e.data]));
+const pictureFor = (url) => {
+  const page = pictures && pages.get(url.replace(/\/$/, ''));
+  return page && (page.picture ?? page.photos.find((p) => p.image)?.image);
+};
+// Photos by other people keep their credit here too.
+const credits = new Map();
+for (const { url } of days.flatMap((d) => d.events)) {
+  const src = pictureFor(url)?.src;
+  const photo = src && pages.get(url.replace(/\/$/, '')).photos.find((p) => p.image?.src === src && p.credit);
+  if (photo) credits.set(src, photo);
+}
+---
+<ul class:list={['week', { pictures }]}>
+  {days.map((d) => (
+    <li>
+      <h3>{d.day}</h3>
+      {d.events.map((e) => {
+        const picture = pictureFor(e.url);
+        return (
+          <div>
+            {picture && (
+              <a class="picture" href={e.url} tabindex="-1" aria-hidden="true">
+                <Image src={picture} alt="" widths={[360, 720]} sizes="(max-width: 736px) 85vw, 340px" loading="lazy" />
+              </a>
+            )}
+            {e.time && <p class="time">{e.time}</p>}
+            <h4>{e.url ? <a href={e.url}>{e.name}</a> : e.name}</h4>
+            {e.text && <Text text={e.text} />}
+          </div>
+        );
+      })}
+    </li>
+  ))}
+</ul>
+{credits.size > 0 && (
+  <p class="credits">
+    Photos: {[...credits.values()].map((p, i) => <>{i > 0 && '; '}{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</>)}
+  </p>
+)}

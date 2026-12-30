@@ -1,0 +1,26 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Buttons from '../../components/Buttons.astro';
+import Text from '../../components/Text.astro';
+import WeekBoard from '../../components/WeekBoard.astro';
+
+const { events } = (await getEntry('home', 'home'))!.data;
+---
+<Base title="Events | Poppy Hostel" description="What's on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more.">
+  <h1 class="wrap event-title">{events.title || 'Events'}</h1>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="center">
+        {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
+        <Text text={events.text} />
+      </div>
+      <WeekBoard days={events.days} pictures />
+    </div>
+  </section>
+
+  <div class="wrap home-link">
+    <Buttons buttons={[{ label: 'Back to home page', url: '/', color: 'green' }]} />
+  </div>
+</Base>

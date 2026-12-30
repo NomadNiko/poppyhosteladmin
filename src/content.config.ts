@@ -99,6 +99,7 @@ const events = defineCollection({
     description: text,
     intro: text,
     infoTitle: text,
+    picture: z.preprocess((v) => v || undefined, image().optional()),
     price: text,
     details: list(z.object({ label: text, text })),
     extrasTitle: text,
