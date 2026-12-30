@@ -1,5 +1,10 @@
 heading: POPPY HOSTEL
+headingSizes:
+  title: Normal
 welcome:
+  sizes:
+    title: Normal
+    text: Normal
   title: Welcome to Poppy Hostel and Bar
   text: >-
     We are a social and relaxed hostel by day and a party hostel and bar by
@@ -38,6 +43,9 @@ welcome:
       color: blue
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
+featuresSizes:
+  title: Normal
+  text: Normal
 features:
   - icon: location
     title: In the heart of Pai
@@ -49,6 +57,9 @@ features:
     title: Comfy beds, mountain views
     text: Brand new beds, air-conditioning, hot showers and a stunning mountain view from every room.
 bar:
+  sizes:
+    title: Normal
+    text: Normal
   eyebrow: Open 10:00 to 01:00
   title: Poppy Bar
   text: |-
@@ -69,6 +80,9 @@ bar:
     - image: ../assets/site/bar-karaoke-crowd.jpg
       alt: Two people singing karaoke above a crowd in pink and green light
 tubing:
+  sizes:
+    title: Normal
+    text: Normal
   eyebrow: ""
   title: Tipsy Tubing with Poppy
   text: >-
@@ -108,6 +122,9 @@ tubing:
     - image: ../assets/site/tipsey tubing/img-20261204-151044.jpg
       alt: Party crowd under the open-sided shelter
 accommodation:
+  sizes:
+    title: Normal
+    text: Normal
   eyebrow: Stay with us
   title: ACCOMMODATION
   text: We have 3 different rooms on offer in our hostel
@@ -119,6 +136,9 @@ booking:
   show: true
   propertyCode: sxlQ4Z
 events:
+  sizes:
+    title: Normal
+    text: Normal
   eyebrow: Every week at Poppy
   title: EVENTS
   text: Something on every day and every night.

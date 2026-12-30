@@ -16,12 +16,23 @@ content:
     path: src/content/home.yml
     fields:
       - { name: heading, label: Big heading, type: string }
+      - name: headingSizes
+        label: Big heading size
+        type: object
+        fields: &headingSize
+          - { name: title, label: Size, type: select, default: Normal, options: &sizeNames { values: [Extra small, Small, Normal, Large, Extra large] } }
       - name: welcome
         label: Welcome
         type: object
         fields:
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text, description: Leave an empty line to start a new paragraph. }
+          - name: sizes
+            label: Text sizes
+            type: object
+            fields: &sizes
+              - { name: title, label: Titles, type: select, default: Normal, options: *sizeNames }
+              - { name: text, label: Text, type: select, default: Normal, options: *sizeNames }
           - name: buttons
             label: Buttons
             type: object
@@ -32,6 +43,10 @@ content:
               - { name: color, label: Color, type: select, options: { values: [blue, pink, green] } }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
+      - name: featuresSizes
+        label: Three highlights text sizes
+        type: object
+        fields: *sizes
       - name: features
         label: Three highlights
         type: object
@@ -47,6 +62,10 @@ content:
           - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+          - name: sizes
+            label: Text sizes
+            type: object
+            fields: *sizes
           - name: buttons
             label: Buttons
             type: object
@@ -66,6 +85,10 @@ content:
           - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+          - name: sizes
+            label: Text sizes
+            type: object
+            fields: *sizes
           - name: buttons
             label: Buttons
             type: object
@@ -85,6 +108,10 @@ content:
           - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+          - name: sizes
+            label: Text sizes
+            type: object
+            fields: *sizes
           - name: buttons
             label: Buttons
             type: object
@@ -103,6 +130,10 @@ content:
           - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+          - name: sizes
+            label: Text sizes
+            type: object
+            fields: *sizes
           - name: days
             label: Days
             type: object
@@ -137,6 +168,10 @@ content:
     path: src/content/hostel.md
     fields:
       - { name: title, label: Big heading, type: string }
+      - name: headingSizes
+        label: Big heading size
+        type: object
+        fields: *headingSize
       - name: photos
         label: Photos
         type: object
@@ -145,6 +180,10 @@ content:
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - { name: facilitiesTitle, label: Facilities title, type: string }
+      - name: facilitiesSizes
+        label: Facilities text sizes
+        type: object
+        fields: *sizes
       - name: facilities
         label: Facilities
         type: object
@@ -153,6 +192,10 @@ content:
           - { name: title, label: Group, type: string }
           - { name: items, label: Items, type: string, list: true }
       - { name: rulesTitle, label: Rules title, type: string }
+      - name: rulesSizes
+        label: Rules text sizes
+        type: object
+        fields: *sizes
       - { name: body, label: Rules, type: rich-text, options: { media: false } }
       - { name: description, label: Description for search results, type: text }
   - name: events
@@ -164,10 +207,18 @@ content:
     view: { primary: title, fields: [title, description], sort: [title] }
     fields:
       - { name: title, label: Event name, type: string, required: true, description: 'To put an event on the weekly board, go to Home page, then Events.' }
+      - name: headingSizes
+        label: Big heading size
+        type: object
+        fields: *headingSize
       - { name: picture, label: Picture on the events list, type: image, options: { media: site }, description: 'Shown at /events/. If empty, the first carousel photo is used.' }
       - { name: infoTitle, label: Title above the text, type: string }
       - { name: price, label: Price, type: string, description: Optional. }
       - { name: intro, label: Text, type: text }
+      - name: infoSizes
+        label: Text sizes
+        type: object
+        fields: *sizes
       - name: details
         label: Details (days, time and so on)
         type: object
@@ -177,6 +228,10 @@ content:
           - { name: text, label: Text, type: string }
       - { name: extrasTitle, label: Extras title, type: string }
       - { name: extrasText, label: Extras text, type: text }
+      - name: extrasSizes
+        label: Extras text sizes
+        type: object
+        fields: *sizes
       - name: extras
         label: Extras
         type: object
@@ -186,6 +241,10 @@ content:
           - { name: price, label: Price, type: string }
       - { name: recommendTitle, label: Recommendation title, type: string }
       - { name: recommendText, label: Recommendation, type: text }
+      - name: recommendSizes
+        label: Recommendation text sizes
+        type: object
+        fields: *sizes
       - { name: photoFocus, label: Part of tall photos to show, type: select, options: { values: [top, middle, bottom] } }
       - name: photos
         label: Carousel photos
@@ -205,6 +264,10 @@ content:
     fields:
       - { name: title, label: Title, type: string }
       - { name: text, label: Text, type: text }
+      - name: sizes
+        label: Text sizes
+        type: object
+        fields: *sizes
       - { name: buttonLabel, label: Button label, type: string }
       - { name: image, label: Picture, type: image, options: { media: site } }
       - { name: imageAlt, label: Picture description, type: string }

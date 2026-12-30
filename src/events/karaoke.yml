@@ -17,3 +17,14 @@ photos:
     alt: Guests singing karaoke under colourful lights
   - image: ../assets/site/bar-karaoke-crowd.jpg
     alt: Two people singing karaoke above a crowd in pink and green light
+headingSizes:
+  title: Normal
+infoSizes:
+  title: Normal
+  text: Normal
+extrasSizes:
+  title: Normal
+  text: Normal
+recommendSizes:
+  title: Normal
+  text: Normal

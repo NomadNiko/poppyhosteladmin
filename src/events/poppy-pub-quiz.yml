@@ -15,3 +15,14 @@ photoFocus: middle
 photos:
   - image: ../assets/site/pub-quiz.jpg
     alt: Poppy Bar and Hostel Pub Quiz poster
+headingSizes:
+  title: Normal
+infoSizes:
+  title: Normal
+  text: Normal
+extrasSizes:
+  title: Normal
+  text: Normal
+recommendSizes:
+  title: Normal
+  text: Normal

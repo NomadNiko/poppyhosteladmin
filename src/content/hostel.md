@@ -8,6 +8,14 @@ photos:
     alt: Two views of a dorm with curtained metal bunk beds
   - image: ../assets/site/bunk-bed.jpg
     alt: Lower bunk with navy bedding behind the bunk ladder
+headingSizes:
+  title: Normal
+facilitiesSizes:
+  title: Normal
+  text: Normal
+rulesSizes:
+  title: Normal
+  text: Normal
 facilitiesTitle: Facilities
 facilities:
   - title: Free

@@ -3,3 +3,6 @@ text: Elit vis risus sociis magna vulputate orci gravida nec porttitor sit. Pret
 buttonLabel: Continue
 image: ../assets/site/pub-quiz.jpg
 imageAlt: Poppy Bar and Hostel Pub Quiz poster
+sizes:
+  title: Normal
+  text: Normal

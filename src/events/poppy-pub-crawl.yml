@@ -15,3 +15,14 @@ photoFocus: middle
 photos:
   - image: ../assets/site/bar-counter.jpg
     alt: Smiling guests with drinks at the bar under woven lamps
+headingSizes:
+  title: Normal
+infoSizes:
+  title: Normal
+  text: Normal
+extrasSizes:
+  title: Normal
+  text: Normal
+recommendSizes:
+  title: Normal
+  text: Normal

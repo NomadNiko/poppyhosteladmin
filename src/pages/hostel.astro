@@ -2,13 +2,14 @@
 import { getEntry, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { widths, quality, sizes } from '../utils/images';
+import { textSizes } from '../utils/textSizes';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
 import CloudbedsWidget from '../components/CloudbedsWidget.astro';
 
 const entry = (await getEntry('hostel', 'hostel'))!;
-const { title, description, photos, facilitiesTitle, facilities, rulesTitle } = entry.data;
+const { title, headingSizes, description, photos, facilitiesTitle, facilitiesSizes, facilities, rulesTitle, rulesSizes } = entry.data;
 const { Content } = await render(entry);
 const shown = photos.filter((p) => p.image);
 const { booking } = (await getEntry('home', 'home'))!.data;
@@ -17,7 +18,7 @@ const showBooking = booking.show && booking.propertyCode;
 <Base title={`${title} | Poppy Hostel`} description={description}>
   <Fragment slot="head">{showBooking && <CloudbedsLoader />}</Fragment>
 
-  <h1 class="wrap">{title}</h1>
+  <h1 class="wrap" style={textSizes(headingSizes)}>{title}</h1>
 
   {shown.length > 0 && (
     <section class="wrap" aria-label="Photos">
@@ -32,7 +33,7 @@ const showBooking = booking.show && booking.propertyCode;
   )}
 
   {facilities.length > 0 && (
-    <section class="wrap" id="facilities">
+    <section class="wrap" id="facilities" style={textSizes(facilitiesSizes)}>
       <h2 class="center">{facilitiesTitle}</h2>
       <ul class="facilities">
         {facilities.map((group) => (
@@ -45,7 +46,7 @@ const showBooking = booking.show && booking.propertyCode;
     </section>
   )}
 
-  <section class="band" id="rules">
+  <section class="band" id="rules" style={textSizes(rulesSizes)}>
     <div class="wrap prose">
       <h2>{rulesTitle}</h2>
       <Content />

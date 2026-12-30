@@ -24,6 +24,9 @@ const link = text.transform((v) => v || '#')
 const list = <T extends z.ZodType>(item: T) =>
   z.array(item).nullish().transform((v) => v ?? [])
 
+// Text size choices; anything unknown or cleared counts as Normal.
+const sizes = z.object({ title: text, text }).nullish().catch(null).transform((v) => v ?? {})
+
 const buttons = list(
   z.object({
     label: text,
@@ -39,8 +42,10 @@ const home = defineCollection({
     return z.object({
       seo: z.object({ title: text, description: text }),
       heading: text,
-      welcome: z.object({ title: text, text, buttons, image: photo, imageAlt: text }),
+      headingSizes: sizes,
+      welcome: z.object({ title: text, text, sizes, buttons, image: photo, imageAlt: text }),
       booking: z.object({ show: z.boolean().nullish(), propertyCode: text }),
+      featuresSizes: sizes,
       features: list(
         z.object({
           icon: z.enum(['location', 'music', 'bed', 'check', 'person', 'refresh']).nullish().transform((v) => v ?? 'check'),
@@ -48,18 +53,20 @@ const home = defineCollection({
           text,
         }),
       ),
-      tubing: z.object({ eyebrow: text, title: text, text, buttons, photos: list(z.object({ image: photo, alt: text })) }),
+      tubing: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
       accommodation: z.object({
         eyebrow: text,
         title: text,
         text,
+        sizes,
         buttons,
       }),
-      bar: z.object({ eyebrow: text, title: text, text, buttons, photos: list(z.object({ image: photo, alt: text })) }),
+      bar: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
       events: z.object({
         eyebrow: text,
         title: text,
         text,
+        sizes,
         days: list(
           z.object({ day: text, events: list(z.object({ name: text, time: text, text, url: text })) }),
         ),
@@ -76,6 +83,7 @@ const hostel = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: text,
+      headingSizes: sizes,
       description: text,
       photos: list(
         z.object({
@@ -84,8 +92,10 @@ const hostel = defineCollection({
         }),
       ),
       facilitiesTitle: text,
+      facilitiesSizes: sizes,
       facilities: list(z.object({ title: text, items: list(text) })),
       rulesTitle: text,
+      rulesSizes: sizes,
     }),
 })
 
@@ -94,8 +104,12 @@ const events = defineCollection({
   loader: glob({ base: './src/events', pattern: '*.yml' }),
   schema: ({ image }) => z.object({
     title: text,
+    headingSizes: sizes,
     description: text,
     intro: text,
+    infoSizes: sizes,
+    extrasSizes: sizes,
+    recommendSizes: sizes,
     infoTitle: text,
     picture: z.preprocess((v) => v || undefined, image().optional()),
     price: text,
@@ -124,6 +138,7 @@ const thankYou = defineCollection({
     z.object({
       title: text,
       text,
+      sizes,
       buttonLabel: text,
       image: z.preprocess((v) => v || undefined, image().optional()),
       imageAlt: text,

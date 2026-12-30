@@ -9,9 +9,10 @@ import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
 import Text from '../components/Text.astro';
 import WeekBoard from '../components/WeekBoard.astro';
+import { textSizes } from '../utils/textSizes';
 
 const { data } = (await getEntry('home', 'home'))!;
-const { seo, heading, welcome, booking, features, tubing, accommodation, bar, events, social } = data;
+const { seo, heading, headingSizes, welcome, booking, featuresSizes, features, tubing, accommodation, bar, events, social } = data;
 const showBooking = booking.show && booking.propertyCode;
 const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', email: 'Email' };
 ---
@@ -21,9 +22,9 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     {showBooking && <CloudbedsLoader />}
   </Fragment>
 
-  <h1 class="wrap">{heading}</h1>
+  <h1 class="wrap" style={textSizes(headingSizes)}>{heading}</h1>
 
-  <section class="band">
+  <section class="band" style={textSizes(welcome.sizes)}>
     <div class="wrap split">
       <div>
         <h2 class="large">{welcome.title}</h2>
@@ -43,7 +44,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
   </section>
 
   {features.length > 0 && (
-    <section class="wrap">
+    <section class="wrap" style={textSizes(featuresSizes)}>
       <ul class="features">
         {features.map((f) => (
           <li>
@@ -56,7 +57,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </section>
   )}
 
-  <section class="wrap split bar" id="bar">
+  <section class="wrap split bar" id="bar" style={textSizes(bar.sizes)}>
     <div>
       {bar.eyebrow && <p class="eyebrow">{bar.eyebrow}</p>}
       <h2>{bar.title}</h2>
@@ -66,7 +67,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     <Carousel photos={bar.photos} label="Poppy Bar photos" />
   </section>
 
-  <section class="band">
+  <section class="band" style={textSizes(tubing.sizes)}>
     <div class="wrap split photo-first">
       <Carousel photos={tubing.photos} label="Tipsy Tubing photos" focus="65%" />
       <div>
@@ -78,7 +79,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </div>
   </section>
 
-  <section class="wrap center intro" id="accommodation">
+  <section class="wrap center intro" id="accommodation" style={textSizes(accommodation.sizes)}>
     {accommodation.eyebrow && <p class="eyebrow">{accommodation.eyebrow}</p>}
     <h2>{accommodation.title}</h2>
     <Text text={accommodation.text} />
@@ -88,7 +89,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
   {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   {events.days.length > 0 && (
-    <section class="band" id="events">
+    <section class="band" id="events" style={textSizes(events.sizes)}>
       <div class="wrap">
         <div class="center">
           {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}

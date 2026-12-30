@@ -17,3 +17,14 @@ photoFocus: middle
 photos:
   - image: ../assets/site/bar-pool-table.jpg
     alt: Pool table beside the dance floor at Poppy Bar
+headingSizes:
+  title: Normal
+infoSizes:
+  title: Normal
+  text: Normal
+extrasSizes:
+  title: Normal
+  text: Normal
+recommendSizes:
+  title: Normal
+  text: Normal

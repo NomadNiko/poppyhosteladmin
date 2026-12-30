@@ -60,3 +60,14 @@ photos:
     alt: Friends chatting in the sun by the trees
   - image: ../assets/site/tipsey tubing/img-20261204-151044.jpg
     alt: Party crowd under the open-sided shelter
+headingSizes:
+  title: Normal
+infoSizes:
+  title: Normal
+  text: Normal
+extrasSizes:
+  title: Normal
+  text: Normal
+recommendSizes:
+  title: Normal
+  text: Normal
