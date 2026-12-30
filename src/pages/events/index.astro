@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { pictureCredits } from '../../utils/eventPictures';
 import { textSizes, longestWord } from '../../utils/textSizes';
 import Base from '../../layouts/Base.astro';
 import Buttons from '../../components/Buttons.astro';
@@ -8,7 +9,7 @@ import WeekBoard from '../../components/WeekBoard.astro';
 
 const { events } = (await getEntry('home', 'home'))!.data;
 ---
-<Base title="Events | Poppy Hostel" description="What's on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more.">
+<Base title="Events | Poppy Hostel" description="What's on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more." credits={pictureCredits(events.days)}>
   <h1 class="wrap event-title" style={[longestWord(events.title || 'Events'), textSizes(events.sizes)].filter(Boolean).join('; ')}>{events.title || 'Events'}</h1>
 
   <section class="band" style={textSizes(events.sizes)}>

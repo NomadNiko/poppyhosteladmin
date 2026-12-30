@@ -1,0 +1,14 @@
+---
+// The copyright line, with credits for other people's photos below it.
+const { credits = [] } = Astro.props;
+const shown = [...new Map(credits.map((p) => [p.credit, p])).values()];
+---
+<footer class="wrap footer">
+  <p>© <span id="year">{new Date().getFullYear()}</span> Poppy Hostel. All rights reserved.</p>
+  {shown.length > 0 && (
+    <p class="credits">
+      Photos: {shown.map((p, i) => <>{i > 0 && '; '}{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</>)}
+    </p>
+  )}
+</footer>
+<script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>

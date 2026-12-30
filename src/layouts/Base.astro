@@ -1,6 +1,8 @@
 ---
 import '../styles/site.css';
-const { title, description } = Astro.props;
+import Footer from '../components/Footer.astro';
+// credits: photos on this page that need one, as { credit, creditUrl }.
+const { title, description, credits } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,5 +22,6 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <main><slot /></main>
+    <Footer credits={credits} />
   </body>
 </html>

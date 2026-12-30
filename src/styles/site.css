@@ -46,8 +46,6 @@ h3 + .text { margin-top: 1rem; }
   cursor: pointer; transition: transform .25s, background-color .25s;
 }
 .button:hover { transform: scale(1.025); background-color: var(--indigo-light); }
-.quick-links .buttons { gap: .625rem; margin-top: 1.25rem; }
-.quick-links .button { height: 2.25rem; padding: 0 .875rem; font-size: .8125rem; line-height: calc(2.25rem - 2px); }
 .green { background-color: #4de805; }
 .blue { background-color: #00a3ff; }
 .pink { background-color: #fa055d; }
@@ -62,9 +60,33 @@ h3 + .text { margin-top: 1rem; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 
 .booking cb-immersive-experience { display: block; }
-.hero-side { width: 20.25rem; max-width: 100%; }
-.hero-side h3 { margin-top: 1.25rem; font-size: calc(1.375rem * var(--title)); }
-.hero-side cb-property-date-picker { display: block; margin-top: .625rem; }
+
+/* Home page hero: the photo fades into navy, with the booking bar as the main action. */
+main:has(> .hero) { padding-top: 0; }
+.hero { position: relative; isolation: isolate; padding-bottom: 3.5rem; background: var(--ink); color: #fff; overflow: hidden; }
+.hero-photo { position: absolute; z-index: -1; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 60%); mask-image: linear-gradient(to right, transparent 8%, #000 60%); }
+.hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(11 16 38 / .75), rgb(11 16 38 / .1) 9rem, rgb(11 16 38 / .1) 55%, rgb(11 16 38 / .85)); }
+.menu { padding-block: 1.25rem; }
+.menu ul { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
+.menu a:not(.button) { display: block; padding: .5rem 0; color: #fff; font-size: .875rem; font-weight: 700; text-decoration: none; text-shadow: 0 0 .5rem var(--ink); }
+.menu a:not(.button):hover { color: #74ff51; }
+.menu .button { height: 2.25rem; padding: 0 1rem; border-color: transparent; color: var(--ink); line-height: calc(2.25rem - 2px); }
+.menu .button:hover { background-color: #74ff51; }
+.hero a:focus-visible { outline-color: #fff; }
+.hero-text { padding-block: 5rem 3.5rem; }
+.hero h1 { max-width: 7em; line-height: 1; text-align: left; }
+.hero .text { max-width: 27rem; margin-top: 1.5rem; color: rgb(255 255 255 / .9); font-size: calc(1.125rem * var(--text)); line-height: 1.6; }
+.book-card { padding: 1.5rem 2rem 1.75rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .35); color: var(--ink); }
+.book-card cb-property-date-picker { display: block; min-height: 3.5rem; margin-top: 1rem; }
+/* Cloudbeds' own picker, matched to the site: no card inside the card, and a green button. The id outranks their rules. */
+#book-now .cb-search-card { padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; border-radius: 0; }
+#book-now .cb-search-card > div { border: 1px solid var(--line); border-radius: .75rem; }
+#book-now [data-testid$="search-button"] { height: 3.5rem; border-radius: .75rem; background: #4de805; color: var(--ink); font-weight: 700; }
+#book-now [data-testid$="search-button"] * { color: inherit; font-weight: inherit; }
+#book-now [data-testid$="search-button"]:hover:not(:disabled) { background: #74ff51; }
+#book-now [data-testid$="search-button"]:disabled { opacity: 1; pointer-events: none; }
+.hostel .carousel { max-width: 42rem; margin: 2rem auto; }
+.hostel .text { max-width: 42rem; margin-inline: auto; }
 
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; text-align: center; }
 .badge { display: flex; align-items: center; justify-content: center; width: 6rem; height: 6rem; margin: 0 auto 2rem; border: 1px solid var(--line); border-radius: 1rem; background: #f5f7ff; }
@@ -133,7 +155,8 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .dots button[aria-current] { background-image: radial-gradient(circle, var(--indigo) .35rem, transparent .4rem); }
 
 .bar { grid-template-columns: calc(40% - 2rem) calc(60% - 2rem); }
-.credits { margin-top: 1rem; color: var(--muted); font-size: .75rem; text-align: center; }
+.footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; text-align: center; }
+.credits { margin-top: .5rem; font-size: .75rem; }
 .credits a { color: inherit; }
 /* --letters: length of the longest word, so a large size never splits it. */
 .event-title { --fit: calc((min(100vw, 65rem) - 2 * var(--side)) / (var(--letters, 10) * .74)); font-size: min(5.75rem * var(--title), var(--fit)); text-transform: uppercase; }
@@ -192,7 +215,19 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .buttons { margin-top: 1.6875rem; justify-content: center; }
   .split, .bar, .features { grid-template-columns: minmax(0, 1fr); }
   .split { gap: 3rem; text-align: center; }
-  .hero-side { margin-inline: auto; }
+  .hero { padding-bottom: 2.5rem; }
+  .hero-photo { width: 100%; height: 22rem; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+  .menu { padding-block: .75rem; padding-inline: 0; }
+  .menu ul { flex-wrap: nowrap; gap: 1.5rem; padding: .25rem var(--side); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .hero-text { padding-block: 9.5rem 2rem; text-align: center; }
+  .hero h1 { max-width: none; text-align: center; }
+  .hero .text { margin: 1rem auto 0; font-size: calc(1rem * var(--text)); }
+  .book-card { padding: 1.5rem 1.25rem; text-align: center; }
+  #book-now .cb-search-card > div { padding: 0; border: 0; }
+  #book-now .cb-search-card { gap: .75rem; }
+  #book-now .cb-search-card [data-testid$="-date-picker"] { padding: .375rem; border: 1px solid var(--line); border-radius: .75rem; }
+  #book-now [data-testid$="checkin-input"], #book-now [data-testid$="checkout-input"], #book-now [data-testid$="-input"] * { font-size: .9375rem; }
+  .book-card h2 { font-size: calc(1.5rem * var(--title)); }
   .photo { height: 19.375rem; margin-inline: auto; }
   .features { gap: 3rem; }
   .badge { margin-bottom: 1.5rem; }
@@ -207,7 +242,6 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 @media (max-width: 480px) {
   .photo { height: 15.5rem; }
   .buttons { flex-direction: column; }
-  .quick-links .buttons { flex-direction: row; }
 }
 
 @media (max-width: 360px) {

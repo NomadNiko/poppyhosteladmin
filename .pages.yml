@@ -22,10 +22,10 @@ content:
         fields: &headingSize
           - { name: title, label: Size, type: select, default: Normal, options: &sizeNames { values: [Extra small, Small, Normal, Large, Extra large] } }
       - name: welcome
-        label: Welcome
+        label: Top of the page (hero)
         type: object
         fields:
-          - { name: title, label: Title, type: string }
+          - { name: title, label: Title above the date picker, type: string }
           - { name: text, label: Text, type: text, description: Leave an empty line to start a new paragraph. }
           - name: sizes
             label: Text sizes
@@ -34,15 +34,38 @@ content:
               - { name: title, label: Titles, type: select, default: Normal, options: *sizeNames }
               - { name: text, label: Text, type: select, default: Normal, options: *sizeNames }
           - name: buttons
-            label: Buttons
+            label: Menu links (green ones show as a button)
             type: object
             list: { collapsible: { summary: '{label}' } }
             fields: &buttons
               - { name: label, label: Label, type: string }
-              - { name: url, label: Link, type: string, description: 'A full address, a page such as /hostel/, or a home page section: #book, #accommodation, #bar or #events.' }
+              - { name: url, label: Link, type: string, description: 'A full address, a page such as /hostel/, or a home page section: #book, #hostel, #accommodation, #bar or #events.' }
               - { name: color, label: Color, type: select, options: { values: [blue, pink, green] } }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
+      - name: hostel
+        label: Hostel section
+        type: object
+        fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - name: sizes
+            label: Text sizes
+            type: object
+            fields: *sizes
+          - name: buttons
+            label: Buttons
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
+          - name: photos
+            label: Carousel photos
+            type: object
+            list: { collapsible: { summary: '{alt}' } }
+            fields:
+              - { name: image, label: Photo, type: image, options: { media: site } }
+              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: featuresSizes
         label: Three highlights text sizes
         type: object

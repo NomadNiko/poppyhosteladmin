@@ -44,6 +44,7 @@ const home = defineCollection({
       heading: text,
       headingSizes: sizes,
       welcome: z.object({ title: text, text, sizes, buttons, image: photo, imageAlt: text }),
+      hostel: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
       booking: z.object({ show: z.boolean().nullish(), propertyCode: text }),
       featuresSizes: sizes,
       features: list(

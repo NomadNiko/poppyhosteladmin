@@ -5,20 +5,8 @@ welcome:
   sizes:
     title: Normal
     text: Normal
-  title: Welcome to Poppy Hostel and Bar
-  text: >-
-    We are a social and relaxed hostel by day and a party hostel and bar by
-    night. Located at the end of Pai Walking Street, we are the perfect location
-    to experience and enjoy Pai's popular bars, coffee shops and the amazing
-    street food along the main street.
-
-
-    As well as this we offer many amenities including a daily and nightly
-    activity schedule, TIPSY TUBING, 2 pool tables, beer pong, nightly karaoke,
-    room balconies and much more!
-
-
-    See quick links below:
+  title: Book Poppy Hostel Now!
+  text: A social, relaxed hostel by day and a party hostel and bar by night, at the end of Pai Walking Street.
   buttons:
     - label: Book Now
       url: "#book"
@@ -43,6 +31,35 @@ welcome:
       color: blue
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
+hostel:
+  sizes:
+    title: Normal
+    text: Normal
+  eyebrow: The hostel
+  title: Welcome to Poppy Hostel and Bar
+  text: >-
+    We are a social and relaxed hostel by day and a party hostel and bar by
+    night. Located at the end of Pai Walking Street, we are the perfect location
+    to experience and enjoy Pai's popular bars, coffee shops and the amazing
+    street food along the main street.
+
+
+    As well as this we offer many amenities including a daily and nightly
+    activity schedule, TIPSY TUBING, 2 pool tables, beer pong, nightly karaoke,
+    room balconies and much more!
+  buttons:
+    - label: More about the hostel
+      url: /hostel/
+      color: green
+  photos:
+    - image: ../assets/site/pod-dorm.jpg
+      alt: Sleeping-pod dorm with curtains, reading lights, lockers and a balcony
+    - image: ../assets/site/dorm-pods.jpg
+      alt: Dorm with two levels of curtained sleeping pods, lockers underneath and a balcony door
+    - image: ../assets/site/dorm-bunks.jpg
+      alt: Two views of a dorm with curtained metal bunk beds
+    - image: ../assets/site/bunk-bed.jpg
+      alt: Lower bunk with navy bedding behind the bunk ladder
 featuresSizes:
   title: Normal
   text: Normal
@@ -214,8 +231,6 @@ events:
           text: "Meet at Poppy Bar at 8pm, then head to Paizy Bar, Why Not and Yellow Sun with the group. We finish back at Poppy for karaoke."
           url: /events/poppy-pub-crawl/
 social:
-  - icon: x
-    url: "#"
   - icon: facebook
     url: "#"
   - icon: instagram
