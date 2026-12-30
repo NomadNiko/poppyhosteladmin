@@ -14,9 +14,6 @@ welcome:
     - label: Hostel
       url: /hostel/
       color: blue
-    - label: Hostel Info & Rules
-      url: /hostel/
-      color: blue
     - label: Poppy Bar
       url: "#bar"
       color: pink

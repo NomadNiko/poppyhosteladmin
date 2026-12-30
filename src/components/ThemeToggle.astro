@@ -1,0 +1,25 @@
+<button class="theme-toggle" type="button" aria-label="Dark mode" hidden>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor" /></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+</button>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const root = document.documentElement;
+  const update = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  button.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* Private browsing: lasts for this page. */ }
+  });
+  new MutationObserver(update).observe(root, { attributeFilter: ['data-theme'] });
+  update();
+  button.hidden = false;
+</script>
+<style is:global>
+  .theme-toggle { position: absolute; z-index: 5; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #dde2f0; border-radius: 50%; background: #fff; color: #515dff; cursor: pointer; }
+  @media (max-width: 736px) { .theme-toggle { top: 8px; right: 10px; } }
+  .theme-toggle[hidden], .theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+  .theme-toggle svg { width: 22px; height: 22px; }
+  [data-theme="dark"] .theme-toggle { border-color: #2f3868; background: #182044; color: #74ff51; }
+  [data-theme="dark"] .theme-toggle .sun { display: block; }
+  .theme-toggle:focus-visible { outline: 3px solid #515dff; outline-offset: 2px; }
+</style>

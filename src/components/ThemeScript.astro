@@ -1,0 +1,16 @@
+---
+// In the page head, before anything is drawn, so a dark page never flashes white.
+// Follows the visitor's device until they choose with the button (ThemeToggle).
+---
+<meta name="color-scheme" content="light dark" />
+<script is:inline>
+  (() => {
+    const device = matchMedia('(prefers-color-scheme: dark)');
+    const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+    const apply = () => { document.documentElement.dataset.theme = saved() || (device.matches ? 'dark' : 'light'); };
+    apply();
+    device.addEventListener('change', apply);
+    addEventListener('storage', apply);
+    addEventListener('pageshow', apply);
+  })();
+</script>

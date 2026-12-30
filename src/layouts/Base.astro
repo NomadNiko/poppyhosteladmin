@@ -1,6 +1,8 @@
 ---
 import '../styles/site.css';
 import Footer from '../components/Footer.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 // credits: photos on this page that need one, as { credit, creditUrl }.
 const { title, description, credits } = Astro.props;
 ---
@@ -9,7 +11,7 @@ const { title, description, credits } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light only" />
+    <ThemeScript />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -21,6 +23,7 @@ const { title, description, credits } = Astro.props;
     <slot name="head" />
   </head>
   <body>
+    <ThemeToggle />
     <main><slot /></main>
     <Footer credits={credits} />
   </body>
