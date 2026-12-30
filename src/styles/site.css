@@ -108,10 +108,13 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .dots button[aria-current] { background-image: radial-gradient(circle, var(--indigo) .35rem, transparent .4rem); }
 
 .bar { grid-template-columns: calc(40% - 2rem) calc(60% - 2rem); }
-.tubing { align-items: start; }
-.tubing .price { margin: .5rem 0 .75rem; }
+.event-title { text-transform: uppercase; }
+.event { align-items: start; }
+.event .price { margin: .5rem 0 .75rem; }
 .details { margin-top: 1.5rem; }
 .details div { padding: .75rem 0; border-top: 1px solid var(--line); }
+.details.card { margin-top: 0; padding: .5rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; }
+.details.card div:first-child { border-top: 0; }
 .details dt { font-weight: 700; }
 .details dd { color: var(--muted); }
 .extras { margin-top: 1.5rem; padding: .5rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: #fff; text-align: left; }
@@ -153,6 +156,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   h1 { font-size: 3.5rem; letter-spacing: -.04375rem; }
   h2, h1.plain { letter-spacing: -.065625rem; }
   h2.large { letter-spacing: -.109375rem; }
+  .event-title { font-size: min(3.5rem, 11vw); }
   .eyebrow { margin-bottom: 1.125rem; letter-spacing: .175rem; margin-right: -.175rem; }
   h2 + .text, h1.plain + .text { margin-top: .9375rem; }
   h3 + .text { margin-top: .75rem; }

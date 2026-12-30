@@ -28,7 +28,7 @@ content:
             list: { collapsible: { summary: '{label}' } }
             fields: &buttons
               - { name: label, label: Label, type: string }
-              - { name: url, label: Link, type: string, description: 'A full address, or #accommodation to jump to the rooms.' }
+              - { name: url, label: Link, type: string, description: 'A full address, a page such as /hostel/, or a home page section: #book, #accommodation, #bar or #events.' }
               - { name: color, label: Color, type: select, options: { values: [blue, pink, green] } }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
@@ -122,7 +122,7 @@ content:
                   - { name: name, label: Event, type: string }
                   - { name: time, label: Time, type: string }
                   - { name: text, label: Text, type: text }
-                  - { name: url, label: Link, type: string, description: 'Optional. For example, /tipsy-tubing/.' }
+                  - { name: url, label: Link, type: string, description: 'The event page, for example /events/karaoke/.' }
       - name: social
         label: Social links
         type: object
@@ -160,17 +160,20 @@ content:
       - { name: rulesTitle, label: Rules title, type: string }
       - { name: body, label: Rules, type: rich-text, options: { media: false } }
       - { name: description, label: Description for search results, type: text }
-  - name: tipsy-tubing
-    label: Tipsy Tubing page
-    type: file
-    path: src/content/tipsy-tubing.yml
+  - name: events
+    label: Event pages
+    type: collection
+    path: src/events
+    filename: '{primary}.yml'
+    format: yaml
+    view: { primary: title, fields: [title, description], sort: [title] }
     fields:
-      - { name: title, label: Big heading, type: string }
-      - { name: ticketTitle, label: Ticket title, type: string }
-      - { name: price, label: Ticket price, type: string }
+      - { name: title, label: Event name, type: string, required: true, description: 'To put an event on the weekly board, go to Home page, then Events.' }
+      - { name: infoTitle, label: Title above the text, type: string }
+      - { name: price, label: Price, type: string, description: Optional. }
       - { name: intro, label: Text, type: text }
       - name: details
-        label: Ticket details
+        label: Details (days, time and so on)
         type: object
         list: { collapsible: { summary: '{label}: {text}' } }
         fields:
@@ -187,6 +190,7 @@ content:
           - { name: price, label: Price, type: string }
       - { name: recommendTitle, label: Recommendation title, type: string }
       - { name: recommendText, label: Recommendation, type: text }
+      - { name: photoFocus, label: Part of tall photos to show, type: select, options: { values: [top, middle, bottom] } }
       - name: photos
         label: Carousel photos
         type: object

@@ -91,13 +91,14 @@ const hostel = defineCollection({
     }),
 })
 
-const tubing = defineCollection({
-  loader: glob({ base: './src/content', pattern: 'tipsy-tubing.yml' }),
+// One page per file, at /events/<file name>/.
+const events = defineCollection({
+  loader: glob({ base: './src/events', pattern: '*.yml' }),
   schema: ({ image }) => z.object({
     title: text,
     description: text,
     intro: text,
-    ticketTitle: text,
+    infoTitle: text,
     price: text,
     details: list(z.object({ label: text, text })),
     extrasTitle: text,
@@ -105,6 +106,7 @@ const tubing = defineCollection({
     extras: list(z.object({ name: text, price: text })),
     recommendTitle: text,
     recommendText: text,
+    photoFocus: z.enum(['top', 'middle', 'bottom']).nullish().catch('middle').transform((v) => v ?? 'middle'),
     photos: list(
       z.object({ image: z.preprocess((v) => v || undefined, image().optional()), alt: text }),
     ),
@@ -123,4 +125,4 @@ const thankYou = defineCollection({
     }),
 })
 
-export const collections = { blog, home, hostel, tubing, thankYou }
+export const collections = { blog, home, hostel, events, thankYou }

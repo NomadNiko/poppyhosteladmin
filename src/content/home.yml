@@ -15,15 +15,27 @@ welcome:
 
     See quick links below:
   buttons:
+    - label: Book Now
+      url: "#book"
+      color: green
     - label: Accommodation
       url: "#accommodation"
       color: blue
+    - label: Hostel Info & Rules
+      url: /hostel/
+      color: blue
+    - label: Poppy Bar
+      url: "#bar"
+      color: pink
+    - label: Events
+      url: "#events"
+      color: pink
+    - label: Tipsy Tubing
+      url: /events/tipsy-tubing/
+      color: pink
     - label: Instagram
       url: https://www.instagram.com/poppyhostelbar
-      color: pink
-    - label: Hostel
-      url: /hostel/
-      color: green
+      color: blue
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
 booking:
@@ -49,7 +61,7 @@ tubing:
     We also offer extra packages including drinks and Tubing must haves
   buttons:
     - label: Tubing info and prices
-      url: /tipsy-tubing/
+      url: /events/tipsy-tubing/
       color: green
   photos:
     - image: ../assets/site/tipsy-tubing-flyer.jpg
@@ -106,71 +118,71 @@ events:
         - name: Landmarks Tour
           time: "12:45pm – 7pm"
           text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
-          url: ""
+          url: /events/landmarks-tour/
         - name: Music Bingo, then karaoke
           time: "8pm – 10pm"
           text: Karaoke starts after the bingo.
-          url: ""
+          url: /events/music-bingo/
     - day: Tuesday
       events:
         - name: Tipsy Tubing
           time: "12pm – 7pm"
           text: Float down the river with us. Get your ticket at the bar.
-          url: /tipsy-tubing/
+          url: /events/tipsy-tubing/
         - name: Karaoke
           time: Starting 7pm
           text: ""
-          url: ""
+          url: /events/karaoke/
     - day: Wednesday
       events:
         - name: Half Day Tour
           time: "12:45pm – 7pm"
           text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
-          url: ""
+          url: /events/half-day-tour/
         - name: Poppy Pub Crawl
           time: Night
           text: ""
-          url: ""
+          url: /events/poppy-pub-crawl/
     - day: Thursday
       events:
         - name: Landmarks Tour
           time: "12:45pm – 7pm"
           text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
-          url: ""
+          url: /events/landmarks-tour/
         - name: Poppy Pub Quiz
           time: "8pm – 10pm"
           text: ""
-          url: ""
+          url: /events/poppy-pub-quiz/
     - day: Friday
       events:
         - name: Tipsy Tubing
           time: "12pm – 7pm"
           text: Float down the river with us. Get your ticket at the bar.
-          url: /tipsy-tubing/
+          url: /events/tipsy-tubing/
         - name: Karaoke
           time: Starting 7pm
           text: ""
-          url: ""
+          url: /events/karaoke/
     - day: Saturday
       events:
         - name: Half Day Tour
           time: "12:45pm – 7pm"
           text: Visit the White Buddha, a viewpoint, a waterfall, the Chinese Village and the Bamboo Bridge, then watch the sunset at Pai Canyon.
-          url: ""
+          url: /events/half-day-tour/
         - name: Tournament Night
           time: Night
           text: Pool, table football and beer pong tournaments.
-          url: ""
+          url: /events/tournament-night/
     - day: Sunday
       events:
         - name: Lod Cave Tour
           time: "12:45pm – 7pm"
           text: Explore Lod Cave with a guide and a bamboo raft ride (when river levels allow), plus the Sai Ngam hot spring, the Kiew Lom viewpoint and the sunset.
-          url: ""
+          url: /events/lod-cave-tour/
         - name: Poppy Pub Crawl
           time: Night
           text: ""
-          url: ""
+          url: /events/poppy-pub-crawl/
 social:
   - icon: x
     url: "#"

@@ -1,0 +1,16 @@
+title: Music Bingo
+description: Music Bingo at Poppy Bar in Pai, every Monday, 8pm to 10pm, followed by karaoke.
+infoTitle: About this night
+price: ""
+intro: Bingo with songs instead of numbers. Stay on afterwards, because karaoke starts when the bingo ends.
+details:
+  - label: Day
+    text: Monday
+  - label: Time
+    text: 8pm to 10pm, then karaoke
+  - label: Where
+    text: Poppy Bar
+photoFocus: middle
+photos:
+  - image: ../assets/site/bar-counter.jpg
+    alt: Smiling guests with drinks at the bar under woven lamps

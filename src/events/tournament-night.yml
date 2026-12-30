@@ -1,0 +1,16 @@
+title: Tournament Night
+description: Pool, table football and beer pong tournaments at Poppy Hostel in Pai, every Saturday night.
+infoTitle: About this night
+price: ""
+intro: Three tournaments in one night. Play one or play them all.
+details:
+  - label: Day
+    text: Saturday
+  - label: Time
+    text: Night
+  - label: Tournaments
+    text: Pool, table football and beer pong
+photoFocus: middle
+photos:
+  - image: ../assets/site/bar-pool-table.jpg
+    alt: Pool table beside the dance floor at Poppy Bar

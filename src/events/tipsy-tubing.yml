@@ -1,7 +1,7 @@
-title: TIPSY TUBING
+title: Tipsy Tubing
 description: Tipsy Tubing with Poppy Hostel in Pai, every Tuesday and Friday. Tickets 450THB with free taxi pick-up and drop-off.
 intro: Join us every Tuesday and Friday for the 'OG' Tipsy Tubing event. Grab your ticket at the bar when you check in.
-ticketTitle: Your ticket
+infoTitle: Your ticket
 price: 450THB
 details:
   - label: Days
@@ -31,6 +31,7 @@ extras:
     price: +100THB
 recommendTitle: We recommend
 recommendText: Ticket + waterproof bag + 3 ½ bottles of alcohol and mixer + Easy as Pai shot. Includes free Poppy sunglasses.
+photoFocus: bottom
 photos:
   - image: ../assets/site/tipsy-tubing-flyer.jpg
     alt: Tipsy Tubing with Poppy Hostel flyer with ticket and extras prices

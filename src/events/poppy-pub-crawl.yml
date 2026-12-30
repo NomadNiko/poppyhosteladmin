@@ -1,0 +1,14 @@
+title: Poppy Pub Crawl
+description: The Poppy Pub Crawl in Pai, every Wednesday and Sunday night.
+infoTitle: About this night
+price: ""
+intro: Head out around Pai's bars with the Poppy crowd. We're at the entrance of Bar Street, so there isn't far to go.
+details:
+  - label: Days
+    text: Wednesday and Sunday
+  - label: Time
+    text: Night
+photoFocus: middle
+photos:
+  - image: ../assets/site/bar-counter.jpg
+    alt: Smiling guests with drinks at the bar under woven lamps

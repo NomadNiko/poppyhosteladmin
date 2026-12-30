@@ -1,0 +1,16 @@
+title: Poppy Pub Quiz
+description: The Poppy Pub Quiz at Poppy Bar in Pai, every Thursday, 8pm to 10pm.
+infoTitle: About this night
+price: ""
+intro: Get a team together and test what you know at our weekly pub quiz.
+details:
+  - label: Day
+    text: Thursday
+  - label: Time
+    text: 8pm to 10pm
+  - label: Where
+    text: Poppy Bar
+photoFocus: middle
+photos:
+  - image: ../assets/site/pub-quiz.jpg
+    alt: Poppy Bar and Hostel Pub Quiz poster
