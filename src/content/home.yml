@@ -19,7 +19,7 @@ welcome:
       url: "#accommodation"
       color: blue
     - label: Instagram
-      url: https://www.instagram.com/poppybar_pai/
+      url: https://www.instagram.com/poppyhostelbar
       color: pink
     - label: Hostel
       url: /hostel/
