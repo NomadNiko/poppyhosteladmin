@@ -96,8 +96,9 @@ main:has(> .hero) { padding-top: 0; }
 .hero { position: relative; isolation: isolate; padding-bottom: 3.5rem; background: var(--navy); color: #fff; overflow: hidden; }
 .hero-photo { position: absolute; z-index: -1; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 60%); mask-image: linear-gradient(to right, transparent 8%, #000 60%); }
 .hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(11 16 38 / .75), rgb(11 16 38 / .1) 9rem, rgb(11 16 38 / .1) 55%, rgb(11 16 38 / .85)); }
-.menu { padding-block: 1.25rem; }
+.menu { display: flex; align-items: center; gap: .5rem 1.75rem; padding-block: 1.25rem; }
 .menu ul { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
+.burger { display: none; }
 .menu a:not(.button) { display: block; padding: .5rem 0; color: #fff; font-size: .875rem; font-weight: 700; text-decoration: none; text-shadow: 0 0 .5rem var(--navy); }
 .menu a:not(.button):hover { color: #74ff51; }
 .menu .button { height: 2.25rem; padding: 0 1rem; border-color: transparent; color: var(--navy); line-height: calc(2.25rem - 2px); }
@@ -247,9 +248,15 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .split { gap: 3rem; text-align: center; }
   .hero { padding-bottom: 2.5rem; }
   .hero-photo { width: 100%; height: 22rem; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
-  .menu { padding-block: .75rem; padding-inline: 0; }
-  .menu { max-width: calc(100% - 4rem); margin-left: 0; }
-  .menu ul { flex-wrap: nowrap; gap: 1.5rem; padding: .25rem var(--side); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .menu { position: relative; z-index: 3; gap: .75rem; min-height: 60px; padding-block: 0; }
+  .burger { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; border: 0; background: none; color: #fff; cursor: pointer; }
+  .burger svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; }
+  .burger:focus-visible { outline: 2px solid #fff; border-radius: .5rem; }
+  .burger[aria-expanded="false"] .cross, .burger[aria-expanded="true"] .bars { display: none; }
+  .menu ul { position: absolute; top: 100%; left: var(--side); right: var(--side); display: none; padding: .5rem 1.25rem; border: 1px solid #2f3868; border-radius: 1rem; background: var(--navy); box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .5); }
+  .burger[aria-expanded="true"] ~ ul { display: block; }
+  .menu li + li { border-top: 1px solid #2f3868; }
+  .menu li a:not(.button) { padding: .75rem 0; font-size: 1rem; text-shadow: none; }
   .hero-text { padding-block: 9.5rem 2rem; text-align: center; }
   .hero h1 { max-width: none; text-align: center; }
   .hero .text { margin: 1rem auto 0; font-size: calc(1rem * var(--text)); }

@@ -16,6 +16,7 @@ import { textSizes } from '../utils/textSizes';
 const { data } = (await getEntry('home', 'home'))!;
 const { seo, heading, headingSizes, welcome, hostel, booking, featuresSizes, features, tubing, accommodation, bar, events, social } = data;
 const showBooking = booking.show && booking.propertyCode;
+const menu = welcome.buttons.filter((b) => b.label);
 const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', email: 'Email' };
 ---
 <Base title={seo.title} description={seo.description} credits={pictureCredits(events.days)}>
@@ -29,8 +30,12 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
       <Image class="hero-photo" src={welcome.image} alt={welcome.imageAlt} widths={[480, 640, 800, 960, 1214, 1600]} quality={quality} sizes={sizes(100, 1000, 980)} loading="eager" fetchpriority="high" />
     )}
     <nav class="wrap menu" aria-label="Main">
-      <ul>
-        {welcome.buttons.filter((b) => b.label).map((b) => <li><a class:list={{ button: b.color === 'green', green: b.color === 'green' }} href={b.url}>{b.label}</a></li>)}
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="cross" d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      {menu.filter((b) => b.color === 'green').map((b) => <a class="button green" href={b.url}>{b.label}</a>)}
+      <ul id="menu-links">
+        {menu.filter((b) => b.color !== 'green').map((b) => <li><a href={b.url}>{b.label}</a></li>)}
       </ul>
     </nav>
     <div class="wrap hero-text">
@@ -127,6 +132,20 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
 
 <script>
   import { preloadCarousels } from '../scripts/preload';
+
+  // Phone menu: opens from the three-line button; closes on a choice, Escape or a tap elsewhere.
+  const nav = document.querySelector<HTMLElement>('.menu')!;
+  const burger = nav.querySelector<HTMLButtonElement>('.burger')!;
+  const setMenu = (open: boolean) => burger.setAttribute('aria-expanded', String(open));
+  const isOpen = () => burger.getAttribute('aria-expanded') === 'true';
+  burger.addEventListener('click', () => setMenu(!isOpen()));
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (isOpen() && !burger.contains(target) && (target.closest('a') || !nav.contains(target))) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
+  });
 
   // Cloudbeds switches its button off until dates are chosen. Pressing it then opens the calendar instead.
   document.querySelector('#book-now')?.addEventListener('click', (event) => {
