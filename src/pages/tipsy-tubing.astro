@@ -6,14 +6,9 @@ import Carousel from '../components/Carousel.astro';
 import Text from '../components/Text.astro';
 
 const { data } = (await getEntry('tubing', 'tipsy-tubing'))!;
-const home = (await getEntry('home', 'home'))!;
 ---
 <Base title={`${data.title} | Poppy Hostel`} description={data.description}>
   <h1 class="wrap">{data.title}</h1>
-
-  <section class="wrap" aria-label="Photos">
-    <Carousel photos={home.data.tubing.photos} label="Tipsy Tubing photos" wide />
-  </section>
 
   <section class="band">
     <div class="wrap split tubing">
@@ -45,6 +40,12 @@ const home = (await getEntry('home', 'home'))!;
         <h2>{data.recommendTitle}</h2>
         <Text text={data.recommendText} />
       </div>
+    </section>
+  )}
+
+  {data.photos.length > 0 && (
+    <section class="wrap" aria-label="Photos">
+      <Carousel photos={data.photos} label="Tipsy Tubing photos" wide />
     </section>
   )}
 

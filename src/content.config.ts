@@ -85,7 +85,7 @@ const hostel = defineCollection({
 
 const tubing = defineCollection({
   loader: glob({ base: './src/content', pattern: 'tipsy-tubing.yml' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: text,
     description: text,
     intro: text,
@@ -97,6 +97,9 @@ const tubing = defineCollection({
     extras: list(z.object({ name: text, price: text })),
     recommendTitle: text,
     recommendText: text,
+    photos: list(
+      z.object({ image: z.preprocess((v) => v || undefined, image().optional()), alt: text }),
+    ),
   }),
 })
 

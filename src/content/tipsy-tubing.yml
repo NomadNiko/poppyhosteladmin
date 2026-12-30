@@ -31,3 +31,8 @@ extras:
     price: +100THB
 recommendTitle: We recommend
 recommendText: Ticket + waterproof bag + 3 ½ bottles of alcohol and mixer + Easy as Pai shot. Includes free Poppy sunglasses.
+photos:
+  - image: ../assets/site/tipsy-tubing-flyer.jpg
+    alt: Tipsy Tubing with Poppy Hostel flyer with ticket and extras prices
+  - image: ../assets/site/tubing-river-dog.jpg
+    alt: Guests floating down the river on tubes, one with a dog on his tube

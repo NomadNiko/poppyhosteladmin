@@ -18,7 +18,7 @@ const isBanner = (image) => image.width / image.height > 1.9;
               class:list={{ whole: isBanner(p.image) }}
               widths={[480, 800, 1200, 1824]}
               sizes={wide ? '(max-width: 1040px) 90vw, 912px' : '(max-width: 736px) 90vw, 500px'}
-              loading={wide && i === 0 ? 'eager' : 'lazy'}
+              loading="lazy"
             />
           </li>
         ))}

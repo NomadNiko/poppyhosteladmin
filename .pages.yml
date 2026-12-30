@@ -59,7 +59,7 @@ content:
             list: { collapsible: { summary: '{label}' } }
             fields: *buttons
           - name: photos
-            label: Carousel photos (also on the Tipsy Tubing page)
+            label: Carousel photos
             type: object
             list: { collapsible: { summary: '{alt}' } }
             fields:
@@ -132,7 +132,7 @@ content:
     type: file
     path: src/content/tipsy-tubing.yml
     fields:
-      - { name: title, label: Big heading, type: string, description: 'To change the photos, go to Home page, then Tipsy Tubing.' }
+      - { name: title, label: Big heading, type: string }
       - { name: ticketTitle, label: Ticket title, type: string }
       - { name: price, label: Ticket price, type: string }
       - { name: intro, label: Text, type: text }
@@ -154,6 +154,13 @@ content:
           - { name: price, label: Price, type: string }
       - { name: recommendTitle, label: Recommendation title, type: string }
       - { name: recommendText, label: Recommendation, type: text }
+      - name: photos
+        label: Carousel photos
+        type: object
+        list: { collapsible: { summary: '{alt}' } }
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
       - { name: description, label: Description for search results, type: text }
   - name: thank-you
     label: Thank you page
