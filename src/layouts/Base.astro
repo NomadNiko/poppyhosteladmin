@@ -1,6 +1,8 @@
 ---
-import '@fontsource-variable/inter';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource/lobster/latin.css';
+import textFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import brandFont from '@fontsource/lobster/files/lobster-latin-400-normal.woff2?url';
 import '../styles/site.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -21,7 +23,7 @@ const { title, description, credits, overPhoto = false } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" href="data:," />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    {[textFont, brandFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />
   </head>
   <body>
@@ -29,5 +31,6 @@ const { title, description, credits, overPhoto = false } = Astro.props;
     <Header overPhoto={overPhoto} />
     <main id="content"><slot /></main>
     <Footer credits={credits} />
+    <script>import '../scripts/reveal';</script>
   </body>
 </html>

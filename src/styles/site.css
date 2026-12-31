@@ -16,6 +16,8 @@
   /* Buttons look the same in both modes. Green needs navy text. */
   --green: #4de805;
   --green-hover: #74ff51;
+  --font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --brand: Lobster, cursive; /* the Poppy Hostel name only */
   --body-weight: 400; /* thinner text is hard to read at this size */
   --wrap: 75rem;     /* page width, including the side padding */
   --side: 4rem;      /* page side padding */
@@ -48,7 +50,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* Sizes are in rem, so the visitor's own font size setting applies. */
 html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { background: var(--page); color: var(--ink); font: var(--body-weight) 1rem/1.75 'Inter Variable', sans-serif; min-width: 320px; overflow-wrap: break-word; }
+body { background: var(--page); color: var(--ink); font: var(--body-weight) 1rem/1.75 var(--font); min-width: 320px; overflow-wrap: break-word; }
 ul { list-style: none; }
 img { display: block; }
 
@@ -60,11 +62,11 @@ main > .intro { margin-top: calc(var(--gap) + 1rem); }
 .center { text-align: center; }
 .center > .buttons { justify-content: center; }
 
-h1 { color: var(--heading); font-size: calc(3.5rem * var(--title)); font-weight: 800; line-height: 1.25; letter-spacing: -.05rem; text-align: center; }
+h1 { color: var(--heading); font-size: calc(3.5rem * var(--title)); font-weight: 800; line-height: 1.25; letter-spacing: -.02em; text-align: center; }
 h1:not(.plain) { text-transform: uppercase; }
-h2, h1.plain { color: var(--ink); font-size: calc(1.75rem * var(--title)); font-weight: 700; line-height: 1.375; letter-spacing: calc(-.075rem * var(--title)); }
-h2.large { font-size: calc(2.375rem * var(--title)); letter-spacing: calc(-.125rem * var(--title)); }
-h3 { font-size: calc(1.125rem * var(--title)); font-weight: 700; line-height: 1.375; letter-spacing: -.025rem; }
+h2, h1.plain { color: var(--ink); font-size: calc(1.75rem * var(--title)); font-weight: 700; line-height: 1.375; letter-spacing: -.015em; }
+h2.large { font-size: calc(2.375rem * var(--title)); }
+h3 { font-size: calc(1.125rem * var(--title)); font-weight: 700; line-height: 1.375; letter-spacing: 0; }
 .eyebrow { color: var(--indigo); font-size: calc(.75rem * var(--text)); font-weight: 700; line-height: 1.25; letter-spacing: .2rem; margin-right: -.2rem; margin-bottom: 1.5rem; text-transform: uppercase; }
 .text { color: var(--muted); }
 .text, .prose, .details, .extras, .facilities ul { font-size: calc(1rem * var(--text)); }
@@ -76,7 +78,7 @@ h3 + .text { margin-top: 1rem; }
 .button {
   display: block; height: 3rem; max-width: 100%; padding: 0 1.5rem; overflow: hidden;
   border: 1px solid transparent; border-radius: .375rem;
-  font: 700 .875rem/calc(3rem - 2px) 'Inter Variable', sans-serif;
+  font: 700 .875rem/calc(3rem - 2px) var(--font);
   text-align: center; text-decoration: none; text-overflow: ellipsis; white-space: nowrap;
   cursor: pointer; transition: transform .25s, background-color .25s;
 }
@@ -99,7 +101,7 @@ h3 + .text { margin-top: 1rem; }
 .site-header { position: relative; z-index: 3; background: var(--navy); color: #fff; }
 .site-header.over { position: absolute; inset: 0 0 auto; background: none; }
 .site-header a:focus-visible { outline-color: #fff; }
-.menu .logo { margin-right: .5rem; color: #74ff51; font-size: 1.25rem; font-weight: 800; letter-spacing: -.03rem; line-height: 1.5; text-decoration: none; white-space: nowrap; }
+.menu .logo { margin-right: .5rem; color: #74ff51; font: 400 1.625rem/1.25 var(--brand); text-decoration: none; white-space: nowrap; }
 .logo img { width: auto; height: 2.75rem; }
 .menu .theme-toggle { position: relative; inset: auto; flex: none; margin-left: auto; }
 .menu > .button { flex: none; }
@@ -120,7 +122,7 @@ main:has(> .hero) { padding-top: 0; }
 .menu li a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .375rem; }
 .menu .button { height: 2.75rem; padding: 0 1rem; line-height: calc(2.75rem - 2px); }
 .hero-text { padding-block: 9.75rem 3.5rem; }
-.hero h1 { max-width: 7em; color: #74ff51; font-size: calc(5.75rem * var(--title)); line-height: 1; text-align: left; }
+.hero h1 { color: #74ff51; font: 400 calc(6.5rem * var(--title))/1.1 var(--brand); letter-spacing: 0; text-align: left; text-transform: none; }
 .hero .text { max-width: 27rem; margin-top: 1.5rem; color: rgb(255 255 255 / .9); font-size: calc(1.125rem * var(--text)); line-height: 1.6; }
 .book-card { max-width: 640px; padding: 1.5rem 2rem 1.75rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 1.5rem 3rem rgb(0 0 0 / .35); color: var(--ink); }
 .book-card cb-property-date-picker { display: block; min-height: 58px; margin-top: 1rem; }
@@ -160,7 +162,7 @@ main:has(> .hero) { padding-top: 0; }
 .week > li + li { border-top: 1px solid var(--line); }
 .week > li[hidden], .day-buttons[hidden] { display: none; }
 .day-buttons { display: flex; justify-content: center; gap: .5rem; margin-top: 2rem; }
-.day-buttons button { flex: 0 1 4.5rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--card); color: var(--indigo); font: 700 .875rem 'Inter Variable', sans-serif; cursor: pointer; }
+.day-buttons button { flex: 0 1 4.5rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--card); color: var(--indigo); font: 700 .875rem var(--font); cursor: pointer; }
 /* Read out, not shown. */
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .day-buttons button:hover { border-color: var(--indigo); }
@@ -172,7 +174,7 @@ main:has(> .hero) { padding-top: 0; }
 .week.compact .day { grid-column: 1 / -1; }
 .week .name { font-size: calc(1rem * var(--title)); font-weight: 700; line-height: 1.5; }
 .week .name a { color: var(--indigo); }
-.week .day { font-size: calc(1.125rem * var(--title)); letter-spacing: -.025rem; }
+.week .day { font-size: calc(1.125rem * var(--title)); letter-spacing: 0; }
 .week .picture { display: block; aspect-ratio: 3 / 2; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .75rem; overflow: hidden; }
 .week .picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transition: transform .25s; }
 .week .picture:hover img { transform: scale(1.03); }
@@ -216,7 +218,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
 .viewer button { position: absolute; top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .slides img.backdrop { position: absolute; inset: 0; filter: blur(1.25rem) brightness(.8); transform: scale(1.2); }
 .controls { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .75rem; }
-.arrow { width: 2.75rem; height: 2.75rem; padding-bottom: .25rem; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--indigo); font: 700 1.75rem/1 'Inter Variable', sans-serif; cursor: pointer; }
+.arrow { width: 2.75rem; height: 2.75rem; padding-bottom: .25rem; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--indigo); font: 700 1.75rem/1 var(--font); cursor: pointer; }
 .arrow:hover { border-color: var(--indigo); }
 .arrow:focus-visible, .dots button:focus-visible { outline: 3px solid var(--indigo); }
 .count:not(.unseen) { min-width: 5rem; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
@@ -297,9 +299,7 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   main > .intro { margin-top: var(--gap); }
   main { padding-top: 2rem; }
   main > h1 + * { margin-top: 1.75rem; }
-  h1 { font-size: calc(2.25rem * var(--title)); letter-spacing: -.04375rem; }
-  h2, h1.plain { letter-spacing: calc(-.065625rem * var(--title)); }
-  h2.large { letter-spacing: calc(-.109375rem * var(--title)); }
+  h1 { font-size: calc(2.25rem * var(--title)); }
   .event-title { font-size: min(2.25rem * var(--title), var(--fit)); }
   .eyebrow { margin-bottom: 1.125rem; letter-spacing: .175rem; margin-right: -.175rem; }
   h2 + .text, h1.plain + .text { margin-top: .9375rem; }
@@ -317,12 +317,12 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .slides a:focus-visible::after { border-radius: 0; }
   .hero { padding-bottom: 2.5rem; }
   .hero-photo { width: 100%; height: 22rem; -webkit-mask-image: linear-gradient(to top, transparent 6%, rgb(0 0 0 / .08) 18%, rgb(0 0 0 / .28) 36%, rgb(0 0 0 / .4) 43%, rgb(0 0 0 / .85) 58%, #000 68%); mask-image: linear-gradient(to top, transparent 6%, rgb(0 0 0 / .08) 18%, rgb(0 0 0 / .28) 36%, rgb(0 0 0 / .4) 43%, rgb(0 0 0 / .85) 58%, #000 68%); }
-  .menu .logo { margin-right: 0; font-size: 1.125rem; }
+  .menu .logo { margin-right: 0; font-size: 1.5rem; }
   .book-bar:not([hidden]) { position: fixed; z-index: 4; inset: auto 0 0; display: block; padding: .625rem var(--side) calc(.625rem + env(safe-area-inset-bottom)); border-top: 1px solid #2f3868; background: var(--navy); }
   html { scroll-padding-bottom: 5rem; }
   body { padding-bottom: 4.5rem; }
   .hero-text { padding-block: calc(9.5rem + 60px) 2rem; text-align: center; }
-  .hero h1 { max-width: none; font-size: min(3.5rem * var(--title), 17.5vw); text-align: center; }
+  .hero h1 { font-size: min(4.25rem * var(--title), 17.5vw); text-align: center; }
   .hero .text { margin: 1rem auto 0; font-size: calc(1rem * var(--text)); }
   .book-card { max-width: none; padding: 1.5rem 1.25rem; text-align: center; }
   .book-card cb-property-date-picker { min-height: 128px; } /* dates above the button */
@@ -357,9 +357,16 @@ a:focus-visible, .button:focus-visible { outline: 2px solid var(--ink); outline-
   .photo { height: 13.5625rem; }
   .facilities { columns: 1; }
   .menu { gap: .5rem; }
-  .menu .logo { font-size: 1rem; }
+  .menu .logo { font-size: 1.25rem; }
   .menu .button { padding: 0 .75rem; }
   .buttons { gap: .9375rem; }
+}
+
+/* Set by reveal.ts. */
+@media screen {
+  .reveal { opacity: 0; transition: opacity .7s ease-out, translate .7s ease-out; }
+  .reveal:not(.booking) { translate: 0 1.5rem; }
+  .reveal.shown { opacity: 1; translate: none; }
 }
 
 @media print { .site-header { display: none; } }
