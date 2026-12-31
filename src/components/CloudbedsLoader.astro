@@ -1,6 +1,6 @@
 ---
 // Goes in the page head: <CloudbedsLoader slot="head" />. Pair it with CloudbedsWidget.
-// Cloudbeds' tools are large, so they start once the page itself is ready.
+// Cloudbeds' tools are large, so they start when the visitor first does something, or after a few seconds.
 ---
 <script is:inline>
   addEventListener('load', () => {
@@ -12,6 +12,15 @@
       script.dataset.entry = 'immersive';
       document.head.append(script);
     };
-    'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200);
+    let started = false;
+    const events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+    const go = () => {
+      if (started) return;
+      started = true;
+      events.forEach((name) => removeEventListener(name, go));
+      start();
+    };
+    events.forEach((name) => addEventListener(name, go, { passive: true }));
+    setTimeout(go, 6000);
   });
 </script>

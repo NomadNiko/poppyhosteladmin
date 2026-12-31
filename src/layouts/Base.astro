@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 // credits: photos on this page that need one, as { credit, creditUrl }.
 const { title, description, credits } = Astro.props;
+const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -19,7 +20,11 @@ const { title, description, credits } = Astro.props;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {url && <link rel="canonical" href={url} />}
+    {url && <meta property="og:url" content={url} />}
+    {Astro.site && <meta property="og:image" content={new URL('/card.jpg', Astro.site)} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
   <body>

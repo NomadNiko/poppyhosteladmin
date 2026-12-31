@@ -92,12 +92,12 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
 
   for (const carousel of document.querySelectorAll('.carousel')) {
     const slides = carousel.querySelector<HTMLElement>('.slides')!;
-    const strip = carousel.querySelector<HTMLElement>('.previews')!;
-    const previews = [...strip.children] as HTMLElement[];
     let marked = 0;
     const count = carousel.querySelector('.count');
     const total = slides.children.length;
     if (total < 2) continue;
+    const strip = carousel.querySelector<HTMLElement>('.previews')!;
+    const previews = [...strip.children] as HTMLElement[];
 
     const current = () => Math.round(slides.scrollLeft / slides.clientWidth);
     const show = (i: number) => {

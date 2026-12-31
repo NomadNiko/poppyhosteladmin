@@ -3,7 +3,7 @@ kind: day
 description: Tipsy Tubing with Poppy Hostel in Pai, every Tuesday and Friday. Tickets 450 THB with free taxi pick-up and drop-off.
 intro: Pai's river, a tube, a drink and a big crowd of new friends. The 'OG' Tipsy Tubing, twice a week with Poppy.
 picture: ../assets/site/tubing-river-dog.jpg
-infoTitle: Your ticket
+infoTitle: Standard ticket
 price: 450 THB
 details:
   - label: Days
@@ -12,7 +12,7 @@ details:
     text: 11am to 7pm
   - label: Included
     text: Free taxi pick-up and drop-off from Poppy Hostel
-extrasTitle: Personalise your ticket
+extrasTitle: Add what you like
 extrasText: Add any of these to your ticket at the bar.
 extras:
   - name: Waterproof bag
@@ -31,8 +31,22 @@ extras:
     price: +400 THB
   - name: Easy as Pai pre-party shot
     price: +100 THB
-recommendTitle: We recommend
-recommendText: Ticket + waterproof bag + 3 ½ bottles of alcohol and mixer + Easy as Pai shot. Includes free Poppy sunglasses.
+package:
+  title: Our recommended package
+  items:
+    - name: Ticket, with free taxi
+      price: 450 THB
+    - name: Waterproof bag
+      price: 80 THB
+    - name: 3 × ¼ bottles of alcohol + mixer
+      price: 300 THB
+    - name: Easy as Pai pre-party shot
+      price: 100 THB
+    - name: Poppy sunglasses
+      price: Free
+  total: 930 THB
+  totalNote: with free Poppy sunglasses
+  note: Ask for the recommended package at the bar.
 photoFocus: bottom
 photos:
   - image: ../assets/site/tubing-river-dog.jpg

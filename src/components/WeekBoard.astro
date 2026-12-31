@@ -1,51 +1,55 @@
 ---
-// The week's events, grouped by day. With `compact`, day buttons show one day at a time, starting with today.
-// `heading` is the level of the day names; event names are one level below.
+// The week's events with a button for each day; starts on today, by the visitor's own date.
+// Without JavaScript the whole week simply stays visible.
 import EventCard from './EventCard.astro';
-const { days, compact = false, heading = 3 } = Astro.props;
-const Day = `h${heading}`;
+import { pageFor } from '../utils/eventPictures';
+const { days } = Astro.props;
+const groups = (events: { url: string }[]) =>
+  (['day', 'night'] as const).map((kind) => ({ kind, events: events.filter((e) => (pageFor(e.url)?.kind ?? 'night') === kind) })).filter((g) => g.events.length);
 ---
-{compact && (
-  <div class="day-buttons" role="group" aria-label="Choose a day" hidden>
-    {days.map((d) => <button type="button" data-day={d.day} aria-pressed="false"><span aria-hidden="true">{d.day.slice(0, 3)}</span><span class="unseen">{d.day}</span></button>)}
-  </div>
-)}
-<ul class:list={['week', { compact }]}>
+<div class="day-picker" role="group" aria-label="Choose a day" hidden>
   {days.map((d) => (
-    <li data-day={d.day}>
-      <Day class="day">{d.day}</Day>
-      <div class="day-events">
-        {d.events.map((event) => <EventCard event={event} heading={heading + 1} />)}
-      </div>
-    </li>
+    <button type="button" data-day={d.day} aria-pressed="false"><span aria-hidden="true">{d.day.slice(0, 3)}</span><span class="unseen">{d.day}</span></button>
   ))}
-</ul>
-<script>
-  import { loadAhead } from '../scripts/preload';
-  loadAhead('.week.compact');
-
-  // Marks today, by the visitor's own date.
-  const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date());
-  for (const day of document.querySelectorAll<HTMLElement>(`.week > li[data-day="${today}"] .day, .day-buttons [data-day="${today}"]`)) {
-    day.classList.add('today');
-    const mark = document.createElement('span');
-    mark.className = 'today-mark';
-    mark.textContent = 'Today';
-    day.append(' ', mark);
-  }
-
-  // Without JavaScript the whole week simply stays visible.
-  for (const bar of document.querySelectorAll<HTMLElement>('.day-buttons')) {
-    const buttons = [...bar.querySelectorAll('button')];
-    const days = [...bar.nextElementSibling!.children] as HTMLElement[];
-    const show = (n: number) => {
-      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-      days.forEach((d, i) => { d.hidden = i !== n; });
-      const chosen = buttons[n];
-      bar.scrollTo({ left: chosen.offsetLeft - (bar.clientWidth - chosen.offsetWidth) / 2 });
+  <button type="button" class="all" data-day="all" aria-pressed="false">Whole week</button>
+</div>
+<div class="week">
+  {days.map((d) => (
+    <section data-day={d.day} id={d.day.toLowerCase()}>
+      <h2 class="day">{d.day}</h2>
+      <div class="day-events">
+        {groups(d.events).map((g) => (
+          <div>
+            <h3 class="label">{g.kind === 'day' ? 'By day' : 'By night'}</h3>
+            {g.events.map((event) => <EventCard event={event} heading={4} />)}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+{/* Runs as the page is read, so the other days are never drawn and nothing jumps. */}
+<script is:inline>
+(() => {
+  const picker = document.querySelector('.day-picker');
+  if (picker) {
+    const buttons = [...picker.querySelectorAll('button')];
+    const days = [...document.querySelectorAll('.week > section')];
+    const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date());
+    const show = (day) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === day)));
+      days.forEach((d) => { d.hidden = day !== 'all' && d.dataset.day !== day; });
     };
-    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
-    bar.hidden = false;
-    show(Math.max(0, buttons.findIndex((b) => b.dataset.day === today)));
+    buttons.forEach((b) => {
+      if (b.dataset.day === today) { b.classList.add('today'); b.querySelector('.unseen').append(', today'); }
+      b.addEventListener('click', () => { show(b.dataset.day); history.replaceState(null, '', `#${b.dataset.day.toLowerCase()}`); });
+    });
+    for (const d of days) if (d.dataset.day === today) d.querySelector('.day').insertAdjacentHTML('beforeend', ' <span class="today-mark">Today</span>');
+    picker.hidden = false;
+    // A link such as /events/#friday opens that day.
+    const fromLink = () => buttons.find((b) => `#${b.dataset.day.toLowerCase()}` === location.hash)?.dataset.day;
+    show(fromLink() ?? today);
+    addEventListener('hashchange', () => { const day = fromLink(); if (day) show(day); });
   }
+})();
 </script>

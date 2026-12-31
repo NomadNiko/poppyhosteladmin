@@ -14,13 +14,18 @@ sections:
     text: Play on the 7 ft table in the bar or take on the serious players at the 9 ft table in the hostel lobby.
     image: ../assets/site/bar-pool-table.jpg
     alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
-  - title: Take a shot for your country
-    text: Our Easy as Pai shot is blue curaçao, SangSom, orange juice and Red Bull. Every one counts on the country scoreboard.
-    image: ../assets/site/bar-counter.jpg
-    alt: Smiling guests with drinks at the bar under woven lamps
 nightsTitle: Every night at the bar
 nightsText: Come for the quiz, stay for the karaoke.
 closingTitle: Sleep upstairs from the party
 sizes:
   title: Normal
   text: Normal
+shot:
+  label: The house shot
+  name: Easy as Pai
+  text: Take one for your country. Every shot counts on the scoreboard behind the pool table.
+  ingredients:
+    - Blue curaçao
+    - SangSom
+    - Orange juice
+    - Red Bull

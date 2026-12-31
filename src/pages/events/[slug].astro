@@ -20,6 +20,7 @@ const url = `/events/${id}/`;
 const hasExtras = data.extras.length > 0;
 const photos = data.photos.filter((p) => p.image);
 const hero = data.picture ? { image: data.picture, alt: photos.find((p) => p.image.src === data.picture.src)?.alt ?? '' } : photos[0];
+const gallery = photos.filter((p) => p.image.src !== hero?.image.src);
 const focus = { top: '35%', middle: '50%', bottom: '65%' }[data.photoFocus];
 // Other events of the same kind, once each.
 const { events, location, bar } = (await getEntry('home', 'home'))!.data;
@@ -37,7 +38,7 @@ const daysFor = (link: string) => events.days.filter((d) => d.events.some((e) =>
     )}
   </PageHero>
 
-  {data.details.length > 0 && (
+  {data.details.length > 0 && !hasExtras && (
     <section class="fact-strip" aria-label={data.infoTitle || 'Details'}>
       <dl class="wrap">
         {data.details.map((d) => <div><dt>{d.label}</dt><dd>{d.text}</dd></div>)}
@@ -46,33 +47,45 @@ const daysFor = (link: string) => events.days.filter((d) => d.events.some((e) =>
   )}
 
   {hasExtras && (
-    <section class="wrap tickets" id="ticket" style={textSizes(data.extrasSizes)}>
-      <div class="ticket">
-        <h2>{data.infoTitle}</h2>
-        <p class="price">{data.price}</p>
-        <h3>{data.howTitle}</h3>
-        <Text text={data.howText} />
-        <Buttons buttons={[{ label: 'Get directions to the bar', url: location.directionsUrl || '/#location', color: 'green' }]} />
-      </div>
-      <div class="extras-part">
-        <h2>{data.extrasTitle}</h2>
-        <Text text={data.extrasText} />
-        <ul class="extras">
-          {data.extras.map((e) => <li><span>{e.name}</span> <strong>{e.price}</strong></li>)}
-        </ul>
-        {data.recommendText && (
-          <div class="recommend">
-            <h3>{data.recommendTitle}</h3>
-            <Text text={data.recommendText} />
+    <section class="wrap" id="ticket" style={textSizes(data.extrasSizes)}>
+      <div class:list={['tickets', { two: data.package }]}>
+        <div class="ticket">
+          <h2>{data.infoTitle}</h2>
+          <p class="price">{data.price}</p>
+          <ul>{data.details.map((d) => <li><span>{d.label}</span> <strong>{d.text}</strong></li>)}</ul>
+        </div>
+        {data.package && (
+          <div class="ticket package">
+            <h2>{data.package.title}</h2>
+            <p class="price">{data.package.total}</p>
+            <p class="plus">{data.package.totalNote}</p>
+            <ul>{data.package.items.map((item) => <li><span>{item.name}</span> <strong>{item.price}</strong></li>)}</ul>
+            <p class="note">{data.package.note}</p>
           </div>
         )}
+      </div>
+      <div class="buy">
+        <div>
+          <h2>{data.howTitle}</h2>
+          <Text text={data.howText} />
+        </div>
+        <Buttons buttons={[{ label: 'Get directions to the bar', url: location.directionsUrl || '/#location', color: 'green' }]} />
       </div>
     </section>
   )}
 
-  {photos.length > (hero ? 1 : 0) && (
+  {hasExtras && (
+    <section class="wrap extras-part">
+      <div><h2>{data.extrasTitle}</h2><Text text={data.extrasText} /></div>
+      <ul class="extras">
+        {data.extras.map((e) => <li><span>{e.name}</span> <strong>{e.price}</strong></li>)}
+      </ul>
+    </section>
+  )}
+
+  {gallery.length > 0 && (
     <section class="wrap" aria-label="Photos">
-      <Carousel photos={photos} label={`${data.title} photos`} focus={focus} wide />
+      <Carousel photos={gallery} label={`${data.title} photos`} focus={focus} wide />
     </section>
   )}
 

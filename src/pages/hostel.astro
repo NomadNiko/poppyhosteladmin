@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { widths, quality, sizes } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
 import Base from '../layouts/Base.astro';
+import Booking from '../components/Booking.astro';
 import Buttons from '../components/Buttons.astro';
 import Closing from '../components/Closing.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
@@ -30,12 +31,17 @@ const book = welcome.actions.find((b) => b.color === 'green');
     <Buttons buttons={[...(book ? [book] : []), { label: 'Know before you book', url: '#rules', color: 'secondary' }]} track="book_now_hostel" />
   </PageHero>
 
+  {showBooking && <Booking propertyCode={booking.propertyCode!} />}
+
   <section class="wrap" id="rooms">
     <div class="intro">
-      <h2>{accommodation.title}</h2>
+      <div>{accommodation.eyebrow && <p class="label">{accommodation.eyebrow}</p>}<h2>{accommodation.title}</h2></div>
       <div><Text text={accommodation.text} /></div>
     </div>
-    <Rooms />
+    <ul class="room-jump">
+      {accommodation.rooms.map((r) => <li><a href={`#${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}><strong>{r.beds}</strong><span>{r.name}<em>{r.tag}</em></span></a></li>)}
+    </ul>
+    <Rooms feature />
   </section>
 
   <section class="notes" id="rules" style={textSizes(rulesSizes)}>

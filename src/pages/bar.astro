@@ -7,21 +7,11 @@ import { textSizes } from '../utils/textSizes';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 import Closing from '../components/Closing.astro';
-import EventCard from '../components/EventCard.astro';
 import PageHero from '../components/PageHero.astro';
 import Text from '../components/Text.astro';
 
 const { data } = (await getEntry('bar', 'bar'))!;
 const { events, welcome } = (await getEntry('home', 'home'))!.data;
-// Each bar night once, with all the days it is on.
-const nights = new Map();
-for (const { day, events: list } of events.days) {
-  for (const event of list) {
-    if (pageFor(event.url)?.kind !== 'night') continue;
-    const seen = nights.get(event.url);
-    if (seen) seen.days.push(day); else nights.set(event.url, { event, days: [day] });
-  }
-}
 const { data: hostel } = (await getEntry('hostel', 'hostel'))!;
 const book = welcome.actions.find((b) => b.color === 'green');
 ---
@@ -32,22 +22,46 @@ const book = welcome.actions.find((b) => b.color === 'green');
   </PageHero>
 
   <div class="bar-rows" style={textSizes(data.sizes)}>
-    {data.sections.map((s) => (
+    {data.sections.map((sec) => (
       <section>
-        {s.image && <Image src={s.image} alt={s.alt} widths={[...widths, 2000]} quality={quality} sizes={sizes(130, 900)} loading="lazy" />}
-        <div><h2>{s.title}</h2><div class="lead"><Text text={s.text} /></div></div>
+        {sec.image && <Image src={sec.image} alt={sec.alt} widths={[...widths, 2000]} quality={quality} sizes={sizes(130, 900)} loading="lazy" />}
+        <div>
+          <h2>{sec.title}</h2>
+          <div class="lead"><Text text={sec.text} /></div>
+        </div>
       </section>
     ))}
   </div>
 
+  {data.shot?.name && (
+    <section class="shot green-block">
+      <div class="wrap">
+        <div>
+          <p class="label">{data.shot.label}</p>
+          <h2>{data.shot.name}</h2>
+          <Text text={data.shot.text} />
+        </div>
+        <ul>{data.shot.ingredients.filter(Boolean).map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
   <section class="wrap" id="nights">
     <div class="intro">
-      <h2>{data.nightsTitle}</h2>
+      <div><p class="label">Weekly events</p><h2>{data.nightsTitle}</h2></div>
       <div><Text text={data.nightsText} /></div>
     </div>
-    <div class="event-grid nights">
-      {[...nights.values()].map(({ event, days }) => <EventCard event={event} day={days.join(' and ')} />)}
-    </div>
+    <ol class="lineup">
+      {events.days.flatMap(({ day, events: list }) => list.filter((e) => pageFor(e.url)?.kind === 'night').map((event) => (
+        <li>
+          <a href={event.url}>
+            <span class="lineup-day">{day}</span>
+            <span class="lineup-name">{event.name}</span>
+            <span class="lineup-time">{event.time}</span>
+          </a>
+        </li>
+      )))}
+    </ol>
     <Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} />
   </section>
 

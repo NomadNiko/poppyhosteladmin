@@ -54,15 +54,16 @@ const home = defineCollection({
       welcome: z.object({ title: text, text, sizes, actions: buttons, buttons, image: photo, imageAlt: text }),
       pillars: list(z.object({ title: text, text, url: link, linkLabel: text, image: photo, alt: text })),
       accommodation: z.object({
+        eyebrow: text,
         title: text,
         text,
         sizes,
         buttons,
-        rooms: list(z.object({ name: text, occupancy: text, price: text, facts: list(text), image: photo, alt: text })),
+        rooms: list(z.object({ name: text, beds: plain, tag: text, price: text, facts: list(text), image: photo, alt: text })),
       }),
       booking: z.object({ show: z.boolean().nullish(), propertyCode: plain }),
       bar: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos }),
-      tubing: z.object({ title: text, text, price: text, facts: list(z.object({ label: text, text })), sizes, buttons, photos }),
+      tubing: z.object({ eyebrow: text, title: text, text, price: text, facts: list(z.object({ label: text, text })), sizes, buttons, photos }),
       events: z.object({
         eyebrow: text,
         title: text,
@@ -73,6 +74,7 @@ const home = defineCollection({
         ),
       }),
       reviews: z.object({
+        eyebrow: text,
         title: text,
         score: text,
         scoreText: text,
@@ -81,7 +83,7 @@ const home = defineCollection({
         linkLabel: text,
         quotes: list(z.object({ text, name: text, date: text })),
       }),
-      location: z.object({ title: text, text, address: text, directionsUrl: plain }),
+      location: z.object({ eyebrow: text, title: text, text, address: text, directionsUrl: plain }),
       closing: z.object({ title: text, buttons, image: photo, imageAlt: text }),
       social: list(
         z.object({ icon: z.enum(['x', 'facebook', 'instagram', 'email']), url: link }),
@@ -103,6 +105,7 @@ const bar = defineCollection({
       hoursLabel: text,
       hours: text,
       sections: list(z.object({ title: text, text, image: photo, alt: text })),
+      shot: z.object({ label: text, name: text, text, ingredients: list(text) }).nullish(),
       nightsTitle: text,
       nightsText: text,
       closingTitle: text,
@@ -159,6 +162,7 @@ const events = defineCollection({
     extras: list(z.object({ name: text, price: text })),
     recommendTitle: text,
     recommendText: text,
+    package: z.object({ title: text, items: list(z.object({ name: text, price: text })), total: text, totalNote: text, note: text }).nullish(),
     // Tours and tubing are 'day'; bar nights are 'night'.
     kind: z.enum(['day', 'night']).nullish().catch('night').transform((v) => v ?? 'night'),
     ctaLabel: text,

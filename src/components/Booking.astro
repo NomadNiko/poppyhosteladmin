@@ -1,0 +1,38 @@
+---
+// The date check under the home page hero, and the booking widget's stand-in.
+// A booking button is always there; Cloudbeds' date picker only takes its place once it has loaded.
+import { getEntry } from 'astro:content';
+const { propertyCode } = Astro.props;
+const { welcome } = (await getEntry('home', 'home'))!.data;
+const book = welcome.actions.find((b) => b.color === 'green')?.url ?? '#';
+---
+<section class="dates" aria-label="Check dates">
+  <div class="wrap">
+    <div class="book-card" id="book-now">
+      <h2>{welcome.title}</h2>
+      <a class="button green book-fallback" href={book} data-track="book_now_dates">Check availability and prices</a>
+      <cb-property-date-picker property-code={propertyCode} layout="horizontal" button-label="Check availability"></cb-property-date-picker>
+      <script is:inline>
+        // Stack the dates above the button on phones.
+        if (matchMedia('(max-width: 736px)').matches) document.currentScript.previousElementSibling.setAttribute('layout', 'vertical');
+      </script>
+    </div>
+  </div>
+</section>
+<script>
+  const card = document.querySelector<HTMLElement>('#book-now')!;
+  const check = () => card.classList.toggle('ready', !!card.querySelector('[data-testid$="checkin-input"]'));
+  new MutationObserver(check).observe(card, { childList: true, subtree: true });
+  check();
+
+  // Cloudbeds switches its button off until dates are chosen. Pressing it then opens the calendar instead.
+  card.addEventListener('click', (event) => {
+    const { clientX: x, clientY: y } = event as MouseEvent;
+    const search = card.querySelector<HTMLButtonElement>('[data-testid$="search-button"]:disabled');
+    if (!search) return;
+    const box = search.getBoundingClientRect();
+    if (x < box.left || x > box.right || y < box.top || y > box.bottom) return;
+    // After this click has finished, or the calendar would treat it as a click outside and close.
+    setTimeout(() => card.querySelector<HTMLElement>('[data-testid$="checkin-input"]')?.click());
+  });
+</script>

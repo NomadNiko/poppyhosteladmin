@@ -7,12 +7,6 @@ description: Dorm rooms, facilities, location and house rules at Poppy Hostel, a
 photos:
   - image: ../assets/site/dorm-pods.jpg
     alt: Dorm with two levels of curtained sleeping pods, lockers underneath and a balcony door
-  - image: ../assets/site/dorm-bunks.jpg
-    alt: Two views of a dorm with curtained metal bunk beds
-  - image: ../assets/site/bunk-bed.jpg
-    alt: Lower bunk with navy bedding behind the bunk ladder
-  - image: ../assets/site/bar-pool-table.jpg
-    alt: Pool table beside the dance floor at Poppy Bar
   - image: ../assets/site/bar-counter.jpg
     alt: Smiling guests with drinks at Poppy Bar
 headingSizes:
@@ -59,9 +53,6 @@ facilities:
       - Air conditioning
       - Towels not included
       - Charging plugs
-  - title: Available for a fee
-    items:
-      - Breakfast not included
 rulesTitle: Know before you book
 rulesIntro: We'd rather tell you now than surprise you at check-in.
 warnings:

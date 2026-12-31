@@ -1,7 +1,15 @@
 ---
+// If it fails to load, a short booking panel takes its place instead of an error.
+import { getEntry } from 'astro:content';
 const { propertyCode } = Astro.props;
+const { welcome } = (await getEntry('home', 'home'))!.data;
+const book = welcome.actions.find((b) => b.color === 'green')?.url ?? '#';
 ---
 <section class="wrap booking" id="book" aria-label="Book a room">
+  <div class="book-panel">
+    <div><h2>Live prices for your dates</h2><p>Choose your dorm and book on our secure booking page.</p></div>
+    <a class="button green" href={book} data-track="book_now_panel">Check availability</a>
+  </div>
   <cb-immersive-experience mode="standard" property-code={propertyCode}></cb-immersive-experience>
 </section>
 <script>
@@ -11,6 +19,14 @@ const { propertyCode } = Astro.props;
       widget.querySelectorAll('h1:not([aria-level])').forEach((h) => h.setAttribute('aria-level', '2'));
       widget.querySelectorAll('main:not([role])').forEach((m) => m.setAttribute('role', 'presentation'));
     };
+    const section = widget.closest('.booking')!;
+    const state = () => {
+      const text = widget.textContent ?? '';
+      const failed = /Something went wrong|Network Error/i.test(text);
+      // Real content has something to press; the loading spinner does not.
+      section.classList.toggle('ready', !failed && !!widget.querySelector('button, input'));
+    };
+    new MutationObserver(state).observe(widget, { childList: true, subtree: true });
     new MutationObserver(tidy).observe(widget, { childList: true, subtree: true });
     tidy();
   }

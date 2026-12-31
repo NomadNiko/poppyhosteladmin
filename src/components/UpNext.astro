@@ -1,0 +1,49 @@
+---
+// Home page: what's on today and the next few things, by the visitor's own date.
+import { Image } from 'astro:assets';
+import EventCard from './EventCard.astro';
+import { pictureFor } from '../utils/eventPictures';
+const { days } = Astro.props;
+const list = days.flatMap((d) => d.events.map((event) => ({ day: d.day, event })));
+---
+<div class="upnext">
+  <div class="today-part">
+    <h3 class="label">On today</h3>
+    {days.map((d, i) => (
+      <div class="day-events" data-today={d.day} hidden={i !== 0}>
+        {d.events.map((event) => <EventCard event={event} heading={4} />)}
+      </div>
+    ))}
+  </div>
+  <div class="next-part">
+    <h3 class="label">Coming up</h3>
+    <ul>
+      {list.map(({ day, event }, i) => (
+        <li data-day={day} hidden={i < 2 || i > 5}>
+          {pictureFor(event.url) && <Image src={pictureFor(event.url)!} alt="" widths={[120, 240]} sizes="96px" loading="lazy" />}
+          <div>
+            <p class="event-time">{day} · {event.time}</p>
+            <h4><a href={event.url}>{event.name}</a></h4>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <a class="button secondary" href="/events/">See the full week</a>
+  </div>
+</div>
+<script>
+  const root = document.querySelector('.upnext')!;
+  const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date());
+  const blocks = [...root.querySelectorAll<HTMLElement>('[data-today]')];
+  const at = blocks.findIndex((b) => b.dataset.today === today);
+  if (at >= 0) {
+    blocks.forEach((b, i) => { b.hidden = i !== at; });
+    // The four events after today's, running on into next week.
+    const rows = [...root.querySelectorAll<HTMLElement>('.next-part li')];
+    const first = rows.map((r) => r.dataset.day).lastIndexOf(today) + 1;
+    const list = rows[0].parentElement!;
+    const next = [0, 1, 2, 3].map((n) => rows[(first + n) % rows.length]);
+    rows.forEach((r) => { r.hidden = !next.includes(r); });
+    list.append(...next);
+  }
+</script>

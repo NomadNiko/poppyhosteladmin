@@ -16,7 +16,7 @@ const photo = tubing.photos.filter((p) => p.image)[1] ?? { image: pictureFor('/e
     <Buttons buttons={[{ label: 'Explore Tipsy Tubing', url: '/events/tipsy-tubing/', color: 'green' }]} track="tipsy_tubing_cta" />
   </PageHero>
   <section class="wrap" aria-label="The week" style={textSizes(events.sizes)}>
-    <WeekBoard days={events.days} heading={2} />
+    <WeekBoard days={events.days} />
   </section>
   <Closing buttons={[...closing.buttons.filter((b) => b.color === 'green'), { label: 'See the dorms', url: '/hostel/', color: 'secondary' }]} />
 </Base>

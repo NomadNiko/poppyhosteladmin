@@ -5,11 +5,11 @@ import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 import Closing from '../components/Closing.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
-import CloudbedsWidget from '../components/CloudbedsWidget.astro';
 import Location from '../components/Location.astro';
 import Rooms from '../components/Rooms.astro';
 import Text from '../components/Text.astro';
-import WeekBoard from '../components/WeekBoard.astro';
+import UpNext from '../components/UpNext.astro';
+import Booking from '../components/Booking.astro';
 import { pictureCredits } from '../utils/eventPictures';
 import { coverQuality, quality, sizes, widths } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
@@ -32,12 +32,11 @@ const about = {
 ---
 <Base title={seo.title} description={seo.description} credits={pictureCredits(events.days)}>
   <Fragment slot="head">
-    {Astro.site && <meta property="og:image" content={new URL('/card.jpg', Astro.site)} />}
     {showBooking && <CloudbedsLoader />}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
   </Fragment>
 
-  <section class="hero on-photo" style={textSizes(welcome.sizes)}>
+  <section class:list={['hero on-photo', { front: welcome.image?.src.includes('hostel-front') }]} style={textSizes(welcome.sizes)}>
     {welcome.image && (
       <Image class="cover" src={welcome.image} alt={welcome.imageAlt} widths={[640, 960, 1280, 1600, 2000]} quality={coverQuality} sizes={sizes(200, 1600)} loading="eager" fetchpriority="high" />
     )}
@@ -48,20 +47,7 @@ const about = {
     </div>
   </section>
 
-  {showBooking && (
-    <section class="dates" aria-label="Check dates">
-      <div class="wrap">
-        <div class="book-card" id="book-now">
-          <h2>{welcome.title}</h2>
-          <cb-property-date-picker property-code={booking.propertyCode} layout="horizontal" button-label="Check availability"></cb-property-date-picker>
-          <script is:inline>
-            // Stack the dates above the button on phones.
-            if (matchMedia('(max-width: 736px)').matches) document.currentScript.previousElementSibling.setAttribute('layout', 'vertical');
-          </script>
-        </div>
-      </div>
-    </section>
-  )}
+  {showBooking && <Booking propertyCode={booking.propertyCode!} />}
 
   {pillars.length > 0 && (
     <section class="pillars" aria-label="Stay, play and explore">
@@ -82,7 +68,7 @@ const about = {
 
   <section class="wrap" id="accommodation" style={textSizes(accommodation.sizes)}>
     <div class="intro">
-      <h2>{accommodation.title}</h2>
+      <div>{accommodation.eyebrow && <p class="label">{accommodation.eyebrow}</p>}<h2>{accommodation.title}</h2></div>
       <div>
         <Text text={accommodation.text} />
         <Buttons buttons={accommodation.buttons} />
@@ -91,7 +77,6 @@ const about = {
     <Rooms />
   </section>
 
-  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   <section class="bar-section on-photo" id="bar" style={textSizes(bar.sizes)}>
     {barMain && <Image class="cover" src={barMain.image} alt={barMain.alt} widths={[640, 960, 1280, 1600, 2000]} quality={coverQuality} sizes={sizes(200, 1600)} loading="lazy" />}
@@ -107,6 +92,7 @@ const about = {
   <section class="tubing green-block" id="tubing" style={textSizes(tubing.sizes)}>
     <div class="wrap">
       <div>
+        {tubing.eyebrow && <p class="label">{tubing.eyebrow}</p>}
         <h2>{tubing.title}</h2>
         <div class="lead"><Text text={tubing.text} /></div>
         {tubing.price && <p class="price">{tubing.price}</p>}
@@ -124,11 +110,10 @@ const about = {
   {events.days.length > 0 && (
     <section class="wrap" id="events" style={textSizes(events.sizes)}>
       <div class="intro">
-        <h2>{events.title}</h2>
+        <div>{events.eyebrow && <p class="label">{events.eyebrow}</p>}<h2>{events.title}</h2></div>
         <div><Text text={events.text} /></div>
       </div>
-      <WeekBoard days={events.days} compact />
-      <Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} />
+      <UpNext days={events.days} />
     </section>
   )}
 
@@ -136,12 +121,13 @@ const about = {
     <section class="reviews" aria-labelledby="reviews-title">
       <div class="wrap">
         <div class="score">
+          {reviews.eyebrow && <p class="label">{reviews.eyebrow}</p>}
           <h2 id="reviews-title">{reviews.title}</h2>
           {reviews.score && <p><strong>{reviews.score}</strong> <span>{reviews.scoreText}</span></p>}
           {reviews.url && <a class="more" href={reviews.url} data-track="reviews">{reviews.linkLabel}</a>}
           {reviews.checked && <p class="small">{reviews.checked}</p>}
         </div>
-        <ul>
+        <ul tabindex="0" aria-label="Guest reviews">
           {reviews.quotes.map((q) => (
             <li>
               <figure>
@@ -158,17 +144,3 @@ const about = {
   <Location />
   <Closing />
 </Base>
-
-<script>
-  // Cloudbeds switches its button off until dates are chosen. Pressing it then opens the calendar instead.
-  document.querySelector('#book-now')?.addEventListener('click', (event) => {
-    const card = event.currentTarget as HTMLElement;
-    const { clientX: x, clientY: y } = event as MouseEvent;
-    const search = card.querySelector<HTMLButtonElement>('[data-testid$="search-button"]:disabled');
-    if (!search) return;
-    const box = search.getBoundingClientRect();
-    if (x < box.left || x > box.right || y < box.top || y > box.bottom) return;
-    // After this click has finished, or the calendar would treat it as a click outside and close.
-    setTimeout(() => card.querySelector<HTMLElement>('[data-testid$="checkin-input"]')?.click());
-  });
-</script>

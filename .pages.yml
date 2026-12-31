@@ -64,6 +64,7 @@ content:
         label: Accommodation
         type: object
         fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
           - name: sizes
@@ -81,7 +82,8 @@ content:
             list: { collapsible: { summary: '{name}' } }
             fields:
               - { name: name, label: Room, type: string }
-              - { name: occupancy, label: Beds, type: string }
+              - { name: beds, label: Number of beds, type: string }
+              - { name: tag, label: What sets it apart, type: string }
               - { name: price, label: Price, type: string, description: Optional. Prices change by date so it is often better left empty. }
               - { name: facts, label: What it has, type: string, list: true }
               - { name: image, label: Photo, type: image, options: { media: site } }
@@ -113,6 +115,7 @@ content:
         label: Tipsy Tubing
         type: object
         fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
           - { name: price, label: Price, type: string }
@@ -175,6 +178,7 @@ content:
         label: Guest reviews
         type: object
         fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: score, label: Score, type: string }
           - { name: scoreText, label: Text beside the score, type: string }
@@ -193,6 +197,7 @@ content:
         label: Location
         type: object
         fields:
+          - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
           - { name: address, label: Address, type: string }
@@ -297,6 +302,14 @@ content:
           - { name: text, label: Text, type: text }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+      - name: shot
+        label: House shot
+        type: object
+        fields:
+          - { name: label, label: Small text above the name, type: string }
+          - { name: name, label: Name, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: ingredients, label: What is in it, type: string, list: true }
       - { name: nightsTitle, label: Bar nights title, type: string }
       - { name: nightsText, label: Bar nights text, type: text, description: The nights come from the events on the home page. }
       - { name: closingTitle, label: Last section title, type: string }
@@ -347,8 +360,21 @@ content:
         fields:
           - { name: name, label: Extra, type: string }
           - { name: price, label: Price, type: string }
-      - { name: recommendTitle, label: Recommendation title, type: string }
-      - { name: recommendText, label: Recommendation, type: text }
+      - name: package
+        label: Recommended package
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: items
+            label: What is in it
+            type: object
+            list: { collapsible: { summary: '{name}: {price}' } }
+            fields:
+              - { name: name, label: Item, type: string }
+              - { name: price, label: Price, type: string }
+          - { name: total, label: Total, type: string }
+          - { name: totalNote, label: Text after the total, type: string }
+          - { name: note, label: Small print, type: string }
       - name: recommendSizes
         label: Recommendation text sizes
         type: object

@@ -42,8 +42,8 @@ pillars:
     text: Social dorms in the centre of Pai, at the end of Walking Street.
     url: /hostel/
     linkLabel: See the hostel
-    image: ../assets/site/pod-dorm.jpg
-    alt: Sleeping-pod dorm with curtains, reading lights, lockers and a balcony
+    image: ../assets/site/dorm-pods.jpg
+    alt: Dorm with two levels of curtained sleeping pods, lockers and a balcony door
   - title: Play
     text: Karaoke, pool, games and nights that run until 1am.
     url: /bar/
@@ -54,9 +54,10 @@ pillars:
     text: Tipsy Tubing, tours around Pai and something on every day.
     url: /events/
     linkLabel: See what's on
-    image: ../assets/site/tubing-river-dog.jpg
-    alt: Guests floating down the river on tubes, one with a dog on his tube
+    image: ../assets/site/tipsey tubing/img-20261208-151021.jpg
+    alt: Guests dancing under colourful bunting at Tipsy Tubing
 accommodation:
+  eyebrow: The dorms
   sizes:
     title: Normal
     text: Normal
@@ -68,7 +69,8 @@ accommodation:
       color: secondary
   rooms:
     - name: Sleeping-pod dorm
-      occupancy: 8 beds, mixed
+      beds: 8
+      tag: Most private
       facts:
         - Your own pod with a privacy curtain
         - Air-conditioning
@@ -77,7 +79,8 @@ accommodation:
       image: ../assets/site/pod-dorm.jpg
       alt: Sleeping pods with curtains, reading lights and lockers underneath
     - name: Standard dorm
-      occupancy: 8 beds, mixed
+      beds: 8
+      tag: Classic bunks
       facts:
         - Bunk beds
         - Air-conditioning
@@ -86,7 +89,8 @@ accommodation:
       image: ../assets/site/dorm-bunks.jpg
       alt: Curtained metal bunk beds in a dorm at Poppy Hostel
     - name: Small standard dorm
-      occupancy: 4 beds, mixed
+      beds: 4
+      tag: Fewest roommates
       facts:
         - Shared by just four
         - Air-conditioning
@@ -112,11 +116,12 @@ bar:
       url: /bar/
       color: secondary
   photos:
-    - image: ../assets/site/bar-karaoke-crowd.jpg
-      alt: Two people singing karaoke above a crowd in pink and green light
+    - image: ../assets/site/bar-counter.jpg
+      alt: Smiling guests with drinks at Poppy Bar under woven lamps
     - image: ../assets/site/bar-pool-table.jpg
       alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
 tubing:
+  eyebrow: Tuesdays and Fridays
   sizes:
     title: Normal
     text: Normal
@@ -145,7 +150,7 @@ events:
   sizes:
     title: Normal
     text: Normal
-  eyebrow: ""
+  eyebrow: Every week at Poppy
   title: What's on this week
   text: A tour or tubing by day, a party by night. Every day.
   days:
@@ -220,6 +225,7 @@ events:
           text: "Meet at Poppy Bar at 8pm, then head to Paizy Bar, Why Not and Yellow Sun with the group. We finish back at Poppy for karaoke."
           url: /events/poppy-pub-crawl/
 reviews:
+  eyebrow: Guest reviews
   title: What guests say
   score: "9.3"
   scoreText: out of 10, from 110 reviews on Hostelworld
@@ -237,6 +243,7 @@ reviews:
       name: Matthias, Austria
       date: Stayed November 2026
 location:
+  eyebrow: Find us
   title: At the end of Walking Street
   text: Poppy is at the end of Pai Walking Street, right at the entrance of Bar Street. Bars, restaurants and shops are on the doorstep, and there's a 7-Eleven less than three minutes away on foot.
   address: 139/6 Moo 3, Wiang Tai, Pai, Mae Hong Son 58130, Thailand
