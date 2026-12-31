@@ -1,6 +1,6 @@
 title: Poppy Pub Crawl
 description: The Poppy Pub Crawl in Pai, every Wednesday and Sunday from 8pm, ending with karaoke at Poppy Bar.
-picture: ../assets/site/hostel-front.jpg
+picture: ../assets/site/bar-karaoke-crowd.jpg
 infoTitle: About this night
 price: ""
 intro: Meet at Poppy Bar at 8pm, visit three more of Pai's bars, then come back to Poppy for karaoke.
@@ -8,13 +8,13 @@ details:
   - label: Days
     text: Wednesday and Sunday
   - label: Time
-    text: Starts 8pm
+    text: From 8pm
   - label: Route
     text: Poppy Bar, Paizy Bar, Why Not, Yellow Sun, then back to Poppy for karaoke
 photoFocus: middle
 photos:
-  - image: ../assets/site/bar-counter.jpg
-    alt: Smiling guests with drinks at the bar under woven lamps
+  - image: ../assets/site/bar-karaoke-crowd.jpg
+    alt: Two people singing karaoke above a crowd in pink and green light
 headingSizes:
   title: Normal
 infoSizes:

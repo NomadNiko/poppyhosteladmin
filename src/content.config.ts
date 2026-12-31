@@ -19,8 +19,13 @@ const blog = defineCollection({
 
 // Editors can clear any field in the CMS. Treat a cleared field as empty
 // instead of failing the build, so their other changes still go live.
-const text = z.coerce.string().nullish().transform((v) => (v ?? '').trim())
-const link = text.transform((v) => v || '#')
+const plain = z.coerce.string().nullish().transform((v) => (v ?? '').trim())
+// Straight quotes typed in the CMS are shown as curly ones.
+const curly = (v: string) => v
+  .replace(/(^|[\s([{\u2013\u2014-])'/g, '$1\u2018').replace(/'/g, '\u2019')
+  .replace(/(^|[\s([{\u2013\u2014-])"/g, '$1\u201c').replace(/"/g, '\u201d')
+const text = plain.transform(curly)
+const link = plain.transform((v) => v || '#')
 const list = <T extends z.ZodType>(item: T) =>
   z.array(item).nullish().transform((v) => v ?? [])
 
@@ -31,7 +36,8 @@ const buttons = list(
   z.object({
     label: text,
     url: link,
-    color: z.enum(['blue', 'pink', 'green']).nullish().transform((v) => v ?? 'green'),
+    // Green for main actions; anything else is the outlined style.
+    color: plain.transform((v) => (v === 'green' || !v ? 'green' : 'secondary')),
   }),
 )
 
@@ -42,10 +48,11 @@ const home = defineCollection({
     return z.object({
       seo: z.object({ title: text, description: text }),
       heading: text,
+      logo: photo,
       headingSizes: sizes,
       welcome: z.object({ title: text, text, sizes, buttons, image: photo, imageAlt: text }),
       hostel: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
-      booking: z.object({ show: z.boolean().nullish(), propertyCode: text }),
+      booking: z.object({ show: z.boolean().nullish(), propertyCode: plain }),
       featuresSizes: sizes,
       features: list(
         z.object({
@@ -61,6 +68,7 @@ const home = defineCollection({
         text,
         sizes,
         buttons,
+        rooms: list(z.object({ name: text, price: text, text, image: photo, alt: text, buttonLabel: text, buttonUrl: link })),
       }),
       bar: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
       events: z.object({
@@ -69,7 +77,7 @@ const home = defineCollection({
         text,
         sizes,
         days: list(
-          z.object({ day: text, events: list(z.object({ name: text, time: text, text, url: text })) }),
+          z.object({ day: text, events: list(z.object({ name: text, time: text, text, url: plain })) }),
         ),
       }),
       social: list(
@@ -97,6 +105,10 @@ const hostel = defineCollection({
       facilities: list(z.object({ title: text, items: list(text) })),
       rulesTitle: text,
       rulesSizes: sizes,
+      rulesIntro: text,
+      warnings: list(z.object({ title: text, text })),
+      termsTitle: text,
+      terms: list(z.object({ title: text, text })),
     }),
 })
 
@@ -127,7 +139,7 @@ const events = defineCollection({
         alt: text,
         whole: z.boolean().nullish(),
         credit: text,
-        creditUrl: text,
+        creditUrl: plain,
       }),
     ),
   }),

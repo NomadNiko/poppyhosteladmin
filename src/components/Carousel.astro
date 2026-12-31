@@ -1,9 +1,9 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { widths, quality, sizes } from '../utils/images';
-// width: how wide the frame gets on a computer, in px (wide carousels are always 912).
+// width: how wide the frame gets on a computer, in px (wide carousels are always 1072).
 // focus: how far down a tall photo to centre the crop.
-const { photos, label, wide = false, focus = '35%', width = 515 } = Astro.props;
+const { photos, label, wide = false, focus = '35%', width = 620 } = Astro.props;
 // Flyers, posters and panoramas are shown whole, over a blurred copy of themselves; ordinary photos fill the frame.
 const showWhole = (p) => p.whole || p.image.width / p.image.height > 1.5;
 // How wide the photo is drawn compared with its frame: narrower when shown whole, wider when cropped at the sides.
@@ -30,7 +30,7 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
               class:list={{ whole: showWhole(p) }}
               widths={widths}
               quality={quality}
-              sizes={wide ? sizes(90 * scale(p), 912 * scale(p), 1040) : sizes(90 * scale(p), width * scale(p))}
+              sizes={wide ? sizes(100 * scale(p), 1072 * scale(p), 1200) : sizes(100 * scale(p), width * scale(p))}
               loading="lazy"
               decoding="sync"
             /></a>

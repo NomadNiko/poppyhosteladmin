@@ -12,7 +12,7 @@ const Name = `h${heading + 1}`;
 ---
 {compact && (
   <div class="day-buttons" role="group" aria-label="Choose a day" hidden>
-    {days.map((d) => <button type="button" data-day={d.day} aria-pressed="false">{d.day.slice(0, 3)}<span class="rest">{d.day.slice(3)}</span></button>)}
+    {days.map((d) => <button type="button" data-day={d.day} aria-pressed="false"><span aria-hidden="true">{d.day.slice(0, 3)}</span><span class="unseen">{d.day}</span></button>)}
   </div>
 )}
 <ul class:list={['week', { compact }]}>
@@ -25,7 +25,7 @@ const Name = `h${heading + 1}`;
           <div>
             {picture && (
               <a class="picture" href={e.url} tabindex="-1" aria-hidden="true">
-                <Image src={picture} alt="" widths={widths} quality={quality} sizes={sizes(75 * Math.max(1, picture.width / picture.height / 1.5), (compact ? 395 : 320) * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />
+                <Image src={picture} alt="" widths={widths} quality={quality} sizes={sizes(75 * Math.max(1, picture.width / picture.height / 1.5), (compact ? 475 : 400) * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />
               </a>
             )}
             {e.time && <p class="time">{e.time}</p>}

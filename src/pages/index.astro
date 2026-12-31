@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 import Text from '../components/Text.astro';
 import WeekBoard from '../components/WeekBoard.astro';
 import { pictureCredits } from '../utils/eventPictures';
-import { quality, sizes } from '../utils/images';
+import { quality, sizes, widths } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
 
 const { data } = (await getEntry('home', 'home'))!;
@@ -51,7 +51,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
   <section class="wrap center hostel" id="hostel" style={textSizes(hostel.sizes)}>
     {hostel.eyebrow && <p class="eyebrow">{hostel.eyebrow}</p>}
     <h2>{hostel.title}</h2>
-    <Carousel photos={hostel.photos} label="Hostel photos" width={672} />
+    <Carousel photos={hostel.photos} label="Hostel photos" width={896} />
     <Text text={hostel.text} />
     <Buttons buttons={hostel.buttons} />
   </section>
@@ -99,6 +99,22 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     <Buttons buttons={accommodation.buttons} />
   </section>
 
+  {accommodation.rooms.length > 0 && (
+    <section class="wrap" aria-label="Rooms" style={textSizes(accommodation.sizes)}>
+      <ul class="cards">
+        {accommodation.rooms.map((room) => (
+          <li>
+            {room.image && <Image src={room.image} alt={room.alt} widths={widths} quality={quality} sizes={sizes(85, 340)} loading="lazy" />}
+            <h3>{room.name}</h3>
+            {room.price && <p class="price">{room.price}</p>}
+            <Text text={room.text} />
+            <Buttons buttons={[{ label: room.buttonLabel, url: room.buttonUrl, color: 'green' }]} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   {events.days.length > 0 && (
@@ -110,7 +126,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
           <Text text={events.text} />
         </div>
         <WeekBoard days={events.days} pictures compact />
-        <div class="home-link more"><Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'pink' }]} /></div>
+        <div class="home-link more"><Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} /></div>
       </div>
     </section>
   )}

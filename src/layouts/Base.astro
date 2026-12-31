@@ -5,7 +5,6 @@ import '../styles/site.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
 // credits: photos on this page that need one, as { credit, creditUrl }.
 // overPhoto: lay the menu over the photo at the top of the page.
 const { title, description, credits, overPhoto = false } = Astro.props;
@@ -27,7 +26,6 @@ const { title, description, credits, overPhoto = false } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <ThemeToggle />
     <Header overPhoto={overPhoto} />
     <main id="content"><slot /></main>
     <Footer credits={credits} />

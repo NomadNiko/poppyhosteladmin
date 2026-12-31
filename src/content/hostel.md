@@ -20,8 +20,8 @@ facilitiesTitle: Facilities
 facilities:
   - title: Free
     items:
-      - Free Parking
-      - Free Luggage Storage
+      - Parking
+      - Luggage storage
   - title: Services
     items:
       - Housekeeping
@@ -29,44 +29,72 @@ facilities:
   - title: Entertainment
     items:
       - Nightclub
-      - Pool Table
-  - title: Food & Drinks
+      - Pool table
+  - title: Food & drinks
     items:
       - Bar
-      - Cafe
+      - Café
   - title: Wellness
     items:
-      - Hot Showers
+      - Hot showers
   - title: Outdoors
     items:
-      - Outdoor Terrace
-  - title: Safety & Security
+      - Outdoor terrace
+  - title: Safety & security
     items:
-      - 24 Hour Security
-      - CCTV in Common Areas
-  - title: Social Areas
+      - 24-hour security
+      - CCTV in common areas
+  - title: Social areas
     items:
-      - Common Room
+      - Common room
   - title: Bedroom
     items:
-      - Air Conditioning
-      - Towels Not Included
-      - Charging Plugs
-  - title: Available for a Fee
+      - Air conditioning
+      - Towels not included
+      - Charging plugs
+  - title: Available for a fee
     items:
-      - Breakfast Not Included
-rulesTitle: Hostel Rules
+      - Breakfast not included
+rulesTitle: Hostel rules
+rulesIntro: Please read this before booking.
+warnings:
+  - title: "It's loud at night"
+    text: "We're at the entrance of Bar Street, surrounded by bars, with late-night music and noise. Sleeping early is not an option, but mornings are very quiet."
+  - title: "Book one night first"
+    text: "Because of the noise, we highly recommend reserving only 1 night to begin with. If you like it with us, extend your stay."
+  - title: "Ages 18 to 35 only"
+    text: "Poppy Hostel is for social, outgoing people who want to stay close to Pai's nightlife."
+  - title: "Bring your own lock"
+    text: "Every dorm room has a locker box that fits a whole backpack."
+  - title: "Late check-in, late check-out"
+    text: "Check in from 5pm and check out from 11am to 1pm. This suits our guests best."
+  - title: "Cash only"
+    text: "Payment is on arrival, in cash."
+termsTitle: Terms & policies
+terms:
+  - title: "Check-in"
+    text: "From 5pm. You can drop off bags before check-in, in a space with CCTV security."
+  - title: "Check-out"
+    text: "11am to 1pm. Early check-out is available on request."
+  - title: "Reception"
+    text: "Open 10am to midnight. Please let us know if you will arrive after 9pm."
+  - title: "Payment"
+    text: "On arrival, cash only."
+  - title: "Cancellations and changes"
+    text: "Must be made 3 days before arrival."
+  - title: "Breakfast"
+    text: "Not included."
+  - title: "Smoking"
+    text: "Not allowed in the rooms. We have 2 smoking areas."
+  - title: "Age"
+    text: "We only accept guests aged 18 to 35."
+  - title: "Food"
+    text: "Not allowed in the rooms."
+  - title: "Drugs"
+    text: "Zero tolerance. If drugs are found, local authorities will be called and your reservation will be cancelled without a refund."
+  - title: "Pets"
+    text: "Not allowed."
 ---
-
-**Please, please read this full description before booking.**
-
-### Before you book
-
-- **It's loud at night.** We're at the entrance of Bar Street, one of the busiest party streets in Pai, and surrounded by bars. There will always be late-night music and noise, so sleeping early is not an option. Mornings are very quiet and perfect for sleeping in.
-- **Book one night first.** Because of the noise, we highly recommend reserving only 1 night to begin with. If you like it with us, extend your stay.
-- **Ages 18 to 35 only.** Poppy Hostel is for social, outgoing people who want to stay close to Pai's nightlife.
-- **Bring your own lock.** Every dorm room is equipped with a locker box that fits a whole backpack.
-- **Late check-in, late check-out.** This suits our guests best. See the times under Terms & policies below.
 
 ### The hostel
 
@@ -78,25 +106,11 @@ We are a new, low-budget hostel in the heart of Pai, for young backpackers from 
 
 ### Poppy Bar
 
-The hostel is connected to Poppy Bar, the biggest karaoke bar in Pai, where we aim to do karaoke every night. It's also the hostel's social area, open from 17:00 to 01:00. With a new 7 ft pool table, sofas, a lounge set and games, it's the perfect place to chill and recover after a heavy night out.
+The hostel is connected to Poppy Bar, the biggest karaoke bar in Pai, where we aim to do karaoke every night. It's also the hostel's social area, open from 5pm to 1am. With a new 7 ft pool table, sofas, a lounge set and games, it's the perfect place to chill and recover after a heavy night out.
 
 ### Around the corner
 
 Everything a backpacker needs is nearby: restaurants, bars, weed shops, tattoo shops and a water refilling station around the corner. There's a 7-Eleven within a 3-minute walk.
-
-### Terms & policies
-
-1. **Check-in:** from 17:00. You can drop off bags before check-in, in a space with CCTV security.
-2. **Check-out:** 11:00 to 13:00. Early check-out is available on request.
-3. **Reception:** open 10:00 to 00:00. Please let us know if you will arrive after 21:00.
-4. **Payment:** on arrival, cash only.
-5. **Cancellations and changes:** must be made 3 days before arrival.
-6. **Breakfast:** not included.
-7. **Smoking:** not allowed in the rooms. We have 2 smoking areas.
-8. **Age:** we only accept guests aged 18 to 35.
-9. **Food:** not allowed in the rooms.
-10. **Drugs:** zero tolerance. If drugs are found, local authorities will be called and your reservation will be cancelled without a refund.
-11. **Pets:** not allowed.
 
 ### A note from us
 

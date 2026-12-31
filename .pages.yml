@@ -16,6 +16,7 @@ content:
     path: src/content/home.yml
     fields:
       - { name: heading, label: Big heading, type: string }
+      - { name: logo, label: Logo in the top menu, type: image, options: { media: site }, description: 'Use a picture with a see-through background. If empty, the name is written out.' }
       - name: headingSizes
         label: Big heading size
         type: object
@@ -40,7 +41,7 @@ content:
             fields: &buttons
               - { name: label, label: Label, type: string }
               - { name: url, label: Link, type: string, description: 'A full address, a page such as /hostel/, or a home page section: #book, #hostel, #accommodation, #bar or #events.' }
-              - { name: color, label: Color, type: select, options: { values: [blue, pink, green] } }
+              - { name: color, label: Color, type: select, default: secondary, options: { values: [green, secondary] }, description: Green is for the main action. Secondary is an outlined button. }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: hostel
@@ -140,6 +141,18 @@ content:
             type: object
             list: { collapsible: { summary: '{label}' } }
             fields: *buttons
+          - name: rooms
+            label: Room cards
+            type: object
+            list: { collapsible: { summary: '{name}: {price}' } }
+            fields:
+              - { name: name, label: Room, type: string }
+              - { name: price, label: Price, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: image, label: Photo, type: image, options: { media: site } }
+              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+              - { name: buttonLabel, label: Button label, type: string }
+              - { name: buttonUrl, label: Button link, type: string, description: '#book jumps to the booking widget.' }
       - name: booking
         label: Cloudbeds booking
         type: object
@@ -219,7 +232,23 @@ content:
         label: Rules text sizes
         type: object
         fields: *sizes
-      - { name: body, label: Rules, type: rich-text, options: { media: false } }
+      - { name: rulesIntro, label: Text above the warning cards, type: string }
+      - name: warnings
+        label: Warning cards
+        type: object
+        list: { collapsible: { summary: '{title}' } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - { name: termsTitle, label: Terms title, type: string }
+      - name: terms
+        label: Terms (open when clicked)
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{title}' } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - { name: body, label: More about the hostel, type: rich-text, options: { media: false } }
       - { name: description, label: Description for search results, type: text }
   - name: events
     label: Event pages

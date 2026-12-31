@@ -12,7 +12,7 @@ details:
   - label: Tournaments
     text: Pool, table football and beer pong
   - label: Pool tournament
-    text: 200THB to enter, winner takes 50%
+    text: 200 THB to enter, winner takes 50%
 photoFocus: middle
 photos:
   - image: ../assets/site/bar-pool-table.jpg

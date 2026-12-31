@@ -7,9 +7,10 @@ import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
 import CloudbedsWidget from '../components/CloudbedsWidget.astro';
+import Text from '../components/Text.astro';
 
 const entry = (await getEntry('hostel', 'hostel'))!;
-const { title, headingSizes, description, photos, facilitiesTitle, facilitiesSizes, facilities, rulesTitle, rulesSizes } = entry.data;
+const { title, headingSizes, description, photos, facilitiesTitle, facilitiesSizes, facilities, rulesTitle, rulesSizes, rulesIntro, warnings, termsTitle, terms } = entry.data;
 const { Content } = await render(entry);
 const shown = photos.filter((p) => p.image);
 const { booking } = (await getEntry('home', 'home'))!.data;
@@ -25,7 +26,7 @@ const showBooking = booking.show && booking.propertyCode;
       <ul class="gallery">
         {shown.map((p, i) => (
           <li>
-            <Image src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(90 * Math.max(1, p.image.width / p.image.height / 1.333), (i === 0 ? 600 : 290) * Math.max(1, p.image.width / p.image.height / 1.333))} loading={i === 0 ? 'eager' : 'lazy'} />
+            <Image src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(90 * Math.max(1, p.image.width / p.image.height / 1.333), (i === 0 ? 710 : 345) * Math.max(1, p.image.width / p.image.height / 1.333))} loading={i === 0 ? 'eager' : 'lazy'} />
           </li>
         ))}
       </ul>
@@ -47,15 +48,29 @@ const showBooking = booking.show && booking.propertyCode;
   )}
 
   <section class="band" id="rules" style={textSizes(rulesSizes)}>
-    <div class="wrap prose">
-      <h2>{rulesTitle}</h2>
-      <Content />
+    <div class="wrap">
+      <div class="center">
+        <h2>{rulesTitle}</h2>
+        {rulesIntro && <Text text={rulesIntro} />}
+      </div>
+      {warnings.length > 0 && (
+        <ul class="cards warnings">
+          {warnings.map((w) => <li><h3>{w.title}</h3><Text text={w.text} /></li>)}
+        </ul>
+      )}
+      {terms.length > 0 && (
+        <details class="terms">
+          <summary>{termsTitle || 'Terms'}</summary>
+          <dl class="details">{terms.map((t) => <div><dt>{t.title}</dt><dd>{t.text}</dd></div>)}</dl>
+        </details>
+      )}
     </div>
+    <div class="wrap prose"><Content /></div>
   </section>
 
   {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   <div class="wrap home-link">
-    <Buttons buttons={[{ label: 'Back to home page', url: '/', color: 'quiet' }]} />
+    <Buttons buttons={[{ label: 'Back to home page', url: '/', color: 'secondary' }]} />
   </div>
 </Base>
