@@ -1,5 +1,5 @@
 ---
-title: HOSTEL
+title: Hostel
 description: Photos and hostel rules for Poppy Hostel in Pai
 photos:
   - image: ../assets/site/dorm-pods.jpg

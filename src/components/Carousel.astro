@@ -41,9 +41,9 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
     {shown.length > 1 && (
       <div class="controls">
         <button class="arrow prev" type="button" aria-label="Previous photo">‹</button>
-        {shown.length > 8 ? (
-          <p class="count">1 / {shown.length}</p>
-        ) : (
+        {/* Read out when the photo changes; shown when there are too many photos for dots. */}
+        <p class:list={['count', { unseen: shown.length <= 8 }]} aria-live="polite">1 / {shown.length}</p>
+        {shown.length <= 8 && (
           <div class="dots">
             {shown.map((_, i) => <button type="button" aria-label={`Photo ${i + 1} of ${shown.length}`} aria-current={i === 0 ? 'true' : undefined} />)}
           </div>
@@ -106,7 +106,8 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
     slides.addEventListener('scroll', () => {
       dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === current()));
       dots[current()]?.setAttribute('aria-current', 'true');
-      if (count) count.textContent = `${current() + 1} / ${total}`;
+      const text = `${current() + 1} / ${total}`;
+      if (count && count.textContent !== text) count.textContent = text;
     }, { passive: true });
   }
 </script>

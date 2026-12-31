@@ -140,7 +140,7 @@ accommodation:
     title: Normal
     text: Normal
   eyebrow: Stay with us
-  title: ACCOMMODATION
+  title: Accommodation
   text: We have 3 different rooms on offer in our hostel
   buttons:
     - label: See the hostel
@@ -154,7 +154,7 @@ events:
     title: Normal
     text: Normal
   eyebrow: Every week at Poppy
-  title: EVENTS
+  title: Events
   text: Something on every day and every night.
   days:
     - day: Monday
@@ -235,5 +235,5 @@ social:
   - icon: email
     url: mailto:info@poppyhostel.com
 seo:
-  title: poppyhostel.com
-  description: poppyhostel.com
+  title: Poppy Hostel and Bar | Social party hostel in Pai
+  description: A social, relaxed hostel by day and a party hostel and bar by night, at the end of Pai Walking Street.
