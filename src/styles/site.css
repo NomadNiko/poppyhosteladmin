@@ -75,6 +75,7 @@ h2 + *, .label + h2 { margin-top: .5rem; }
 /* A section's heading on the left, its text and links on the right. */
 .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 4rem; align-items: end; margin-bottom: 3rem; }
 .intro .buttons { margin-top: 1.25rem; }
+#accommodation .intro { align-items: start; }
 .more { display: inline-block; min-height: 2.75rem; padding-block: .625rem; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .more:hover { text-decoration-thickness: 4px; }
 
@@ -287,6 +288,10 @@ main > .tubing { margin-top: 0; padding-block: 6rem; }
 .next-part li:hover h4 a { text-decoration: underline; }
 .next-part .event-time { font-size: .875rem; }
 .next-part .button { margin-top: 1rem; }
+
+/* This week, on the home page: its own band, so it reads apart from the dorms below. */
+.week-band { padding-block: 6rem; background: var(--tint); }
+main > .week-band { margin-top: 0; }
 
 /* Reviews */
 .reviews { padding-block: 6rem; background: var(--tint); }
@@ -537,7 +542,7 @@ main > .fact-strip { margin-top: 0; background: var(--green); color: var(--navy)
   .bar-section .wrap { padding-block: 16rem 3.5rem; }
   .bar-section .inset { display: none; }
   .bar-section h2, .tubing h2, .closing h2 { font-size: calc(3rem * var(--title)); }
-  main > .tubing, .reviews, .notes { padding-block: 4rem; }
+  main > .tubing, .reviews, .notes, .week-band { padding-block: 4rem; }
   .price { font-size: calc(3rem * var(--title)); }
   .facts > div, .terms .facts > div { grid-template-columns: 5.5rem 1fr; }
   .terms .facts > div { grid-template-columns: minmax(0, 1fr); gap: .125rem; }

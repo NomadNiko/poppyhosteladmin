@@ -96,12 +96,14 @@ const about = {
   </section>
 
   {events.days.length > 0 && (
-    <section class="wrap" id="events" style={textSizes(events.sizes)}>
-      <div class="intro">
-        <div>{events.eyebrow && <p class="label">{events.eyebrow}</p>}<h2>{events.title}</h2></div>
-        <div><Text text={events.text} /></div>
+    <section class="week-band" id="events" style={textSizes(events.sizes)}>
+      <div class="wrap">
+        <div class="intro">
+          <div>{events.eyebrow && <p class="label">{events.eyebrow}</p>}<h2>{events.title}</h2></div>
+          <div><Text text={events.text} /></div>
+        </div>
+        <UpNext days={events.days} />
       </div>
-      <UpNext days={events.days} />
     </section>
   )}
 
