@@ -92,6 +92,18 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </div>
   </section>
 
+  {events.days.length > 0 && (
+    <section class="wrap" id="events" style={textSizes(events.sizes)}>
+      <div class="center">
+        {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
+        <h2>{events.title}</h2>
+        <Text text={events.text} />
+      </div>
+      <WeekBoard days={events.days} pictures compact />
+      <div class="home-link more"><Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} /></div>
+    </section>
+  )}
+
   <section class="wrap center intro" id="accommodation" style={textSizes(accommodation.sizes)}>
     {accommodation.eyebrow && <p class="eyebrow">{accommodation.eyebrow}</p>}
     <h2>{accommodation.title}</h2>
@@ -100,20 +112,6 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
   </section>
 
   {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
-
-  {events.days.length > 0 && (
-    <section class="band" id="events" style={textSizes(events.sizes)}>
-      <div class="wrap">
-        <div class="center">
-          {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
-          <h2>{events.title}</h2>
-          <Text text={events.text} />
-        </div>
-        <WeekBoard days={events.days} pictures compact />
-        <div class="home-link more"><Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} /></div>
-      </div>
-    </section>
-  )}
 
   {socialLinks.length > 0 && (
     <ul class="wrap social">
