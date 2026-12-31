@@ -55,8 +55,8 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
 )}
 
 <script>
-  import { preloadPage } from '../scripts/preload';
-  preloadPage();
+  import { loadAhead } from '../scripts/preload';
+  loadAhead('.carousel');
 
   // Clicking a photo opens its large version. Without JavaScript the link simply opens the picture.
   let viewer: HTMLDialogElement | undefined;

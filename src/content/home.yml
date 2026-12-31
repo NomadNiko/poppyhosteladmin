@@ -170,7 +170,7 @@ events:
     - day: Tuesday
       events:
         - name: Tipsy Tubing
-          time: "12pm – 7pm"
+          time: "11am – 7pm"
           text: "Pai's river, a tube, a drink and a big crowd of new friends. Tickets are 450THB at the bar, including free taxi pick-up and drop-off from the hostel."
           url: /events/tipsy-tubing/
         - name: Karaoke
@@ -200,7 +200,7 @@ events:
     - day: Friday
       events:
         - name: Tipsy Tubing
-          time: "12pm – 7pm"
+          time: "11am – 7pm"
           text: "Pai's river, a tube, a drink and a big crowd of new friends. Tickets are 450THB at the bar, including free taxi pick-up and drop-off from the hostel."
           url: /events/tipsy-tubing/
         - name: Karaoke
@@ -229,9 +229,9 @@ events:
           url: /events/poppy-pub-crawl/
 social:
   - icon: facebook
-    url: "#"
+    url: ""
   - icon: instagram
-    url: "#"
+    url: https://www.instagram.com/poppyhostelbar
   - icon: email
     url: mailto:info@poppyhostel.com
 seo:
