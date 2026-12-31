@@ -66,18 +66,6 @@ const about = {
     </section>
   )}
 
-  <section class="wrap" id="accommodation" style={textSizes(accommodation.sizes)}>
-    <div class="intro">
-      <div>{accommodation.eyebrow && <p class="label">{accommodation.eyebrow}</p>}<h2>{accommodation.title}</h2></div>
-      <div>
-        <Text text={accommodation.text} />
-        <Buttons buttons={accommodation.buttons} />
-      </div>
-    </div>
-    <Rooms />
-  </section>
-
-
   <section class="bar-section on-photo" id="bar" style={textSizes(bar.sizes)}>
     {barMain && <Image class="cover" src={barMain.image} alt={barMain.alt} widths={[640, 960, 1280, 1600, 2000]} quality={coverQuality} sizes={sizes(200, 1600)} loading="lazy" />}
     <div class="wrap">
@@ -116,6 +104,17 @@ const about = {
       <UpNext days={events.days} />
     </section>
   )}
+
+  <section class="wrap" id="accommodation" style={textSizes(accommodation.sizes)}>
+    <div class="intro">
+      <div>{accommodation.eyebrow && <p class="label">{accommodation.eyebrow}</p>}<h2>{accommodation.title}</h2></div>
+      <div>
+        <Text text={accommodation.text} />
+        <Buttons buttons={accommodation.buttons} />
+      </div>
+    </div>
+    <Rooms />
+  </section>
 
   {reviews.quotes.length > 0 && (
     <section class="reviews" aria-labelledby="reviews-title">
