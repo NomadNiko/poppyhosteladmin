@@ -4,3 +4,14 @@ const { propertyCode } = Astro.props;
 <section class="wrap booking" id="book" aria-label="Book a room">
   <cb-immersive-experience mode="standard" property-code={propertyCode}></cb-immersive-experience>
 </section>
+<script>
+  // The widget is built as a whole page, with its own h1 and main. Announce them as parts of this page instead.
+  for (const widget of document.querySelectorAll('cb-immersive-experience')) {
+    const tidy = () => {
+      widget.querySelectorAll('h1:not([aria-level])').forEach((h) => h.setAttribute('aria-level', '2'));
+      widget.querySelectorAll('main:not([role])').forEach((m) => m.setAttribute('role', 'presentation'));
+    };
+    new MutationObserver(tidy).observe(widget, { childList: true, subtree: true });
+    tidy();
+  }
+</script>

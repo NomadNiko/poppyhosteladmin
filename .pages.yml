@@ -178,7 +178,7 @@ content:
         list: { collapsible: { summary: '{icon}' } }
         fields:
           - { name: icon, label: Icon, type: select, required: true, options: { values: [x, facebook, instagram, email] } }
-          - { name: url, label: Link, type: string, description: 'For email, write mailto: and then the address.' }
+          - { name: url, label: Link, type: string, description: 'For email, write mailto: and then the address. The icon is hidden while this is empty.' }
       - name: seo
         label: Browser tab and search results
         type: object

@@ -24,8 +24,6 @@ facilities:
       - Free Luggage Storage
   - title: Services
     items:
-      - Luggage Storage
-      - Parking
       - Housekeeping
       - Reception (limited hours)
   - title: Entertainment

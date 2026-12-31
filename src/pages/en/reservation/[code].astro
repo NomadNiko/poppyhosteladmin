@@ -1,0 +1,10 @@
+---
+// The logo in the Cloudbeds widget links to this address on our own site. Send it on to the booking page.
+import { getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const { booking } = (await getEntry('home', 'home'))!.data;
+  return booking.propertyCode ? [{ params: { code: booking.propertyCode } }] : [];
+}
+return Astro.redirect(`https://us2.cloudbeds.com/en/reservation/${Astro.params.code}?currency=thb`);
+---

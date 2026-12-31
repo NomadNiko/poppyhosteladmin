@@ -1,0 +1,40 @@
+---
+// The top menu on every page. Its links come from the home page's "Menu links" in the CMS.
+import { getEntry } from 'astro:content';
+const { overPhoto = false } = Astro.props;
+const { welcome } = (await getEntry('home', 'home'))!.data;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const menu = welcome.buttons.filter((b) => b.label).map((b) => ({
+  ...b,
+  // Sections such as #bar are on the home page.
+  url: b.url.startsWith('#') && here !== '/' ? `/${b.url}` : b.url,
+  current: b.url.replace(/\/?$/, '/') === here ? 'page' as const : undefined,
+}));
+---
+<header class:list={['site-header', { over: overPhoto }]}>
+  <nav class="wrap menu" aria-label="Main">
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="cross" d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    {menu.filter((b) => b.color === 'green').map((b) => <a class="button green" href={b.url}>{b.label}</a>)}
+    <ul id="menu-links">
+      {here !== '/' && <li><a href="/">Home</a></li>}
+      {menu.filter((b) => b.color !== 'green').map((b) => <li><a href={b.url} aria-current={b.current}>{b.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<script>
+  // Phone menu: opens from the three-line button; closes on a choice, Escape or a tap elsewhere.
+  const nav = document.querySelector<HTMLElement>('.menu')!;
+  const burger = nav.querySelector<HTMLButtonElement>('.burger')!;
+  const setMenu = (open: boolean) => burger.setAttribute('aria-expanded', String(open));
+  const isOpen = () => burger.getAttribute('aria-expanded') === 'true';
+  burger.addEventListener('click', () => setMenu(!isOpen()));
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (isOpen() && !burger.contains(target) && (target.closest('a') || !nav.contains(target))) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
+  });
+</script>

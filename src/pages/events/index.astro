@@ -18,7 +18,7 @@ const { events } = (await getEntry('home', 'home'))!.data;
         {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
         <Text text={events.text} />
       </div>
-      <WeekBoard days={events.days} pictures />
+      <WeekBoard days={events.days} pictures heading={2} />
     </div>
   </section>
 

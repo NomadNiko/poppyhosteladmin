@@ -1,6 +1,6 @@
 // Sizes offered to browsers, which pick the smallest one that suits the space and screen.
 export const widths = [240, 320, 480, 640, 800, 960, 1200, 1600];
-export const quality = 68;
+export const quality = 60;
 
 // Builds a `sizes` value from the space a picture fills: `phone` in vw, `desktop` in px.
 // Very sharp phone screens (3x) get a 2x picture: it looks the same and is about half the download.
