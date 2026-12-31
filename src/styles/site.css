@@ -139,10 +139,6 @@ main:has(> .hero) { padding-top: 0; }
 
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .cards > li { display: flex; flex-direction: column; padding: 2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
-.cards img { width: 100%; height: auto; aspect-ratio: 3 / 2; margin-bottom: 1.5rem; border-radius: .5rem; object-fit: cover; }
-.cards .price { margin: .5rem 0 0; font-size: calc(2rem * var(--title)); }
-.cards .price + .text { margin-top: .75rem; }
-.cards .buttons { margin-top: auto; padding-top: 1.5rem; }
 .warnings { margin-top: 2.5rem; }
 .warnings > li { padding: 1.5rem; border-top: 4px solid var(--indigo); }
 .warnings h3 + .text { margin-top: .5rem; }

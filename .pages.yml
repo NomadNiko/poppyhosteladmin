@@ -141,18 +141,6 @@ content:
             type: object
             list: { collapsible: { summary: '{label}' } }
             fields: *buttons
-          - name: rooms
-            label: Room cards
-            type: object
-            list: { collapsible: { summary: '{name}: {price}' } }
-            fields:
-              - { name: name, label: Room, type: string }
-              - { name: price, label: Price, type: string }
-              - { name: text, label: Text, type: text }
-              - { name: image, label: Photo, type: image, options: { media: site } }
-              - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
-              - { name: buttonLabel, label: Button label, type: string }
-              - { name: buttonUrl, label: Button link, type: string, description: '#book jumps to the booking widget.' }
       - name: booking
         label: Cloudbeds booking
         type: object

@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 import Text from '../components/Text.astro';
 import WeekBoard from '../components/WeekBoard.astro';
 import { pictureCredits } from '../utils/eventPictures';
-import { quality, sizes, widths } from '../utils/images';
+import { quality, sizes } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
 
 const { data } = (await getEntry('home', 'home'))!;
@@ -98,22 +98,6 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     <Text text={accommodation.text} />
     <Buttons buttons={accommodation.buttons} />
   </section>
-
-  {accommodation.rooms.length > 0 && (
-    <section class="wrap" aria-label="Rooms" style={textSizes(accommodation.sizes)}>
-      <ul class="cards">
-        {accommodation.rooms.map((room) => (
-          <li>
-            {room.image && <Image src={room.image} alt={room.alt} widths={widths} quality={quality} sizes={sizes(85, 340)} loading="lazy" />}
-            <h3>{room.name}</h3>
-            {room.price && <p class="price">{room.price}</p>}
-            <Text text={room.text} />
-            <Buttons buttons={[{ label: room.buttonLabel, url: room.buttonUrl, color: 'green' }]} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
 
   {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
