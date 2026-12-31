@@ -28,7 +28,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
 
   <section class="hero" style={textSizes(welcome.sizes)}>
     {welcome.image && (
-      <Image class="hero-photo" src={welcome.image} alt={welcome.imageAlt} widths={[480, 640, 800, 960, 1214, 1600]} quality={quality} sizes={sizes(100, 1000, 980)} loading="eager" fetchpriority="high" />
+      <Image class="hero-photo" src={welcome.image} alt={welcome.imageAlt} widths={[480, 640, 800, 960, 1214, 1600]} quality={quality} sizes={sizes(100, 1600)} loading="eager" />
     )}
     <div class="wrap hero-text">
       <h1 style={textSizes(headingSizes) ?? '--title: 1'}>{heading}</h1>
@@ -48,10 +48,10 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     )}
   </section>
 
-  <section class="wrap center hostel" id="hostel" style={textSizes(hostel.sizes)}>
+  <section class="wrap hostel" id="hostel" style={textSizes(hostel.sizes)}>
     {hostel.eyebrow && <p class="eyebrow">{hostel.eyebrow}</p>}
     <h2>{hostel.title}</h2>
-    <Carousel photos={hostel.photos} label="Hostel photos" width={896} />
+    <Carousel photos={hostel.photos} label="Hostel photos" focus="50%" wide />
     <Text text={hostel.text} />
     <Buttons buttons={hostel.buttons} />
   </section>
@@ -94,7 +94,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
 
   {events.days.length > 0 && (
     <section class="wrap" id="events" style={textSizes(events.sizes)}>
-      <div class="center">
+      <div>
         {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
         <h2>{events.title}</h2>
         <Text text={events.text} />
@@ -104,7 +104,7 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
     </section>
   )}
 
-  <section class="wrap center intro" id="accommodation" style={textSizes(accommodation.sizes)}>
+  <section class="wrap" id="accommodation" style={textSizes(accommodation.sizes)}>
     {accommodation.eyebrow && <p class="eyebrow">{accommodation.eyebrow}</p>}
     <h2>{accommodation.title}</h2>
     <Text text={accommodation.text} />

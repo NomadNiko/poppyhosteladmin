@@ -9,7 +9,7 @@ import Text from '../components/Text.astro';
 const { data } = (await getEntry('thankYou', 'thank-you'))!;
 ---
 <Base title={data.title} description="">
-  <section class="wrap center thanks">
+  <section class="wrap">
     <div class="panel" style={textSizes(data.sizes)}>
       <h1 class="plain">{data.title}</h1>
       <Text text={data.text} />

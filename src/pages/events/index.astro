@@ -14,7 +14,7 @@ const { events } = (await getEntry('home', 'home'))!.data;
 
   <section class="band" style={textSizes(events.sizes)}>
     <div class="wrap">
-      <div class="center">
+      <div>
         {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
         <Text text={events.text} />
       </div>

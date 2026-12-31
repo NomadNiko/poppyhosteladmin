@@ -1,9 +1,6 @@
 ---
-import '@fontsource-variable/atkinson-hyperlegible-next';
-import '@fontsource/lobster/latin.css';
-import textFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
-import brandFont from '@fontsource/lobster/files/lobster-latin-400-normal.woff2?url';
 import '../styles/site.css';
+import Fonts from '../components/Fonts.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
@@ -15,6 +12,7 @@ const { title, description, credits, overPhoto = false } = Astro.props;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <Fonts />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ThemeScript />
     <title>{title}</title>
@@ -23,7 +21,6 @@ const { title, description, credits, overPhoto = false } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" href="data:," />
-    {[textFont, brandFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <slot name="head" />
   </head>
   <body>

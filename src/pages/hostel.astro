@@ -35,7 +35,7 @@ const showBooking = booking.show && booking.propertyCode;
 
   {facilities.length > 0 && (
     <section class="wrap" id="facilities" style={textSizes(facilitiesSizes)}>
-      <h2 class="center">{facilitiesTitle}</h2>
+      <h2>{facilitiesTitle}</h2>
       <ul class="facilities">
         {facilities.map((group) => (
           <li>
@@ -49,7 +49,7 @@ const showBooking = booking.show && booking.propertyCode;
 
   <section class="band" id="rules" style={textSizes(rulesSizes)}>
     <div class="wrap">
-      <div class="center">
+      <div>
         <h2>{rulesTitle}</h2>
         {rulesIntro && <Text text={rulesIntro} />}
       </div>

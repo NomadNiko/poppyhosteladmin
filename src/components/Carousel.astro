@@ -40,14 +40,16 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
     </div>
     {shown.length > 1 && (
       <div class="controls">
+        <div class="previews" role="group" aria-label="Choose a photo">
+          {shown.map((p, i) => (
+            <button type="button" aria-label={`Photo ${i + 1} of ${shown.length}${p.alt ? `: ${p.alt}` : ''}`} aria-current={i === 0 ? 'true' : undefined}>
+              <Image src={p.image} alt="" width={240} quality={quality} loading="lazy" />
+            </button>
+          ))}
+        </div>
+        {/* Read out when the photo changes. */}
+        <p class="count unseen" aria-live="polite">1 / {shown.length}</p>
         <button class="arrow prev" type="button" aria-label="Previous photo">‹</button>
-        {/* Read out when the photo changes; shown when there are too many photos for dots. */}
-        <p class:list={['count', { unseen: shown.length <= 8 }]} aria-live="polite">1 / {shown.length}</p>
-        {shown.length <= 8 && (
-          <div class="dots">
-            {shown.map((_, i) => <button type="button" aria-label={`Photo ${i + 1} of ${shown.length}`} aria-current={i === 0 ? 'true' : undefined} />)}
-          </div>
-        )}
         <button class="arrow next" type="button" aria-label="Next photo">›</button>
       </div>
     )}
@@ -90,7 +92,9 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
 
   for (const carousel of document.querySelectorAll('.carousel')) {
     const slides = carousel.querySelector<HTMLElement>('.slides')!;
-    const dots = [...carousel.querySelectorAll('.dots button')];
+    const strip = carousel.querySelector<HTMLElement>('.previews')!;
+    const previews = [...strip.children] as HTMLElement[];
+    let marked = 0;
     const count = carousel.querySelector('.count');
     const total = slides.children.length;
     if (total < 2) continue;
@@ -102,10 +106,15 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
     };
     carousel.querySelector('.prev')!.addEventListener('click', () => show(current() - 1));
     carousel.querySelector('.next')!.addEventListener('click', () => show(current() + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    previews.forEach((preview, i) => preview.addEventListener('click', () => show(i)));
     slides.addEventListener('scroll', () => {
-      dots.forEach((dot, i) => dot.toggleAttribute('aria-current', i === current()));
-      dots[current()]?.setAttribute('aria-current', 'true');
+      if (current() === marked) return;
+      previews[marked].removeAttribute('aria-current');
+      marked = current();
+      const preview = previews[marked];
+      preview.setAttribute('aria-current', 'true');
+      // Keep the current preview in the middle of the row.
+      strip.scrollTo({ left: preview.offsetLeft - (strip.clientWidth - preview.offsetWidth) / 2 });
       const text = `${current() + 1} / ${total}`;
       if (count && count.textContent !== text) count.textContent = text;
     }, { passive: true });
