@@ -5,8 +5,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 // credits: photos on this page that need one, as { credit, creditUrl }.
-// overPhoto: lay the menu over the photo at the top of the page.
-const { title, description, credits, overPhoto = false } = Astro.props;
+const { title, description, credits } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -25,9 +24,9 @@ const { title, description, credits, overPhoto = false } = Astro.props;
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <Header overPhoto={overPhoto} />
+    <Header />
     <main id="content"><slot /></main>
     <Footer credits={credits} />
-    <script>import '../scripts/reveal';</script>
+    <script>import '../scripts/reveal'; import '../scripts/track';</script>
   </body>
 </html>

@@ -1,0 +1,26 @@
+---
+// One event, the same everywhere on the site. The picture, type and price come from the event's own page.
+import { Image } from 'astro:assets';
+import { widths, quality, sizes } from '../utils/images';
+import { pictureFor, pageFor } from '../utils/eventPictures';
+const { event, day = '', heading = 3 } = Astro.props;
+const picture = pictureFor(event.url);
+const page = pageFor(event.url);
+const kind = page?.kind ?? 'night';
+const focus = { top: '30%', middle: '45%', bottom: '68%' }[page?.photoFocus ?? 'middle'];
+const Name = `h${heading}`;
+---
+<article class:list={['event-card', kind === 'day' ? 'daytime' : 'evening']}>
+  {picture && (
+    <div class="event-photo">
+      <Image src={picture} alt="" style={`object-position: 50% ${focus}`} widths={widths} quality={quality} sizes={sizes(100 * Math.max(1, picture.width / picture.height / 1.5), 560 * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />
+      <p class="kind">{kind === 'day' ? 'Daytime' : 'Evening'}</p>
+    </div>
+  )}
+  <div class="event-info">
+    <p class="event-time">{day && <>{day}<span aria-hidden="true"> · </span></>}{event.time}</p>
+    <Name class="event-name">{event.url ? <a href={event.url}>{event.name}</a> : event.name}</Name>
+    {event.text && <p class="text">{event.text}</p>}
+    {page?.price && <p class="event-price">{page.price}</p>}
+  </div>
+</article>

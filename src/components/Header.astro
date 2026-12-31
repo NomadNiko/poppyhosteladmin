@@ -3,18 +3,17 @@
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
-const { overPhoto = false } = Astro.props;
 const { welcome, logo } = (await getEntry('home', 'home'))!.data;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
 const menu = welcome.buttons.filter((b) => b.label).map((b) => ({
   ...b,
-  // Sections such as #bar are on the home page.
+  // Sections such as #book are on the home page.
   url: b.url.startsWith('#') && here !== '/' ? `/${b.url}` : b.url,
   current: b.url.replace(/\/?$/, '/') === here ? 'page' as const : undefined,
 }));
 const book = menu.filter((b) => b.color === 'green');
 ---
-<header class:list={['site-header', { over: overPhoto }]}>
+<header class="site-header">
   <div class="wrap menu">
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16" /><path class="cross" d="M6 6l12 12M18 6L6 18" /></svg>
@@ -28,11 +27,11 @@ const book = menu.filter((b) => b.color === 'green');
       </ul>
     </nav>
     <ThemeToggle />
-    {book.map((b) => <a class="button green" href={b.url}>{b.label}</a>)}
+    {book.map((b) => <a class="button green" href={b.url} data-track="book_now_menu">{b.label}</a>)}
   </div>
-  {/* Phones: stays at the bottom of the screen once the menu has scrolled away. */}
-  {book.length > 0 && <div class="book-bar" hidden><a class="button green" href={book[0].url}>{book[0].label}</a></div>}
 </header>
+{/* Phones: stays at the bottom of the screen once the menu has scrolled away. */}
+{book.length > 0 && <div class="book-bar" role="region" aria-label="Book a room" hidden><a class="button green" href={book[0].url} data-track="book_now_bar">Book your stay</a></div>}
 <script>
   // Phone menu: opens from the three-line button; closes on a choice, Escape or a tap elsewhere.
   const nav = document.querySelector<HTMLElement>('.menu')!;
@@ -48,7 +47,7 @@ const book = menu.filter((b) => b.color === 'green');
     if (event.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
   });
 
-  // Not needed while the menu, or a booking tool with its own button, is on screen.
+  // Not needed while another way to book is on screen.
   const bar = document.querySelector<HTMLElement>('.book-bar');
   if (bar) {
     const inView = new Set<Element>();
@@ -56,6 +55,6 @@ const book = menu.filter((b) => b.color === 'green');
       for (const { isIntersecting, target } of entries) inView[isIntersecting ? 'add' : 'delete'](target);
       bar.hidden = inView.size > 0;
     });
-    document.querySelectorAll('.site-header .menu, .book-card, .booking').forEach((part) => observer.observe(part));
+    document.querySelectorAll('.site-header .menu, .hero .buttons, .dates, .booking, .closing .buttons').forEach((part) => observer.observe(part));
   }
 </script>

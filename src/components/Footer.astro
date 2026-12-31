@@ -1,14 +1,39 @@
 ---
-// The copyright line, with credits for other people's photos below it.
+// Contact details, menu and social links, then the copyright line with credits for other people's photos.
+import { getEntry } from 'astro:content';
+import Icon from './Icon.astro';
 const { credits = [] } = Astro.props;
+const { welcome, location, social } = (await getEntry('home', 'home'))!.data;
 const shown = [...new Map(credits.map((p) => [p.credit, p])).values()];
+const names = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', email: 'Email' };
+// An icon without an address yet is left out, so no link leads nowhere.
+const links = social.filter((s) => s.url !== '#');
+const email = links.find((s) => s.icon === 'email')?.url.replace('mailto:', '');
 ---
-<footer class="wrap footer">
-  <p>© <span id="year">{new Date().getFullYear()}</span> Poppy Hostel. All rights reserved.</p>
-  {shown.length > 0 && (
-    <p class="credits">
-      Photos: {shown.map((p, i) => <>{i > 0 && '; '}{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</>)}
-    </p>
-  )}
+<footer class="footer">
+  <div class="wrap footer-top">
+    <div>
+      <p class="logo">Poppy Hostel</p>
+      {location.address && <p class="address">{location.address}</p>}
+      {email && <p><a href={`mailto:${email}`}>{email}</a></p>}
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {welcome.buttons.filter((b) => b.label && b.url.startsWith('/')).map((b) => <li><a href={b.url}>{b.label}</a></li>)}
+        {welcome.buttons.filter((b) => b.color === 'green').map((b) => <li><a href={b.url} data-track="book_now_footer">{b.label}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="social">
+      {links.map((s) => <li><a href={s.url} aria-label={names[s.icon]} data-track={s.icon === 'instagram' ? 'instagram_footer' : undefined}><Icon name={s.icon} /></a></li>)}
+    </ul>
+  </div>
+  <div class="wrap footer-end">
+    <p>© <span id="year">{new Date().getFullYear()}</span> Poppy Hostel. All rights reserved.</p>
+    {shown.length > 0 && (
+      <p class="credits">
+        Photos: {shown.map((p, i) => <>{i > 0 && '; '}{p.creditUrl ? <a href={p.creditUrl}>{p.credit}</a> : p.credit}</>)}
+      </p>
+    )}
+  </div>
 </footer>
 <script is:inline>document.getElementById('year').textContent = new Date().getFullYear();</script>

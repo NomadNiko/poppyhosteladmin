@@ -1,28 +1,22 @@
 ---
 import { getEntry } from 'astro:content';
-import { pictureCredits } from '../../utils/eventPictures';
-import { textSizes, longestWord } from '../../utils/textSizes';
+import { pictureCredits, pictureFor } from '../../utils/eventPictures';
+import { textSizes } from '../../utils/textSizes';
 import Base from '../../layouts/Base.astro';
 import Buttons from '../../components/Buttons.astro';
-import Text from '../../components/Text.astro';
+import Closing from '../../components/Closing.astro';
+import PageHero from '../../components/PageHero.astro';
 import WeekBoard from '../../components/WeekBoard.astro';
 
-const { events } = (await getEntry('home', 'home'))!.data;
+const { events, tubing, closing } = (await getEntry('home', 'home'))!.data;
+const photo = tubing.photos.filter((p) => p.image)[1] ?? { image: pictureFor('/events/tipsy-tubing/'), alt: '' };
 ---
-<Base title="Events | Poppy Hostel" description="What’s on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more." credits={pictureCredits(events.days)}>
-  <h1 class="wrap event-title" style={[longestWord(events.title || 'Events'), textSizes(events.sizes)].filter(Boolean).join('; ')}>{events.title || 'Events'}</h1>
-
-  <section class="band" style={textSizes(events.sizes)}>
-    <div class="wrap">
-      <div>
-        {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
-        <Text text={events.text} />
-      </div>
-      <WeekBoard days={events.days} pictures heading={2} />
-    </div>
+<Base title="What’s on this week | Poppy Hostel, Pai" description="What’s on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more." credits={pictureCredits(events.days)}>
+  <PageHero title={events.title || 'Events'} text={events.text} image={photo.image} alt={photo.alt} focus="50% 70%" headingSizes={events.sizes}>
+    <Buttons buttons={[{ label: 'Explore Tipsy Tubing', url: '/events/tipsy-tubing/', color: 'green' }]} track="tipsy_tubing_cta" />
+  </PageHero>
+  <section class="wrap" aria-label="The week" style={textSizes(events.sizes)}>
+    <WeekBoard days={events.days} heading={2} />
   </section>
-
-  <div class="wrap home-link">
-    <Buttons buttons={[{ label: 'Back to home page', url: '/', color: 'secondary' }]} />
-  </div>
+  <Closing buttons={[...closing.buttons.filter((b) => b.color === 'green'), { label: 'See the dorms', url: '/hostel/', color: 'secondary' }]} />
 </Base>

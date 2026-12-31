@@ -3,38 +3,53 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
-import Carousel from '../components/Carousel.astro';
+import Closing from '../components/Closing.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
 import CloudbedsWidget from '../components/CloudbedsWidget.astro';
-import Icon from '../components/Icon.astro';
+import Location from '../components/Location.astro';
+import Rooms from '../components/Rooms.astro';
 import Text from '../components/Text.astro';
 import WeekBoard from '../components/WeekBoard.astro';
 import { pictureCredits } from '../utils/eventPictures';
-import { quality, sizes } from '../utils/images';
+import { coverQuality, quality, sizes, widths } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
 
 const { data } = (await getEntry('home', 'home'))!;
-const { seo, heading, headingSizes, welcome, hostel, booking, featuresSizes, features, tubing, accommodation, bar, events, social } = data;
+const { seo, heading, headingSizes, welcome, pillars, accommodation, booking, bar, tubing, events, reviews, location, social } = data;
 const showBooking = booking.show && booking.propertyCode;
-// An icon without an address yet is left out, so no link leads nowhere.
-const socialLinks = social.filter((s) => s.url !== '#');
-const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', email: 'Email' };
+const [barMain, ...barMore] = bar.photos.filter((p) => p.image);
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'Hostel',
+  name: 'Poppy Hostel',
+  description: seo.description,
+  address: location.address,
+  checkinTime: '17:00',
+  checkoutTime: '13:00',
+  petsAllowed: false,
+  sameAs: social.filter((s) => s.url.startsWith('http')).map((s) => s.url),
+};
 ---
-<Base title={seo.title} description={seo.description} credits={pictureCredits(events.days)} overPhoto>
+<Base title={seo.title} description={seo.description} credits={pictureCredits(events.days)}>
   <Fragment slot="head">
     {Astro.site && <meta property="og:image" content={new URL('/card.jpg', Astro.site)} />}
     {showBooking && <CloudbedsLoader />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
   </Fragment>
 
-  <section class="hero" style={textSizes(welcome.sizes)}>
+  <section class="hero on-photo" style={textSizes(welcome.sizes)}>
     {welcome.image && (
-      <Image class="hero-photo" src={welcome.image} alt={welcome.imageAlt} widths={[480, 640, 800, 960, 1214, 1600]} quality={quality} sizes={sizes(100, 1600)} loading="eager" />
+      <Image class="cover" src={welcome.image} alt={welcome.imageAlt} widths={[640, 960, 1280, 1600, 2000]} quality={coverQuality} sizes={sizes(200, 1600)} loading="eager" fetchpriority="high" />
     )}
-    <div class="wrap hero-text">
-      <h1 style={textSizes(headingSizes) ?? '--title: 1'}>{heading}</h1>
-      <Text text={welcome.text} />
+    <div class="wrap">
+      <h1 style={textSizes(headingSizes) ?? '--title: 1'}>{heading.split('\n').map((line, i) => <>{i > 0 && ' '}<span>{line}</span></>)}</h1>
+      <div class="lead"><Text text={welcome.text} /></div>
+      <Buttons buttons={welcome.actions} track="book_now_hero" />
     </div>
-    {showBooking && (
+  </section>
+
+  {showBooking && (
+    <section class="dates" aria-label="Check dates">
       <div class="wrap">
         <div class="book-card" id="book-now">
           <h2>{welcome.title}</h2>
@@ -45,79 +60,103 @@ const socialNames = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', emai
           </script>
         </div>
       </div>
-    )}
-  </section>
+    </section>
+  )}
 
-  <section class="wrap hostel" id="hostel" style={textSizes(hostel.sizes)}>
-    {hostel.eyebrow && <p class="eyebrow">{hostel.eyebrow}</p>}
-    <h2>{hostel.title}</h2>
-    <Carousel photos={hostel.photos} label="Hostel photos" focus="50%" wide />
-    <Text text={hostel.text} />
-    <Buttons buttons={hostel.buttons} />
-  </section>
-
-  {features.length > 0 && (
-    <section class="wrap" style={textSizes(featuresSizes)}>
-      <ul class="features">
-        {features.map((f) => (
+  {pillars.length > 0 && (
+    <section class="pillars" aria-label="Stay, play and explore">
+      <ul class="wrap">
+        {pillars.map((p, i) => (
           <li>
-            <span class="badge"><Icon name={f.icon} /></span>
-            <h3>{f.title}</h3>
-            <Text text={f.text} />
+            {p.image && <Image src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(130, i === 0 ? 900 : 620)} loading="lazy" />}
+            <div>
+              <h2>{p.title}</h2>
+              <Text text={p.text} />
+              <a class="more" href={p.url}>{p.linkLabel}</a>
+            </div>
           </li>
         ))}
       </ul>
     </section>
   )}
 
-  <section class="wrap split bar" id="bar" style={textSizes(bar.sizes)}>
-    <div>
-      {bar.eyebrow && <p class="eyebrow">{bar.eyebrow}</p>}
-      <h2>{bar.title}</h2>
-      <Text text={bar.text} />
-      <Buttons buttons={bar.buttons} />
+  <section class="wrap" id="accommodation" style={textSizes(accommodation.sizes)}>
+    <div class="intro">
+      <h2>{accommodation.title}</h2>
+      <div>
+        <Text text={accommodation.text} />
+        <Buttons buttons={accommodation.buttons} />
+      </div>
     </div>
-    <Carousel photos={bar.photos} label="Poppy Bar photos" />
+    <Rooms />
   </section>
 
-  <section class="band" style={textSizes(tubing.sizes)}>
-    <div class="wrap split photo-first">
-      <Carousel photos={tubing.photos} label="Tipsy Tubing photos" focus="65%" />
+  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
+
+  <section class="bar-section on-photo" id="bar" style={textSizes(bar.sizes)}>
+    {barMain && <Image class="cover" src={barMain.image} alt={barMain.alt} widths={[640, 960, 1280, 1600, 2000]} quality={coverQuality} sizes={sizes(200, 1600)} loading="lazy" />}
+    <div class="wrap">
+      {bar.eyebrow && <p class="label">{bar.eyebrow}</p>}
+      <h2>{bar.title}</h2>
+      <div class="lead"><Text text={bar.text} /></div>
+      <Buttons buttons={bar.buttons} />
+    </div>
+    {barMore.map((p) => <Image class="inset" src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(60, 420)} loading="lazy" />)}
+  </section>
+
+  <section class="tubing green-block" id="tubing" style={textSizes(tubing.sizes)}>
+    <div class="wrap">
       <div>
-        {tubing.eyebrow && <p class="eyebrow">{tubing.eyebrow}</p>}
         <h2>{tubing.title}</h2>
-        <Text text={tubing.text} />
-        <Buttons buttons={tubing.buttons} />
+        <div class="lead"><Text text={tubing.text} /></div>
+        {tubing.price && <p class="price">{tubing.price}</p>}
+        <dl class="facts">
+          {tubing.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.text}</dd></div>)}
+        </dl>
+        <Buttons buttons={tubing.buttons} track="tipsy_tubing_cta" />
       </div>
+      <ul class="collage">
+        {tubing.photos.filter((p) => p.image).slice(0, 3).map((p, i) => <li><Image src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(i === 0 ? 100 : 50, i === 0 ? 620 : 420)} loading="lazy" /></li>)}
+      </ul>
     </div>
   </section>
 
   {events.days.length > 0 && (
     <section class="wrap" id="events" style={textSizes(events.sizes)}>
-      <div>
-        {events.eyebrow && <p class="eyebrow">{events.eyebrow}</p>}
+      <div class="intro">
         <h2>{events.title}</h2>
-        <Text text={events.text} />
+        <div><Text text={events.text} /></div>
       </div>
-      <WeekBoard days={events.days} pictures compact />
-      <div class="home-link more"><Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} /></div>
+      <WeekBoard days={events.days} compact />
+      <Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} />
     </section>
   )}
 
-  <section class="wrap" id="accommodation" style={textSizes(accommodation.sizes)}>
-    {accommodation.eyebrow && <p class="eyebrow">{accommodation.eyebrow}</p>}
-    <h2>{accommodation.title}</h2>
-    <Text text={accommodation.text} />
-    <Buttons buttons={accommodation.buttons} />
-  </section>
-
-  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
-
-  {socialLinks.length > 0 && (
-    <ul class="wrap social">
-      {socialLinks.map((s) => <li><a href={s.url} aria-label={socialNames[s.icon]}><Icon name={s.icon} /></a></li>)}
-    </ul>
+  {reviews.quotes.length > 0 && (
+    <section class="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="score">
+          <h2 id="reviews-title">{reviews.title}</h2>
+          {reviews.score && <p><strong>{reviews.score}</strong> <span>{reviews.scoreText}</span></p>}
+          {reviews.url && <a class="more" href={reviews.url} data-track="reviews">{reviews.linkLabel}</a>}
+          {reviews.checked && <p class="small">{reviews.checked}</p>}
+        </div>
+        <ul>
+          {reviews.quotes.map((q) => (
+            <li>
+              <figure>
+                <blockquote>{q.text}</blockquote>
+                <figcaption><strong>{q.name}</strong> <span>{q.date}</span></figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )}
+
+  <Location />
+  <Closing />
 </Base>
 
 <script>

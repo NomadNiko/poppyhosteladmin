@@ -5,36 +5,61 @@ import { widths, quality, sizes } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
+import Closing from '../components/Closing.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
 import CloudbedsWidget from '../components/CloudbedsWidget.astro';
+import Location from '../components/Location.astro';
+import PageHero from '../components/PageHero.astro';
+import Rooms from '../components/Rooms.astro';
 import Text from '../components/Text.astro';
 
 const entry = (await getEntry('hostel', 'hostel'))!;
-const { title, headingSizes, description, photos, facilitiesTitle, facilitiesSizes, facilities, rulesTitle, rulesSizes, rulesIntro, warnings, termsTitle, terms } = entry.data;
+const { title, headingSizes, description, intro, heroImage, heroAlt, photos, facilitiesTitle, facilitiesSizes, facilities, rulesTitle, rulesSizes, rulesIntro, warnings, termsTitle, terms } = entry.data;
 const { Content } = await render(entry);
-const shown = photos.filter((p) => p.image);
-const { booking } = (await getEntry('home', 'home'))!.data;
+const { booking, welcome, accommodation } = (await getEntry('home', 'home'))!.data;
+// The room photos are already higher up the page.
+const used = accommodation.rooms.map((r) => r.image?.src);
+const shown = photos.filter((p) => p.image && !used.includes(p.image.src));
 const showBooking = booking.show && booking.propertyCode;
+const book = welcome.actions.find((b) => b.color === 'green');
 ---
-<Base title={`${title} | Poppy Hostel`} description={description}>
+<Base title="Dorms, facilities and house rules | Poppy Hostel, Pai" description={description}>
   <Fragment slot="head">{showBooking && <CloudbedsLoader />}</Fragment>
 
-  <h1 class="wrap" style={textSizes(headingSizes)}>{title}</h1>
+  <PageHero title={title} text={intro} image={heroImage} alt={heroAlt} headingSizes={headingSizes} focus="50% 66%">
+    <Buttons buttons={[...(book ? [book] : []), { label: 'Know before you book', url: '#rules', color: 'secondary' }]} track="book_now_hostel" />
+  </PageHero>
 
-  {shown.length > 0 && (
-    <section class="wrap" aria-label="Photos">
-      <ul class="gallery">
-        {shown.map((p, i) => (
-          <li>
-            <Image src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(90 * Math.max(1, p.image.width / p.image.height / 1.333), (i === 0 ? 710 : 345) * Math.max(1, p.image.width / p.image.height / 1.333))} loading={i === 0 ? 'eager' : 'lazy'} />
-          </li>
-        ))}
+  <section class="wrap" id="rooms">
+    <div class="intro">
+      <h2>{accommodation.title}</h2>
+      <div><Text text={accommodation.text} /></div>
+    </div>
+    <Rooms />
+  </section>
+
+  <section class="notes" id="rules" style={textSizes(rulesSizes)}>
+    <div class="wrap">
+      <div class="intro">
+        <h2>{rulesTitle}</h2>
+        <div>{rulesIntro && <Text text={rulesIntro} />}</div>
+      </div>
+      <ul class="must-know">
+        {warnings.map((w) => <li><h3>{w.title}</h3><Text text={w.text} /></li>)}
       </ul>
-    </section>
-  )}
+      {terms.length > 0 && (
+        <details class="terms">
+          <summary>{termsTitle || 'Terms'}</summary>
+          <dl class="facts">{terms.map((t) => <div><dt>{t.title}</dt><dd>{t.text}</dd></div>)}</dl>
+        </details>
+      )}
+    </div>
+  </section>
+
+  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
 
   {facilities.length > 0 && (
-    <section class="wrap" id="facilities" style={textSizes(facilitiesSizes)}>
+    <section class="wrap facilities-section" id="facilities" style={textSizes(facilitiesSizes)}>
       <h2>{facilitiesTitle}</h2>
       <ul class="facilities">
         {facilities.map((group) => (
@@ -47,30 +72,15 @@ const showBooking = booking.show && booking.propertyCode;
     </section>
   )}
 
-  <section class="band" id="rules" style={textSizes(rulesSizes)}>
-    <div class="wrap">
-      <div>
-        <h2>{rulesTitle}</h2>
-        {rulesIntro && <Text text={rulesIntro} />}
-      </div>
-      {warnings.length > 0 && (
-        <ul class="cards warnings">
-          {warnings.map((w) => <li><h3>{w.title}</h3><Text text={w.text} /></li>)}
-        </ul>
-      )}
-      {terms.length > 0 && (
-        <details class="terms">
-          <summary>{termsTitle || 'Terms'}</summary>
-          <dl class="details">{terms.map((t) => <div><dt>{t.title}</dt><dd>{t.text}</dd></div>)}</dl>
-        </details>
-      )}
-    </div>
-    <div class="wrap prose"><Content /></div>
+  <section class="wrap about">
+    <div class="prose"><Content /></div>
+    {shown.length > 0 && (
+      <ul class="about-photos">
+        {shown.slice(0, 3).map((p) => <li><Image src={p.image} alt={p.alt} widths={widths} quality={quality} sizes={sizes(100, 560)} loading="lazy" /></li>)}
+      </ul>
+    )}
   </section>
 
-  {showBooking && <CloudbedsWidget propertyCode={booking.propertyCode} />}
-
-  <div class="wrap home-link">
-    <Buttons buttons={[{ label: 'Back to home page', url: '/', color: 'secondary' }]} />
-  </div>
+  <Location />
+  <Closing />
 </Base>

@@ -2,7 +2,7 @@
 // device asks for less motion, everything is simply visible.
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const parts = document.querySelectorAll<HTMLElement>(
-    'main > section:not(.hero, .band, .booking), main > .band > .wrap, main > .booking, main > .social, main > .home-link',
+    'main > section:not(.hero, .page-hero, .dates, .booking) > *:not(.cover), main > section.wrap:not(.booking) > *, .bar-rows > section > div',
   );
   const show = (part: Element) => {
     observer.unobserve(part);

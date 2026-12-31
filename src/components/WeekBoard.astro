@@ -1,14 +1,9 @@
 ---
-// The weekly events table. With `pictures`, each event also shows the picture from its event page.
+// The week's events, grouped by day. With `compact`, day buttons show one day at a time, starting with today.
 // `heading` is the level of the day names; event names are one level below.
-// With `compact`, day buttons show one day at a time, starting with today.
-import { Image } from 'astro:assets';
-import { widths, quality, sizes } from '../utils/images';
-import { pictureFor } from '../utils/eventPictures';
-import Text from './Text.astro';
-const { days, pictures = false, compact = false, heading = 3 } = Astro.props;
+import EventCard from './EventCard.astro';
+const { days, compact = false, heading = 3 } = Astro.props;
 const Day = `h${heading}`;
-const Name = `h${heading + 1}`;
 ---
 {compact && (
   <div class="day-buttons" role="group" aria-label="Choose a day" hidden>
@@ -17,29 +12,27 @@ const Name = `h${heading + 1}`;
 )}
 <ul class:list={['week', { compact }]}>
   {days.map((d) => (
-    <li>
+    <li data-day={d.day}>
       <Day class="day">{d.day}</Day>
-      {d.events.map((e) => {
-        const picture = pictures && pictureFor(e.url);
-        return (
-          <div>
-            {picture && (
-              <a class="picture" href={e.url} tabindex="-1" aria-hidden="true">
-                <Image src={picture} alt="" widths={widths} quality={quality} sizes={sizes(75 * Math.max(1, picture.width / picture.height / 1.5), (compact ? 475 : 400) * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />
-              </a>
-            )}
-            {e.time && <p class="time">{e.time}</p>}
-            <Name class="name">{e.url ? <a href={e.url}>{e.name}</a> : e.name}</Name>
-            {e.text && <Text text={e.text} />}
-          </div>
-        );
-      })}
+      <div class="day-events">
+        {d.events.map((event) => <EventCard event={event} heading={heading + 1} />)}
+      </div>
     </li>
   ))}
 </ul>
 <script>
   import { loadAhead } from '../scripts/preload';
-  loadAhead('.week');
+  loadAhead('.week.compact');
+
+  // Marks today, by the visitor's own date.
+  const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long' }).format(new Date());
+  for (const day of document.querySelectorAll<HTMLElement>(`.week > li[data-day="${today}"] .day, .day-buttons [data-day="${today}"]`)) {
+    day.classList.add('today');
+    const mark = document.createElement('span');
+    mark.className = 'today-mark';
+    mark.textContent = 'Today';
+    day.append(' ', mark);
+  }
 
   // Without JavaScript the whole week simply stays visible.
   for (const bar of document.querySelectorAll<HTMLElement>('.day-buttons')) {
@@ -48,10 +41,11 @@ const Name = `h${heading + 1}`;
     const show = (n: number) => {
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
       days.forEach((d, i) => { d.hidden = i !== n; });
+      const chosen = buttons[n];
+      bar.scrollTo({ left: chosen.offsetLeft - (bar.clientWidth - chosen.offsetWidth) / 2 });
     };
     buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
-    const today = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'Asia/Bangkok' }).format(new Date());
-    show(Math.max(0, buttons.findIndex((b) => b.dataset.day === today)));
     bar.hidden = false;
+    show(Math.max(0, buttons.findIndex((b) => b.dataset.day === today)));
   }
 </script>

@@ -1,0 +1,17 @@
+---
+// The photo and title at the top of every inside page. Anything inside the tag goes below the text.
+import { Image } from 'astro:assets';
+import { coverQuality, sizes } from '../utils/images';
+import { textSizes } from '../utils/textSizes';
+import Text from './Text.astro';
+const { title, text = '', label = '', image, alt = '', focus = '50% 50%', headingSizes = {} } = Astro.props;
+---
+<section class:list={['page-hero on-photo', { plain: !image }]} style={`--focus: ${focus}`}>
+  {image && <Image class="cover" src={image} alt={alt} widths={[640, 960, 1280, 1600, 2000, 2400]} quality={coverQuality} sizes={sizes(170, 1600)} loading="eager" fetchpriority="high" />}
+  <div class="wrap">
+    {label && <p class="label">{label}</p>}
+    <h1 style={textSizes(headingSizes)}>{title}</h1>
+    {text && <div class="lead"><Text text={text} /></div>}
+    <slot />
+  </div>
+</section>

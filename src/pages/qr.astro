@@ -10,6 +10,7 @@ const links = [
   // Straight to Cloudbeds: /#book can miss, as the widget there loads after the page.
   { label: 'Book Now', url: `https://us2.cloudbeds.com/en/reservation/${booking.propertyCode}?currency=thb` },
   { label: 'Hostel', path: '/hostel/' },
+  { label: 'Poppy Bar', path: '/bar/' },
   { label: 'Events', path: '/events/' },
   { label: 'Tipsy Tubing', path: '/events/tipsy-tubing/' },
   { label: 'Instagram', url: instagram },
@@ -29,7 +30,7 @@ const groups = await Promise.all(sites.map(async (site) => ({
 ---
 <Base title="QR codes | Poppy Hostel" description="QR codes for Poppy Hostel links.">
   <meta slot="head" name="robots" content="noindex" />
-  <h1 class="wrap event-title" style="--letters: 5">QR codes</h1>
+  <h1 class="wrap page-title">QR codes</h1>
   {groups.map((group) => (
     <section class="wrap qr-group">
       <h2>{group.name}</h2>

@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 const pages = new Map((await getCollection('events')).map((e) => [`/events/${e.id}`, e.data]));
-const pageFor = (url: string) => pages.get(url.replace(/\/$/, ''));
+export const pageFor = (url: string) => pages.get(url.replace(/\/$/, ''));
 
 // The picture shown for an event on the weekly table: the one chosen on its page, or its first photo.
 export const pictureFor = (url: string) => {

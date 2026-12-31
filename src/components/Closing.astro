@@ -1,0 +1,16 @@
+---
+// The last thing on every page: a big photo and a way to book.
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { coverQuality, sizes } from '../utils/images';
+import Buttons from './Buttons.astro';
+const { closing } = (await getEntry('home', 'home'))!.data;
+const { title = closing.title, buttons = closing.buttons, image = closing.image, alt = closing.imageAlt } = Astro.props;
+---
+<section class="closing on-photo">
+  {image && <Image class="cover" src={image} alt={alt} widths={[640, 960, 1280, 1600, 2000]} quality={coverQuality} sizes={sizes(170, 1600)} loading="lazy" />}
+  <div class="wrap">
+    <h2>{title}</h2>
+    <Buttons buttons={buttons} track="book_now_closing" />
+  </div>
+</section>

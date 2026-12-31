@@ -15,7 +15,7 @@ content:
     type: file
     path: src/content/home.yml
     fields:
-      - { name: heading, label: Big heading, type: string }
+      - { name: heading, label: Big heading, type: text, description: Each line of text starts a new line on the page. }
       - { name: logo, label: Logo in the top menu, type: image, options: { media: site }, description: 'Use a picture with a see-through background. If empty, the name is written out.' }
       - name: headingSizes
         label: Big heading size
@@ -34,21 +34,36 @@ content:
             fields: &sizes
               - { name: title, label: Titles, type: select, default: Normal, options: *sizeNames }
               - { name: text, label: Text, type: select, default: Normal, options: *sizeNames }
-          - name: buttons
-            label: Menu links (green ones show as a button)
+          - name: actions
+            label: Buttons
             type: object
             list: { collapsible: { summary: '{label}' } }
             fields: &buttons
               - { name: label, label: Label, type: string }
               - { name: url, label: Link, type: string, description: 'A full address, a page such as /hostel/, or a home page section: #book, #hostel, #accommodation, #bar or #events.' }
               - { name: color, label: Color, type: select, default: secondary, options: { values: [green, secondary] }, description: Green is for the main action. Secondary is an outlined button. }
+          - name: buttons
+            label: Menu links (green ones show as a button)
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
-      - name: hostel
-        label: Hostel section
+      - name: pillars
+        label: Stay, Play, Explore
+        type: object
+        list: { collapsible: { summary: '{title}' } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: url, label: Link, type: string }
+          - { name: linkLabel, label: Link text, type: string }
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+      - name: accommodation
+        label: Accommodation
         type: object
         fields:
-          - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
           - name: sizes
@@ -60,25 +75,17 @@ content:
             type: object
             list: { collapsible: { summary: '{label}' } }
             fields: *buttons
-          - name: photos
-            label: Carousel photos
+          - name: rooms
+            label: Rooms (also on the Hostel page)
             type: object
-            list: { collapsible: { summary: '{alt}' } }
+            list: { collapsible: { summary: '{name}' } }
             fields:
+              - { name: name, label: Room, type: string }
+              - { name: occupancy, label: Beds, type: string }
+              - { name: price, label: Price, type: string, description: Optional. Prices change by date so it is often better left empty. }
+              - { name: facts, label: What it has, type: string, list: true }
               - { name: image, label: Photo, type: image, options: { media: site } }
               - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
-      - name: featuresSizes
-        label: Three highlights text sizes
-        type: object
-        fields: *sizes
-      - name: features
-        label: Three highlights
-        type: object
-        list: { collapsible: { summary: '{title}' } }
-        fields:
-          - { name: icon, label: Icon, type: select, options: { values: [location, music, bed, check, person, refresh] } }
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: text }
       - name: bar
         label: Bar
         type: object
@@ -106,9 +113,16 @@ content:
         label: Tipsy Tubing
         type: object
         fields:
-          - { name: eyebrow, label: Small text above the title, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+          - { name: price, label: Price, type: string }
+          - name: facts
+            label: Facts (days, time and so on)
+            type: object
+            list: { collapsible: { summary: '{label}: {text}' } }
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: text, label: Text, type: string }
           - name: sizes
             label: Text sizes
             type: object
@@ -125,22 +139,6 @@ content:
             fields:
               - { name: image, label: Photo, type: image, options: { media: site } }
               - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
-      - name: accommodation
-        label: Accommodation
-        type: object
-        fields:
-          - { name: eyebrow, label: Small text above the title, type: string }
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: text }
-          - name: sizes
-            label: Text sizes
-            type: object
-            fields: *sizes
-          - name: buttons
-            label: Buttons
-            type: object
-            list: { collapsible: { summary: '{label}' } }
-            fields: *buttons
       - name: booking
         label: Cloudbeds booking
         type: object
@@ -173,6 +171,44 @@ content:
                   - { name: time, label: Time, type: string }
                   - { name: text, label: Text, type: text }
                   - { name: url, label: Link, type: string, description: 'The event page, for example /events/karaoke/.' }
+      - name: reviews
+        label: Guest reviews
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: score, label: Score, type: string }
+          - { name: scoreText, label: Text beside the score, type: string }
+          - { name: checked, label: When the score was checked, type: string }
+          - { name: url, label: Link to the reviews, type: string }
+          - { name: linkLabel, label: Link text, type: string }
+          - name: quotes
+            label: Reviews (use real ones, word for word)
+            type: object
+            list: { collapsible: { summary: '{name}' } }
+            fields:
+              - { name: text, label: Review, type: text }
+              - { name: name, label: Name and country, type: string }
+              - { name: date, label: Date, type: string }
+      - name: location
+        label: Location
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: address, label: Address, type: string }
+          - { name: directionsUrl, label: Google Maps link, type: string }
+      - name: closing
+        label: Last section (on every page)
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - name: buttons
+            label: Buttons
+            type: object
+            list: { collapsible: { summary: '{label}' } }
+            fields: *buttons
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: imageAlt, label: Photo description, type: string }
       - name: social
         label: Social links
         type: object
@@ -192,6 +228,9 @@ content:
     path: src/content/hostel.md
     fields:
       - { name: title, label: Big heading, type: string }
+      - { name: intro, label: Text below the heading, type: text }
+      - { name: heroImage, label: Top photo, type: image, options: { media: site } }
+      - { name: heroAlt, label: Top photo description, type: string, description: Read out by screen readers. }
       - name: headingSizes
         label: Big heading size
         type: object
@@ -222,7 +261,7 @@ content:
         fields: *sizes
       - { name: rulesIntro, label: Text above the warning cards, type: string }
       - name: warnings
-        label: Warning cards
+        label: Know before you book
         type: object
         list: { collapsible: { summary: '{title}' } }
         fields:
@@ -238,6 +277,34 @@ content:
           - { name: text, label: Text, type: text }
       - { name: body, label: More about the hostel, type: rich-text, options: { media: false } }
       - { name: description, label: Description for search results, type: text }
+  - name: bar
+    label: Poppy Bar page
+    type: file
+    path: src/content/bar.yml
+    fields:
+      - { name: title, label: Big heading, type: string }
+      - { name: intro, label: Text below the heading, type: text }
+      - { name: image, label: Top photo, type: image, options: { media: site } }
+      - { name: imageAlt, label: Top photo description, type: string, description: Read out by screen readers. }
+      - { name: hoursLabel, label: Text before the opening hours, type: string }
+      - { name: hours, label: Opening hours, type: string }
+      - name: sections
+        label: Sections
+        type: object
+        list: { collapsible: { summary: '{title}' } }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: image, label: Photo, type: image, options: { media: site } }
+          - { name: alt, label: Photo description, type: string, description: Read out by screen readers. }
+      - { name: nightsTitle, label: Bar nights title, type: string }
+      - { name: nightsText, label: Bar nights text, type: text, description: The nights come from the events on the home page. }
+      - { name: closingTitle, label: Last section title, type: string }
+      - name: sizes
+        label: Text sizes
+        type: object
+        fields: *sizes
+      - { name: description, label: Description for search results, type: text }
   - name: events
     label: Event pages
     type: collection
@@ -252,7 +319,8 @@ content:
         type: object
         fields: *headingSize
       - { name: picture, label: Picture on the events list, type: image, options: { media: site }, description: 'Shown at /events/. If empty, the first carousel photo is used.' }
-      - { name: infoTitle, label: Title above the text, type: string }
+      - { name: kind, label: Type, type: select, options: { values: [day, night] }, description: 'Day for tours, night for the bar.' }
+      - { name: infoTitle, label: Title above the price, type: string }
       - { name: price, label: Price, type: string, description: Optional. }
       - { name: intro, label: Text, type: text }
       - name: infoSizes
@@ -285,6 +353,17 @@ content:
         label: Recommendation text sizes
         type: object
         fields: *sizes
+      - { name: ctaLabel, label: Ticket button, type: string, description: Shown when there are extras. }
+      - { name: howTitle, label: How to buy title, type: string }
+      - { name: howText, label: How to buy, type: text }
+      - { name: faqTitle, label: Questions title, type: string }
+      - name: faq
+        label: Questions and answers
+        type: object
+        list: { collapsible: { summary: '{question}' } }
+        fields:
+          - { name: question, label: Question, type: string }
+          - { name: answer, label: Answer, type: text }
       - { name: photoFocus, label: Part of tall photos to show, type: select, options: { values: [top, middle, bottom] } }
       - name: photos
         label: Carousel photos

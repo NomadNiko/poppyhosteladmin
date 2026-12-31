@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import map from '../assets/site/map-pai.webp';
+import Text from './Text.astro';
+const { location } = (await getEntry('home', 'home'))!.data;
+---
+<section class="wrap location" id="location">
+  <div>
+    <h2>{location.title}</h2>
+    <div class="lead"><Text text={location.text} /></div>
+    <address>{location.address}</address>
+    {location.directionsUrl && <ul class="buttons"><li><a class="button secondary" href={location.directionsUrl} data-track="directions">Get directions</a></li></ul>}
+  </div>
+  <figure class="map">
+    <Image src={map} alt="Map of central Pai: Poppy Hostel is just south of the river end of Pai Walking Street" widths={[480, 800, 1200]} sizes="(max-width: 736px) 100vw, 700px" loading="lazy" />
+    <span class="map-street" aria-hidden="true">Pai Walking Street</span>
+    <span class="map-pin" aria-hidden="true">Poppy Hostel</span>
+    <figcaption>Map: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+  </figure>
+</section>

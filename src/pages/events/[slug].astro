@@ -1,9 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
-import { textSizes, longestWord } from '../../utils/textSizes';
+import { getCollection, getEntry } from 'astro:content';
+import { textSizes } from '../../utils/textSizes';
 import Base from '../../layouts/Base.astro';
 import Buttons from '../../components/Buttons.astro';
 import Carousel from '../../components/Carousel.astro';
+import Closing from '../../components/Closing.astro';
+import EventCard from '../../components/EventCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import { pictureCredits } from '../../utils/eventPictures';
 import Text from '../../components/Text.astro';
 
 export async function getStaticPaths() {
@@ -11,61 +15,78 @@ export async function getStaticPaths() {
   return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
 }
 
-const { data } = Astro.props.event;
+const { data, id } = Astro.props.event;
+const url = `/events/${id}/`;
 const hasExtras = data.extras.length > 0;
-const credits = data.photos.filter((p) => p.image && p.credit);
+const photos = data.photos.filter((p) => p.image);
+const hero = data.picture ? { image: data.picture, alt: photos.find((p) => p.image.src === data.picture.src)?.alt ?? '' } : photos[0];
 const focus = { top: '35%', middle: '50%', bottom: '65%' }[data.photoFocus];
+// Other events of the same kind, once each.
+const { events, location, bar } = (await getEntry('home', 'home'))!.data;
+const others = [...new Map(events.days.flatMap((d) => d.events.map((event) => [event.url, { event, day: d.day }]))).values()].filter((o) => o.event.url !== url);
+const kinds = new Map((await getCollection('events')).map((e) => [`/events/${e.id}/`, e.data.kind]));
+const more = [...others.filter((o) => kinds.get(o.event.url) === data.kind), ...others.filter((o) => kinds.get(o.event.url) !== data.kind)].slice(0, 3);
+const credits = [...photos.filter((p) => p.credit), ...pictureCredits([{ events: more.map((o) => o.event) }])];
+const daysFor = (link: string) => events.days.filter((d) => d.events.some((e) => e.url === link)).map((d) => d.day).join(' and ');
 ---
-<Base title={`${data.title} | Poppy Hostel`} description={data.description} credits={credits}>
-  <h1 class="wrap event-title" style={[longestWord(data.title), textSizes(data.headingSizes)].filter(Boolean).join('; ')}>{data.title}</h1>
+<Base title={`${data.title} | Poppy Hostel, Pai`} description={data.description} credits={credits}>
+  <PageHero title={data.title} label={data.kind === 'day' ? 'Daytime' : 'Evening'} text={data.intro} image={hero?.image} alt={hero?.alt} focus={`50% ${focus}`} headingSizes={data.headingSizes}>
+    {data.price && <p class="price">{data.price}</p>}
+    {hasExtras && (
+      <Buttons buttons={[{ label: data.ctaLabel || 'Get your ticket', url: '#ticket', color: 'green' }]} track="tipsy_tubing_ticket" />
+    )}
+  </PageHero>
 
-  <section class="band">
-    <div class="wrap split event" style={textSizes(data.infoSizes)}>
-      <div>
-        {data.infoTitle && <h2>{data.infoTitle}</h2>}
-        {data.price && <p class="price">{data.price}</p>}
-        <Text text={data.intro} />
-        {hasExtras && data.details.length > 0 && (
-          <dl class="details">
-            {data.details.map((d) => <div><dt>{d.label}</dt><dd>{d.text}</dd></div>)}
-          </dl>
+  {data.details.length > 0 && (
+    <section class="fact-strip" aria-label={data.infoTitle || 'Details'}>
+      <dl class="wrap">
+        {data.details.map((d) => <div><dt>{d.label}</dt><dd>{d.text}</dd></div>)}
+      </dl>
+    </section>
+  )}
+
+  {hasExtras && (
+    <section class="wrap tickets" id="ticket" style={textSizes(data.extrasSizes)}>
+      <div class="ticket">
+        <h2>{data.infoTitle}</h2>
+        <p class="price">{data.price}</p>
+        <h3>{data.howTitle}</h3>
+        <Text text={data.howText} />
+        <Buttons buttons={[{ label: 'Get directions to the bar', url: location.directionsUrl || '/#location', color: 'green' }]} />
+      </div>
+      <div class="extras-part">
+        <h2>{data.extrasTitle}</h2>
+        <Text text={data.extrasText} />
+        <ul class="extras">
+          {data.extras.map((e) => <li><span>{e.name}</span> <strong>{e.price}</strong></li>)}
+        </ul>
+        {data.recommendText && (
+          <div class="recommend">
+            <h3>{data.recommendTitle}</h3>
+            <Text text={data.recommendText} />
+          </div>
         )}
       </div>
-      {hasExtras ? (
-        <div style={textSizes(data.extrasSizes) ?? '--title: 1; --text: 1'}>
-          <h2>{data.extrasTitle}</h2>
-          <Text text={data.extrasText} />
-          <ul class="extras">
-            {data.extras.map((e) => <li><span>{e.name}</span> <strong>{e.price}</strong></li>)}
-          </ul>
-        </div>
-      ) : data.details.length > 0 && (
-        <dl class="details card">
-          {data.details.map((d) => <div><dt>{d.label}</dt><dd>{d.text}</dd></div>)}
-        </dl>
-      )}
-    </div>
-  </section>
-
-  {data.recommendText && (
-    <section class="wrap">
-      <div class="panel recommend" style={textSizes(data.recommendSizes)}>
-        <h2>{data.recommendTitle}</h2>
-        <Text text={data.recommendText} />
-      </div>
     </section>
   )}
 
-  {data.photos.some((p) => p.image) && (
+  {photos.length > (hero ? 1 : 0) && (
     <section class="wrap" aria-label="Photos">
-      <Carousel photos={data.photos} label={`${data.title} photos`} focus={focus} wide />
+      <Carousel photos={photos} label={`${data.title} photos`} focus={focus} wide />
     </section>
   )}
 
-  <div class="wrap home-link">
-    <Buttons buttons={[
-      { label: 'See all events', url: '/events/', color: 'secondary' },
-      { label: 'Back to home page', url: '/', color: 'secondary' },
-    ]} />
-  </div>
+  {data.faq.length > 0 && (
+    <section class="wrap faq">
+      <h2>{data.faqTitle}</h2>
+      <dl>{data.faq.map((f) => <div><dt>{f.question}</dt><dd>{f.answer}</dd></div>)}</dl>
+    </section>
+  )}
+
+  <section class="wrap">
+    <div class="intro"><h2>More with Poppy</h2><div></div></div>
+    <div class="event-grid">{more.map((o) => <EventCard event={o.event} day={daysFor(o.event.url)} />)}</div>
+    <Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} />
+  </section>
+  <Closing />
 </Base>

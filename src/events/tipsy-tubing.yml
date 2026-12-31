@@ -1,7 +1,8 @@
 title: Tipsy Tubing
+kind: day
 description: Tipsy Tubing with Poppy Hostel in Pai, every Tuesday and Friday. Tickets 450 THB with free taxi pick-up and drop-off.
-intro: Join us every Tuesday and Friday for the 'OG' Tipsy Tubing event. Grab your ticket at the bar when you check in.
-picture: ../assets/site/tipsey tubing/img-20261204-141526.jpg
+intro: Pai's river, a tube, a drink and a big crowd of new friends. The 'OG' Tipsy Tubing, twice a week with Poppy.
+picture: ../assets/site/tubing-river-dog.jpg
 infoTitle: Your ticket
 price: 450 THB
 details:
@@ -69,3 +70,20 @@ extrasSizes:
 recommendSizes:
   title: Normal
   text: Normal
+ctaLabel: Get your Tipsy Tubing ticket
+howTitle: Get your ticket at the bar
+howText: Tickets are sold in person at Poppy Bar. Tell us which extras you want when you buy, or grab one when you check in to the hostel.
+faqTitle: Good to know
+faq:
+  - question: When does it run?
+    answer: Every Tuesday and Friday, from 11am to 7pm.
+  - question: How much is a ticket?
+    answer: 450 THB. Extras are optional and priced separately.
+  - question: Where do I buy one?
+    answer: At Poppy Bar, at the end of Pai Walking Street. There are no online tickets.
+  - question: How do I get to the river?
+    answer: A free taxi picks you up from Poppy Hostel and drops you back there afterwards.
+  - question: What can I add to my ticket?
+    answer: A waterproof bag, sunglasses, sun cream, a Poppy tubing vest, drinks packages and our Easy as Pai pre-party shot.
+  - question: What happens afterwards?
+    answer: Karaoke at Poppy Bar starts at 7pm on Tuesdays and Fridays.

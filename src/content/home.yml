@@ -1,21 +1,27 @@
-heading: Poppy Hostel
+heading: |-
+  Stay Social. Play Hard.
+  Experience Pai.
 headingSizes:
   title: Normal
 welcome:
   sizes:
     title: Normal
     text: Normal
-  title: Book Poppy Hostel Now!
-  text: A social, relaxed hostel by day and a party hostel and bar by night, at the end of Pai Walking Street.
-  buttons:
-    - label: Book Now
+  title: Check your dates
+  text: A social hostel, karaoke bar and adventure hub in the heart of Pai, Thailand.
+  actions:
+    - label: Book your stay
       url: https://us2.cloudbeds.com/en/reservation/sxlQ4Z?currency=thb
       color: green
+    - label: Explore Pai with us
+      url: /events/
+      color: secondary
+  buttons:
     - label: Hostel
       url: /hostel/
       color: secondary
-    - label: Poppy Bar
-      url: "#bar"
+    - label: Bar
+      url: /bar/
       color: secondary
     - label: Events
       url: /events/
@@ -26,134 +32,122 @@ welcome:
     - label: Instagram
       url: https://www.instagram.com/poppyhostelbar
       color: secondary
+    - label: Book Now
+      url: https://us2.cloudbeds.com/en/reservation/sxlQ4Z?currency=thb
+      color: green
   image: ../assets/site/hostel-front.jpg
   imageAlt: The front of Poppy Hostel and its bar at night
-hostel:
+pillars:
+  - title: Stay
+    text: Social dorms in the centre of Pai, at the end of Walking Street.
+    url: /hostel/
+    linkLabel: See the hostel
+    image: ../assets/site/pod-dorm.jpg
+    alt: Sleeping-pod dorm with curtains, reading lights, lockers and a balcony
+  - title: Play
+    text: Karaoke, pool, games and nights that run until 1am.
+    url: /bar/
+    linkLabel: Meet Poppy Bar
+    image: ../assets/site/bar-karaoke-crowd.jpg
+    alt: Two people singing karaoke above a crowd in pink and green light
+  - title: Explore
+    text: Tipsy Tubing, tours around Pai and something on every day.
+    url: /events/
+    linkLabel: See what's on
+    image: ../assets/site/tubing-river-dog.jpg
+    alt: Guests floating down the river on tubes, one with a dog on his tube
+accommodation:
   sizes:
     title: Normal
     text: Normal
-  eyebrow: The hostel
-  title: Welcome to Poppy Hostel and Bar
-  text: >-
-    We are a social and relaxed hostel by day and a party hostel and bar by
-    night. Located at the end of Pai Walking Street, we are the perfect location
-    to experience and enjoy Pai's popular bars, coffee shops and the amazing
-    street food along the main street.
-
-
-    As well as this, we offer many amenities including a daily and nightly
-    activity schedule, Tipsy Tubing, 2 pool tables, beer pong, nightly karaoke,
-    room balconies and much more!
+  title: Three dorms, one crowd
+  text: Brand new beds, air-conditioning and a mountain view from every room. Pick your dorm and check live prices for your dates.
   buttons:
     - label: More about the hostel
       url: /hostel/
-      color: green
-  photos:
-    - image: ../assets/site/pod-dorm.jpg
-      alt: Sleeping-pod dorm with curtains, reading lights, lockers and a balcony
-    - image: ../assets/site/dorm-pods.jpg
-      alt: Dorm with two levels of curtained sleeping pods, lockers underneath and a balcony door
-    - image: ../assets/site/dorm-bunks.jpg
-      alt: Two views of a dorm with curtained metal bunk beds
-    - image: ../assets/site/bunk-bed.jpg
+      color: secondary
+  rooms:
+    - name: Sleeping-pod dorm
+      occupancy: 8 beds, mixed
+      facts:
+        - Your own pod with a privacy curtain
+        - Air-conditioning
+        - Mountain view
+        - Locker that fits a whole backpack
+      image: ../assets/site/pod-dorm.jpg
+      alt: Sleeping pods with curtains, reading lights and lockers underneath
+    - name: Standard dorm
+      occupancy: 8 beds, mixed
+      facts:
+        - Bunk beds
+        - Air-conditioning
+        - Mountain view
+        - Locker that fits a whole backpack
+      image: ../assets/site/dorm-bunks.jpg
+      alt: Curtained metal bunk beds in a dorm at Poppy Hostel
+    - name: Small standard dorm
+      occupancy: 4 beds, mixed
+      facts:
+        - Shared by just four
+        - Air-conditioning
+        - Mountain view
+        - Locker that fits a whole backpack
+      image: ../assets/site/bunk-bed.jpg
       alt: Lower bunk with navy bedding behind the bunk ladder
-featuresSizes:
-  title: Normal
-  text: Normal
-features:
-  - icon: location
-    title: In the heart of Pai
-    text: At the entrance of Bar Street, close to bars, restaurants, shops and a 7-Eleven.
-  - icon: music
-    title: Pai's biggest karaoke bar
-    text: The hostel is connected to Poppy Bar, our social area with nightly karaoke, a pool table, sofas and games.
-  - icon: bed
-    title: Comfy beds, mountain views
-    text: Brand new beds, air-conditioning, hot showers and a stunning mountain view from every room.
+booking:
+  show: true
+  propertyCode: sxlQ4Z
 bar:
   sizes:
     title: Normal
     text: Normal
   eyebrow: Open 5pm to 1am
-  title: Poppy Bar
-  text: |-
-    Connected to the hostel, Poppy Bar is the biggest karaoke bar in Pai and the place to meet everyone. Sing, play pool or sink into the sofas after a heavy night out.
-
-    Try our Easy as Pai shot, made with blue curaçao, SangSom, orange juice and Red Bull, and take a shot for your country on the scoreboard.
+  title: The biggest karaoke bar in Pai
+  text: Poppy Bar is right downstairs. Sing, shoot pool, sink into the sofas, or take an Easy as Pai shot for your country and watch the scoreboard.
   buttons:
-    - label: See this week's events
-      url: "#events"
+    - label: See what's happening
+      url: /events/
+      color: green
+    - label: More about the bar
+      url: /bar/
       color: secondary
   photos:
-    - image: ../assets/site/bar-counter.jpg
-      alt: Smiling guests with drinks at the bar under woven lamps
-    - image: ../assets/site/bar-karaoke-singer.jpg
-      alt: Guests singing karaoke under colourful lights
-    - image: ../assets/site/bar-pool-table.jpg
-      alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
     - image: ../assets/site/bar-karaoke-crowd.jpg
       alt: Two people singing karaoke above a crowd in pink and green light
+    - image: ../assets/site/bar-pool-table.jpg
+      alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
 tubing:
   sizes:
     title: Normal
     text: Normal
-  eyebrow: ""
-  title: Tipsy Tubing with Poppy
-  text: >-
-    Join us every Tuesday and Friday for the 'OG' Tipsy Tubing event. Grab your
-    ticket for just 450 THB at the bar when you check in.
-
-    We also offer extra packages including drinks and tubing must-haves.
+  title: Tipsy Tubing
+  text: Pai's river, a tube, a drink and a big crowd of new friends. Twice a week, all afternoon.
+  price: 450 THB
+  facts:
+    - label: Days
+      text: Tuesday and Friday
+    - label: Time
+      text: 11am to 7pm
+    - label: Included
+      text: Free taxi pick-up and drop-off from Poppy Hostel
   buttons:
-    - label: Tubing info and prices
+    - label: Explore Tipsy Tubing
       url: /events/tipsy-tubing/
       color: green
   photos:
     - image: ../assets/site/tubing-river-dog.jpg
       alt: Guests floating down the river on tubes, one with a dog on his tube
-    - image: ../assets/site/tipsey tubing/img-20261204-141526.jpg
-      alt: Crowd on the riverbank beside stacks of tubes, ready to float
     - image: ../assets/site/tipsey tubing/img-20261204-164457.jpg
       alt: Foam party in the sun with foam filling the air
     - image: ../assets/site/tipsey tubing/img-20261204-180234.jpg
       alt: Fire limbo at dusk
-    - image: ../assets/site/tipsey tubing/img-20261204-161118.jpg
-      alt: Foam pouring over the crowd at the foam party
-    - image: ../assets/site/tipsey tubing/img-20261204-165721.jpg
-      alt: Guests dancing in the foam in the late afternoon sun
-    - image: ../assets/site/tipsey tubing/img-20261208-142402.jpg
-      alt: Guests gathered on the grass in the sunshine
-    - image: ../assets/site/tipsey tubing/img-20261204-161434-1.jpg
-      alt: Dog in a knitted jumper and red collar
-    - image: ../assets/site/tipsey tubing/img-20261208-151021.jpg
-      alt: Dancing under colourful bunting
-    - image: ../assets/site/tipsey tubing/img-20261204-144622.jpg
-      alt: Guests chatting and dancing under the shelter
-    - image: ../assets/site/tipsey tubing/img-20261204-145402.jpg
-      alt: Friends chatting in the sun by the trees
-    - image: ../assets/site/tipsey tubing/img-20261204-151044.jpg
-      alt: Party crowd under the open-sided shelter
-accommodation:
-  sizes:
-    title: Normal
-    text: Normal
-  eyebrow: Stay with us
-  title: Accommodation
-  text: We have 3 different rooms on offer in our hostel.
-  buttons:
-    - label: See the hostel
-      url: /hostel/
-      color: secondary
-booking:
-  show: true
-  propertyCode: sxlQ4Z
 events:
   sizes:
     title: Normal
     text: Normal
-  eyebrow: Every week at Poppy
-  title: Events
-  text: Something on every day and every night.
+  eyebrow: ""
+  title: What's on this week
+  text: A tour or tubing by day, a party by night. Every day.
   days:
     - day: Monday
       events:
@@ -225,6 +219,39 @@ events:
           time: From 8pm
           text: "Meet at Poppy Bar at 8pm, then head to Paizy Bar, Why Not and Yellow Sun with the group. We finish back at Poppy for karaoke."
           url: /events/poppy-pub-crawl/
+reviews:
+  title: What guests say
+  score: "9.3"
+  scoreText: out of 10, from 110 reviews on Hostelworld
+  checked: Checked 31 December 2026
+  url: https://www.hostelworld.com/hostels/p/330648/poppy-hostel/
+  linkLabel: Read all the reviews on Hostelworld
+  quotes:
+    - text: "Such nice staff and a fun place to hang out. Will definitely stay there next time i'm in pai. Perfect location as well."
+      name: Julie, Norway
+      date: Stayed December 2026
+    - text: Great hostel and the owners and staff is super nice
+      name: Maxime, Canada
+      date: Stayed November 2026
+    - text: The Owner John is such a vibe, was really worth visiting, definitely read the description of the hostel
+      name: Matthias, Austria
+      date: Stayed November 2026
+location:
+  title: At the end of Walking Street
+  text: Poppy is at the end of Pai Walking Street, right at the entrance of Bar Street. Bars, restaurants and shops are on the doorstep, and there's a 7-Eleven less than three minutes away on foot.
+  address: 139/6 Moo 3, Wiang Tai, Pai, Mae Hong Son 58130, Thailand
+  directionsUrl: https://www.google.com/maps/dir/?api=1&destination=19.3569085%2C98.4440074
+closing:
+  title: Your Pai Adventure Starts Here.
+  buttons:
+    - label: Book your stay
+      url: https://us2.cloudbeds.com/en/reservation/sxlQ4Z?currency=thb
+      color: green
+    - label: Check out our events
+      url: /events/
+      color: secondary
+  image: ../assets/site/tipsey tubing/img-20261204-141526.jpg
+  imageAlt: Crowd on the riverbank beside stacks of tubes, ready to float
 social:
   - icon: facebook
     url: https://www.facebook.com/profile.php?id=61598114917216
@@ -234,4 +261,4 @@ social:
     url: mailto:info@poppyhostel.com
 seo:
   title: Poppy Hostel & Bar, Pai
-  description: A social, relaxed hostel by day and a party hostel and bar by night, at the end of Pai Walking Street.
+  description: Social hostel and karaoke bar at the end of Pai Walking Street, Thailand. Dorm beds, Poppy Bar, tours and Tipsy Tubing every week.

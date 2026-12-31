@@ -1,0 +1,24 @@
+---
+// The dorms, from the home page's Accommodation section in the CMS.
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { widths, quality, sizes } from '../utils/images';
+const { heading = 3 } = Astro.props;
+const { accommodation, welcome } = (await getEntry('home', 'home'))!.data;
+const Name = `h${heading}`;
+const book = welcome.actions.find((b) => b.color === 'green')?.url ?? '#book';
+---
+<ul class="rooms">
+  {accommodation.rooms.map((room) => (
+    <li>
+      {room.image && <Image src={room.image} alt={room.alt} widths={widths} quality={quality} sizes={sizes(100, 640)} loading="lazy" />}
+      <div>
+        <Name class="room-name">{room.name}</Name>
+        <p class="occupancy">{room.occupancy}</p>
+        {room.price && <p class="room-price">{room.price}</p>}
+        <ul class="ticks">{room.facts.filter(Boolean).map((fact) => <li>{fact}</li>)}</ul>
+        <a class="button green" href={book} data-track="room_select" aria-label={`Check dates: ${room.name}`}>Check dates</a>
+      </div>
+    </li>
+  ))}
+</ul>

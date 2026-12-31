@@ -1,12 +1,17 @@
 ---
 // Goes in the page head: <CloudbedsLoader slot="head" />. Pair it with CloudbedsWidget.
-// defer: the page is drawn without waiting for it.
+// Cloudbeds' tools are large, so they start once the page itself is ready.
 ---
-<script
-  is:inline
-  defer
-  data-entry="immersive"
-  src="https://static1.cloudbeds.com/booking-engine/latest/loader.js"
-  integrity="sha384-hd98w88pqnDT+lRLwyII/mRmbacols+VWYZF3HKdxnIlTYO+cF38GA1/I/+V8U4a"
-  crossorigin="anonymous"
-/>
+<script is:inline>
+  addEventListener('load', () => {
+    const start = () => {
+      const script = document.createElement('script');
+      script.src = 'https://static1.cloudbeds.com/booking-engine/latest/loader.js';
+      script.integrity = 'sha384-hd98w88pqnDT+lRLwyII/mRmbacols+VWYZF3HKdxnIlTYO+cF38GA1/I/+V8U4a';
+      script.crossOrigin = 'anonymous';
+      script.dataset.entry = 'immersive';
+      document.head.append(script);
+    };
+    'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200);
+  });
+</script>

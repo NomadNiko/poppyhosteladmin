@@ -1,0 +1,55 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { quality, sizes, widths } from '../utils/images';
+import { pageFor } from '../utils/eventPictures';
+import { textSizes } from '../utils/textSizes';
+import Base from '../layouts/Base.astro';
+import Buttons from '../components/Buttons.astro';
+import Closing from '../components/Closing.astro';
+import EventCard from '../components/EventCard.astro';
+import PageHero from '../components/PageHero.astro';
+import Text from '../components/Text.astro';
+
+const { data } = (await getEntry('bar', 'bar'))!;
+const { events, welcome } = (await getEntry('home', 'home'))!.data;
+// Each bar night once, with all the days it is on.
+const nights = new Map();
+for (const { day, events: list } of events.days) {
+  for (const event of list) {
+    if (pageFor(event.url)?.kind !== 'night') continue;
+    const seen = nights.get(event.url);
+    if (seen) seen.days.push(day); else nights.set(event.url, { event, days: [day] });
+  }
+}
+const { data: hostel } = (await getEntry('hostel', 'hostel'))!;
+const book = welcome.actions.find((b) => b.color === 'green');
+---
+<Base title="Poppy Bar | Karaoke, pool and nightlife in Pai" description={data.description}>
+  <PageHero title={data.title} text={data.intro} image={data.image} alt={data.imageAlt} focus="50% 30%">
+    <div class="hours"><p>{data.hoursLabel}</p><p>{data.hours}</p></div>
+    <Buttons buttons={[{ label: "See what’s happening", url: '#nights', color: 'green' }, { label: 'Get directions', url: '/#location', color: 'secondary' }]} />
+  </PageHero>
+
+  <div class="bar-rows" style={textSizes(data.sizes)}>
+    {data.sections.map((s) => (
+      <section>
+        {s.image && <Image src={s.image} alt={s.alt} widths={[...widths, 2000]} quality={quality} sizes={sizes(130, 900)} loading="lazy" />}
+        <div><h2>{s.title}</h2><div class="lead"><Text text={s.text} /></div></div>
+      </section>
+    ))}
+  </div>
+
+  <section class="wrap" id="nights">
+    <div class="intro">
+      <h2>{data.nightsTitle}</h2>
+      <div><Text text={data.nightsText} /></div>
+    </div>
+    <div class="event-grid nights">
+      {[...nights.values()].map(({ event, days }) => <EventCard event={event} day={days.join(' and ')} />)}
+    </div>
+    <Buttons buttons={[{ label: 'See the full week', url: '/events/', color: 'secondary' }]} />
+  </section>
+
+  <Closing title={data.closingTitle} image={hostel.heroImage} alt={hostel.heroAlt} buttons={[...(book ? [book] : []), { label: 'See the dorms', url: '/hostel/', color: 'secondary' }]} />
+</Base>

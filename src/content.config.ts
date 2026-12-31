@@ -45,31 +45,24 @@ const home = defineCollection({
   loader: glob({ base: './src/content', pattern: 'home.yml' }),
   schema: ({ image }) => {
     const photo = z.preprocess((v) => v || undefined, image().optional())
+    const photos = list(z.object({ image: photo, alt: text }))
     return z.object({
       seo: z.object({ title: text, description: text }),
       heading: text,
       logo: photo,
       headingSizes: sizes,
-      welcome: z.object({ title: text, text, sizes, buttons, image: photo, imageAlt: text }),
-      hostel: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
-      booking: z.object({ show: z.boolean().nullish(), propertyCode: plain }),
-      featuresSizes: sizes,
-      features: list(
-        z.object({
-          icon: z.enum(['location', 'music', 'bed', 'check', 'person', 'refresh']).nullish().transform((v) => v ?? 'check'),
-          title: text,
-          text,
-        }),
-      ),
-      tubing: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
+      welcome: z.object({ title: text, text, sizes, actions: buttons, buttons, image: photo, imageAlt: text }),
+      pillars: list(z.object({ title: text, text, url: link, linkLabel: text, image: photo, alt: text })),
       accommodation: z.object({
-        eyebrow: text,
         title: text,
         text,
         sizes,
         buttons,
+        rooms: list(z.object({ name: text, occupancy: text, price: text, facts: list(text), image: photo, alt: text })),
       }),
-      bar: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos: list(z.object({ image: photo, alt: text })) }),
+      booking: z.object({ show: z.boolean().nullish(), propertyCode: plain }),
+      bar: z.object({ eyebrow: text, title: text, text, sizes, buttons, photos }),
+      tubing: z.object({ title: text, text, price: text, facts: list(z.object({ label: text, text })), sizes, buttons, photos }),
       events: z.object({
         eyebrow: text,
         title: text,
@@ -79,9 +72,41 @@ const home = defineCollection({
           z.object({ day: text, events: list(z.object({ name: text, time: text, text, url: plain })) }),
         ),
       }),
+      reviews: z.object({
+        title: text,
+        score: text,
+        scoreText: text,
+        checked: text,
+        url: plain,
+        linkLabel: text,
+        quotes: list(z.object({ text, name: text, date: text })),
+      }),
+      location: z.object({ title: text, text, address: text, directionsUrl: plain }),
+      closing: z.object({ title: text, buttons, image: photo, imageAlt: text }),
       social: list(
         z.object({ icon: z.enum(['x', 'facebook', 'instagram', 'email']), url: link }),
       ),
+    })
+  },
+})
+
+const bar = defineCollection({
+  loader: glob({ base: './src/content', pattern: 'bar.yml' }),
+  schema: ({ image }) => {
+    const photo = z.preprocess((v) => v || undefined, image().optional())
+    return z.object({
+      title: text,
+      description: text,
+      intro: text,
+      image: photo,
+      imageAlt: text,
+      hoursLabel: text,
+      hours: text,
+      sections: list(z.object({ title: text, text, image: photo, alt: text })),
+      nightsTitle: text,
+      nightsText: text,
+      closingTitle: text,
+      sizes,
     })
   },
 })
@@ -93,6 +118,9 @@ const hostel = defineCollection({
       title: text,
       headingSizes: sizes,
       description: text,
+      intro: text,
+      heroImage: z.preprocess((v) => v || undefined, image().optional()),
+      heroAlt: text,
       photos: list(
         z.object({
           image: z.preprocess((v) => v || undefined, image().optional()),
@@ -131,6 +159,13 @@ const events = defineCollection({
     extras: list(z.object({ name: text, price: text })),
     recommendTitle: text,
     recommendText: text,
+    // Tours and tubing are 'day'; bar nights are 'night'.
+    kind: z.enum(['day', 'night']).nullish().catch('night').transform((v) => v ?? 'night'),
+    ctaLabel: text,
+    howTitle: text,
+    howText: text,
+    faqTitle: text,
+    faq: list(z.object({ question: text, answer: text })),
     photoFocus: z.enum(['top', 'middle', 'bottom']).nullish().catch('middle').transform((v) => v ?? 'middle'),
     photos: list(
       z.object({
@@ -157,4 +192,4 @@ const thankYou = defineCollection({
     }),
 })
 
-export const collections = { blog, home, hostel, events, thankYou }
+export const collections = { blog, home, bar, hostel, events, thankYou }

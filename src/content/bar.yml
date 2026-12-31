@@ -1,0 +1,26 @@
+title: Poppy Bar
+description: Poppy Bar is the biggest karaoke bar in Pai, open 5pm to 1am. Karaoke, pool, games, pub quiz and pub crawls at the end of Walking Street.
+intro: The biggest karaoke bar in Pai, and the easiest place in town to walk in alone and leave with a crew.
+image: ../assets/site/bar-karaoke-singer.jpg
+imageAlt: Guests singing karaoke under colourful lights
+hoursLabel: Open
+hours: 5pm to 1am
+sections:
+  - title: Grab the mic
+    text: Pick a song and own it, or drag your friends up with you. We aim to have karaoke going every night.
+    image: ../assets/site/bar-karaoke-crowd.jpg
+    alt: Two people singing karaoke above a crowd in pink and green light
+  - title: Rack them up
+    text: Play on the 7 ft table in the bar or take on the serious players at the 9 ft table in the hostel lobby.
+    image: ../assets/site/bar-pool-table.jpg
+    alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
+  - title: Take a shot for your country
+    text: Our Easy as Pai shot is blue curaçao, SangSom, orange juice and Red Bull. Every one counts on the country scoreboard.
+    image: ../assets/site/bar-counter.jpg
+    alt: Smiling guests with drinks at the bar under woven lamps
+nightsTitle: Every night at the bar
+nightsText: Come for the quiz, stay for the karaoke.
+closingTitle: Sleep upstairs from the party
+sizes:
+  title: Normal
+  text: Normal
