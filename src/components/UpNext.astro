@@ -2,7 +2,7 @@
 // Home page: what's on today and the next few things, by the visitor's own date.
 import Image from './SiteImage.astro';
 import EventCard from './EventCard.astro';
-import { pictureFor } from '../utils/eventPictures';
+import { pictureAlt, pictureFor } from '../utils/eventPictures';
 const { days } = Astro.props;
 const list = days.flatMap((d) => d.events.map((event) => ({ day: d.day, event })));
 ---
@@ -20,7 +20,7 @@ const list = days.flatMap((d) => d.events.map((event) => ({ day: d.day, event })
     <ul>
       {list.map(({ day, event }, i) => (
         <li data-day={day} hidden={i < 2 || i > 5}>
-          {pictureFor(event.url) && <Image src={pictureFor(event.url)!} alt="" widths={[120, 240]} sizes="96px" loading="lazy" />}
+          {pictureFor(event.url) && <Image src={pictureFor(event.url)!} alt={pictureAlt(event.url)} widths={[120, 240]} sizes="96px" loading="lazy" />}
           <div>
             <p class="event-time">{day} · {event.time}</p>
             <h4><a href={event.url}>{event.name}</a></h4>

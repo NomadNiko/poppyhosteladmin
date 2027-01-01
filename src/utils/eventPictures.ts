@@ -9,6 +9,12 @@ export const pictureFor = (url: string) => {
   return page && (page.picture ?? page.photos.find((p) => p.image)?.image);
 };
 
+// Its description, from the same photo on the event's page, or the event's name.
+export const pictureAlt = (url: string) => {
+  const page = pageFor(url);
+  return page?.photos.find((p) => p.image?.src === pictureFor(url)?.src)?.alt || page?.title || '';
+};
+
 // Table pictures taken by other people, whose credit goes in the footer.
 export const pictureCredits = (days: { events: { url: string }[] }[]) =>
   days.flatMap((d) => d.events).flatMap(({ url }) => {

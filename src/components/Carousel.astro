@@ -24,10 +24,10 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
       <ul class="slides" tabindex="0" aria-label={label}>
         {shown.map((p, i) => (
           <li>
-            {showWhole(p) && <Image class="backdrop" src={p.image} alt="" width={160} quality={50} />}
+            {showWhole(p) && <Image class="backdrop" src={p.image} alt={p.alt || label} aria-hidden="true" width={160} quality={50} />}
             <a href={p.large} aria-label={`Enlarge photo: ${p.alt || label}`}><Image
               src={p.image}
-              alt={p.alt}
+              alt={p.alt || label}
               class:list={{ whole: showWhole(p) }}
               widths={widths}
               quality={quality}
@@ -44,7 +44,7 @@ const shown = await Promise.all(photos.filter((p) => p.image).map(async (p) => (
         <div class="previews" role="group" aria-label="Choose a photo">
           {shown.map((p, i) => (
             <button type="button" aria-label={`Photo ${i + 1} of ${shown.length}${p.alt ? `: ${p.alt}` : ''}`} aria-current={i === 0 ? 'true' : undefined}>
-              <Image src={p.image} alt="" width={240} quality={quality} loading="lazy" />
+              <Image src={p.image} alt={p.alt || label} width={240} quality={quality} loading="lazy" />
             </button>
           ))}
         </div>
