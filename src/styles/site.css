@@ -490,6 +490,10 @@ main > .fact-strip { margin-top: 0; background: var(--green); color: var(--navy)
 .photo { max-width: 32rem; }
 .photo img { width: 100%; height: auto; }
 
+/* Home page only (the page with .hero): softly rounded boxes and photos. Full-width bands stay square. */
+main:has(> .hero) :is(.book-card, .pillars li, .bar-section .inset, .collage img, .event-photo, .rooms img, .map img) { border-radius: .75rem; }
+main:has(> .hero) :is(.next-part img, .map-pin, .map-street) { border-radius: .5rem; }
+
 @media (max-width: 1100px) {
   :root { --side: 2.5rem; --gap: 5.5rem; --h2: 2.75rem; }
   .bar-section h2, .tubing h2, .closing h2 { font-size: calc(3.75rem * var(--title)); }
@@ -545,10 +549,9 @@ main > .fact-strip { margin-top: 0; background: var(--green); color: var(--navy)
   #book-now .cb-search-card [data-testid$="-date-picker"] { padding: .375rem; border: 1px solid var(--line); border-radius: .75rem; }
   #book-now [data-testid$="checkin-input"], #book-now [data-testid$="checkout-input"], #book-now [data-testid$="-input"] * { font-size: .9375rem; }
 
-  .pillars .wrap { padding-inline: 0; }
-  .pillars ul { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 2px; }
+  .pillars ul { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: .75rem; }
   .pillars li::before { background: linear-gradient(rgb(11 16 38 / .35), rgb(11 16 38 / .82) 40%, rgb(11 16 38 / .94)); }
-  .pillars li, .pillars li:first-child { grid-row: auto; min-height: 14rem; padding: 1.25rem var(--side); }
+  .pillars li, .pillars li:first-child { grid-row: auto; min-height: 14rem; padding: 1.25rem; }
   .rooms { gap: 3rem 0; }
   .rooms > li, .rooms > li:first-child { grid-column: 1 / -1; }
   .rooms > li:first-child { gap: 1.5rem; }
@@ -617,7 +620,7 @@ main > .fact-strip { margin-top: 0; background: var(--green); color: var(--navy)
   .room-jump em { display: none; }
 
   .reviews ul { display: flex; gap: 1rem; margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
-  .reviews li, .reviews li:first-child { flex: 0 0 85%; scroll-snap-align: start; padding: 1.25rem; border: 0; background: var(--card); }
+  .reviews li, .reviews li:first-child { flex: 0 0 85%; scroll-snap-align: start; padding: 1.25rem; border: 0; border-radius: .75rem; background: var(--card); }
 
   .tickets.two, .extras-part, .shot .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .ticket .price { font-size: calc(4rem * var(--title)); }
