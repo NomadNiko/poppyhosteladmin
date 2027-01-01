@@ -96,8 +96,8 @@ accommodation:
         - Air-conditioning
         - Mountain view
         - Locker that fits a whole backpack
-      image: ../assets/site/bunk-bed.jpg
-      alt: Lower bunk with navy bedding behind the bunk ladder
+      image: ../assets/site/dorm-4-bed.jpg
+      alt: Two curtained bunk beds with navy bedding in the 4-bed dorm
 booking:
   show: true
   propertyCode: sxlQ4Z
