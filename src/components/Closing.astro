@@ -1,7 +1,7 @@
 ---
 // The last thing on every page: a big photo and a way to book.
 import { getEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import Image from './SiteImage.astro';
 import { coverQuality, sizes } from '../utils/images';
 import Buttons from './Buttons.astro';
 const { closing } = (await getEntry('home', 'home'))!.data;

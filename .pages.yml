@@ -5,10 +5,6 @@ media:
     output: ../assets/site
     extensions: [jpg, jpeg, png, webp, ico]
     rename: safe
-  - name: blog
-    label: Blog photos
-    input: src/assets/blog
-    output: ../../assets/blog
 content:
   - name: home
     label: Home page
@@ -402,29 +398,3 @@ content:
           - { name: credit, label: Photo credit, type: string, description: Needed for photos you did not take. }
           - { name: creditUrl, label: Credit link, type: string }
       - { name: description, label: Description for search results, type: text }
-  - name: thank-you
-    label: Thank you page
-    type: file
-    path: src/content/thank-you.yml
-    fields:
-      - { name: title, label: Title, type: string }
-      - { name: text, label: Text, type: text }
-      - name: sizes
-        label: Text sizes
-        type: object
-        fields: *sizes
-      - { name: buttonLabel, label: Button label, type: string }
-      - { name: image, label: Picture, type: image, options: { media: site } }
-      - { name: imageAlt, label: Picture description, type: string }
-  - name: blog
-    label: Blog
-    type: collection
-    path: src/content/blog
-    filename: '{primary}.md'
-    fields:
-      - { name: title, type: string, required: true }
-      - { name: description, type: text }
-      - { name: author, type: string }
-      - { name: cover, type: image, options: { media: blog } }
-      - { name: date, type: date, required: true }
-      - { name: body, type: rich-text, options: { media: blog } }

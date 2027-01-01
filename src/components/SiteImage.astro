@@ -1,0 +1,6 @@
+---
+// Every photo on the site. Takes the same options as Astro's <Image>, and offers the much smaller
+// AVIF format first, with WebP for older browsers.
+import { Picture } from 'astro:assets';
+---
+<Picture {...Astro.props} formats={['avif']} fallbackFormat="webp" />

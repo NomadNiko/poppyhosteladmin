@@ -2,7 +2,7 @@
 // The dorms, from the home page's Accommodation section in the CMS.
 // `feature` is the large version on the Hostel page.
 import { getEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import Image from './SiteImage.astro';
 import { widths, quality, sizes } from '../utils/images';
 const { heading = 3, feature = false } = Astro.props;
 const { accommodation, welcome } = (await getEntry('home', 'home'))!.data;

@@ -1,10 +1,11 @@
 ---
 import { getEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import Image from '../components/SiteImage.astro';
 import Base from '../layouts/Base.astro';
 import Buttons from '../components/Buttons.astro';
 import Closing from '../components/Closing.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
+import HostelData from '../components/HostelData.astro';
 import Location from '../components/Location.astro';
 import Rooms from '../components/Rooms.astro';
 import Text from '../components/Text.astro';
@@ -18,22 +19,11 @@ const { data } = (await getEntry('home', 'home'))!;
 const { seo, heading, headingSizes, welcome, pillars, accommodation, booking, bar, tubing, events, reviews, location, social } = data;
 const showBooking = booking.show && booking.propertyCode;
 const [barMain, ...barMore] = bar.photos.filter((p) => p.image);
-const about = {
-  '@context': 'https://schema.org',
-  '@type': 'Hostel',
-  name: 'Poppy Hostel',
-  description: seo.description,
-  address: location.address,
-  checkinTime: '17:00',
-  checkoutTime: '13:00',
-  petsAllowed: false,
-  sameAs: social.filter((s) => s.url.startsWith('http')).map((s) => s.url),
-};
 ---
 <Base title={seo.title} description={seo.description} credits={pictureCredits(events.days)}>
   <Fragment slot="head">
     {showBooking && <CloudbedsLoader />}
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
+    <HostelData />
   </Fragment>
 
   <section class:list={['hero on-photo', { front: welcome.image?.src.includes('hostel-front') }]} style={textSizes(welcome.sizes)}>

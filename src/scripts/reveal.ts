@@ -10,13 +10,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // Tidy up afterwards, so nothing is left that could affect menus or pop-ups inside.
     setTimeout(() => part.classList.remove('reveal', 'shown'), 900);
   };
+  // The observer's first report says where each part is, without making the browser work out the layout early.
+  const seen = new WeakSet<Element>();
   const observer = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) if (isIntersecting) show(target);
+    for (const { isIntersecting, boundingClientRect, target } of entries) {
+      if (seen.has(target)) {
+        if (isIntersecting) show(target);
+        continue;
+      }
+      seen.add(target);
+      if (boundingClientRect.top < innerHeight) { // already on screen
+        observer.unobserve(target);
+        continue;
+      }
+      target.classList.add('reveal');
+      target.addEventListener('focusin', () => show(target), { once: true });
+    }
   }, { rootMargin: '0px 0px -8% 0px' });
-  for (const part of parts) {
-    if (part.getBoundingClientRect().top < innerHeight) continue; // already on screen
-    part.classList.add('reveal');
-    observer.observe(part);
-    part.addEventListener('focusin', () => show(part), { once: true });
-  }
+  for (const part of parts) observer.observe(part);
 }

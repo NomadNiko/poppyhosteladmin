@@ -2,21 +2,6 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
-const blog = defineCollection({
-  loader: glob({
-    base: './src/content/blog',
-    pattern: '*.md',
-  }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string().optional(),
-      author: z.string().optional(),
-      cover: image().optional(),
-      date: z.coerce.date(),
-    }),
-})
-
 // Editors can clear any field in the CMS. Treat a cleared field as empty
 // instead of failing the build, so their other changes still go live.
 const plain = z.coerce.string().nullish().transform((v) => (v ?? '').trim())
@@ -186,17 +171,4 @@ const events = defineCollection({
   }),
 })
 
-const thankYou = defineCollection({
-  loader: glob({ base: './src/content', pattern: 'thank-you.yml' }),
-  schema: ({ image }) =>
-    z.object({
-      title: text,
-      text,
-      sizes,
-      buttonLabel: text,
-      image: z.preprocess((v) => v || undefined, image().optional()),
-      imageAlt: text,
-    }),
-})
-
-export const collections = { blog, home, bar, hostel, events, thankYou }
+export const collections = { home, bar, hostel, events }

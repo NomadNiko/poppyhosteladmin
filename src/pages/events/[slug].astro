@@ -30,7 +30,7 @@ const more = [...others.filter((o) => kinds.get(o.event.url) === data.kind), ...
 const credits = [...photos.filter((p) => p.credit), ...pictureCredits([{ events: more.map((o) => o.event) }])];
 const daysFor = (link: string) => events.days.filter((d) => d.events.some((e) => e.url === link)).map((d) => d.day).join(' and ');
 ---
-<Base title={`${data.title} | Poppy Hostel, Pai`} description={data.description} credits={credits}>
+<Base title={`${data.title} | Poppy Hostel, Pai`} description={data.description} credits={credits} image={hero?.image} imageAlt={hero?.alt}>
   <PageHero title={data.title} label={data.kind === 'day' ? 'Daytime' : 'Evening'} text={data.intro} image={hero?.image} alt={hero?.alt} focus={`50% ${focus}`} headingSizes={data.headingSizes}>
     {data.price && <p class="price">{data.price}</p>}
     {hasExtras && (

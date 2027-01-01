@@ -1,9 +1,12 @@
 ---
-// First in the page head: the fonts are requested before anything else, and the page stays
-// blank until they are ready, so text never appears in a different font and then changes.
-import textFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+// First in the page head: the fonts are requested before anything else, and text stays hidden
+// until they are ready, so it never appears in a different font and then changes. The photo at
+// the top does not wait for them.
+// The two main fonts are trimmed copies of the Fontsource ones: Latin letters, and only the
+// weights the site uses (Inter 400-700, Space Grotesk 500-700).
+import textFont from '../assets/fonts/inter-400-700.woff2?url';
 import textFontExt from '@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2?url';
-import headFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import headFont from '../assets/fonts/space-grotesk-500-700.woff2?url';
 import headFontExt from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2?url';
 // Lobster is only for the logo, so this copy holds just the letters of "Poppy Hostel".
 import brandFont from '../assets/fonts/lobster-logo.woff2?url';
@@ -15,12 +18,13 @@ const face = (family: string, weight: string, url: string, range = '') =>
   `@font-face{font-family:'${family}';font-weight:${weight};font-display:block;src:url(${url}) format('woff2');${range && `unicode-range:${range}`}}`;
 const css = [
   // Letters such as ł, ő and ş, downloaded only on pages that use them.
-  face(text, '100 900', textFontExt, ext),
-  face(text, '100 900', textFont, latin),
-  face(head, '300 700', headFontExt, ext),
-  face(head, '300 700', headFont, latin),
+  face(text, '400 700', textFontExt, ext),
+  face(text, '400 700', textFont, latin),
+  face(head, '500 700', headFontExt, ext),
+  face(head, '500 700', headFont, latin),
   face('Lobster', '400', brandFont),
-  '.fonts-loading body{visibility:hidden}',
+  '.fonts-loading body,.fonts-loading main>.on-photo:first-child>.wrap,.fonts-loading .site-header>*{visibility:hidden}',
+  '.fonts-loading .site-header,.fonts-loading main>.on-photo:first-child{visibility:visible}',
 ].join('');
 ---
 {[headFont, textFont, brandFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin fetchpriority="high" />)}

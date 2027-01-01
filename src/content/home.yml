@@ -61,7 +61,7 @@ accommodation:
   sizes:
     title: Normal
     text: Normal
-  title: Three dorms, one crowd
+  title: Three hostel dorms, one crowd
   text: Brand new beds, air-conditioning and a mountain view from every room. Pick your dorm and check live prices for your dates.
   buttons:
     - label: More about the hostel
@@ -229,7 +229,7 @@ events:
           url: /events/poppy-pub-crawl/
 reviews:
   eyebrow: Guest reviews
-  title: What guests say
+  title: What guests say about Poppy Hostel
   score: "9.3"
   scoreText: out of 10, from 110 reviews on Hostelworld
   checked: Checked 31 December 2026
@@ -270,5 +270,5 @@ social:
   - icon: email
     url: mailto:info@poppyhostel.com
 seo:
-  title: Poppy Hostel & Bar, Pai
+  title: Poppy Hostel & Bar, Pai | Social hostel and karaoke bar
   description: Social hostel and karaoke bar at the end of Pai Walking Street, Thailand. Dorm beds, Poppy Bar, tours and Tipsy Tubing every week.

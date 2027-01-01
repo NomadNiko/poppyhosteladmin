@@ -1,6 +1,6 @@
 ---
 // One event, the same everywhere on the site. The picture, type and price come from the event's own page.
-import { Image } from 'astro:assets';
+import Image from './SiteImage.astro';
 import { widths, quality, sizes } from '../utils/images';
 import { pictureFor, pageFor } from '../utils/eventPictures';
 const { event, day = '', heading = 3 } = Astro.props;

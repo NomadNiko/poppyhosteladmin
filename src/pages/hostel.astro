@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
-import { Image } from 'astro:assets';
+import Image from '../components/SiteImage.astro';
 import { widths, quality, sizes } from '../utils/images';
 import { textSizes } from '../utils/textSizes';
 import Base from '../layouts/Base.astro';
@@ -9,6 +9,7 @@ import Buttons from '../components/Buttons.astro';
 import Closing from '../components/Closing.astro';
 import CloudbedsLoader from '../components/CloudbedsLoader.astro';
 import CloudbedsWidget from '../components/CloudbedsWidget.astro';
+import HostelData from '../components/HostelData.astro';
 import Location from '../components/Location.astro';
 import PageHero from '../components/PageHero.astro';
 import Rooms from '../components/Rooms.astro';
@@ -24,8 +25,8 @@ const shown = photos.filter((p) => p.image && !used.includes(p.image.src));
 const showBooking = booking.show && booking.propertyCode;
 const book = welcome.actions.find((b) => b.color === 'green');
 ---
-<Base title="Dorms, facilities and house rules | Poppy Hostel, Pai" description={description}>
-  <Fragment slot="head">{showBooking && <CloudbedsLoader />}</Fragment>
+<Base title="Dorms, facilities and house rules | Poppy Hostel, Pai" description={description} image={heroImage} imageAlt={heroAlt}>
+  <Fragment slot="head">{showBooking && <CloudbedsLoader />}<HostelData policies /></Fragment>
 
   <PageHero title={title} text={intro} image={heroImage} alt={heroAlt} headingSizes={headingSizes} focus="50% 66%">
     <Buttons buttons={[...(book ? [book] : []), { label: 'Know before you book', url: '#rules', color: 'secondary' }]} track="book_now_hostel" />

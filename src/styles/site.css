@@ -46,6 +46,9 @@
 html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body { background: var(--page); color: var(--ink); font: 400 1.0625rem/1.65 var(--font); min-width: 320px; overflow-wrap: break-word; }
 ul { list-style: none; }
+/* Only the photo itself takes part in the layout. Without the second rule, <source> fills a grid cell. */
+picture { display: contents; }
+picture source { display: none; }
 img { display: block; max-width: 100%; }
 address { font-style: normal; }
 a { color: inherit; }
@@ -485,12 +488,6 @@ main > .fact-strip { margin-top: 0; background: var(--green); color: var(--navy)
 .previews button:is(:hover, [aria-current])::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #fff; }
 .previews button[aria-current]::after { box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 6px var(--card); }
 .previews button:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
-
-/* Thank you page */
-.panel { margin-block: 4rem 2rem; }
-.panel .text { margin-top: 1rem; }
-.photo { max-width: 32rem; }
-.photo img { width: 100%; height: auto; }
 
 /* Softly rounded photos. Backgrounds, edge-to-edge photos (Bar page) and the ticket boxes stay square. */
 .pillars li, .bar-section .inset, .collage img, .event-photo, .rooms img, .map img, .about-photos img, .carousel .frame { border-radius: .375rem; }
