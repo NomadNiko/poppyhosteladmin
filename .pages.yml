@@ -3,7 +3,7 @@ media:
     label: Site photos
     input: src/assets/site
     output: ../assets/site
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, ico]
     rename: safe
   - name: blog
     label: Blog photos
