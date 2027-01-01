@@ -214,13 +214,13 @@ events:
           text: "Our fullest tour, with seven stops: the White Buddha, Yun Lai Viewpoint, the Chinese Village, Pam Bok Waterfall, a coffee stop, the Bamboo Bridge and Pai Canyon."
           url: /events/half-day-tour/
         - name: Tournament Night
-          time: Night
+          time: "8pm to 10pm"
           text: "Compete at pool, table football and beer pong. Pool is 200 THB to enter and the winner takes 50%."
           url: /events/tournament-night/
     - day: Sunday
       events:
         - name: Lod Cave Tour
-          time: "12:45pm to 7pm"
+          time: "10am to 3.30pm or 3pm to 7.30pm"
           text: "Explore the caverns of Lod Cave with a guide, riding a bamboo raft when river levels allow. Then it's on to the Sai Ngam hot spring, the Kiew Lom viewpoint and the sunset."
           url: /events/lod-cave-tour/
         - name: Poppy Pub Crawl

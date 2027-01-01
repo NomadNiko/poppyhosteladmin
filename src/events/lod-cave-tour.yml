@@ -1,6 +1,6 @@
 title: Lod Cave Tour
 kind: day
-description: Lod Cave Tour with Poppy Hostel in Pai, every Sunday, 12:45pm to 7pm.
+description: Lod Cave Tour with Poppy Hostel in Pai, every Sunday, 10am to 3.30pm or 3pm to 7.30pm.
 picture: ../assets/site/lod-cave-rafts.jpg
 infoTitle: About this tour
 price: ""
@@ -12,7 +12,7 @@ details:
   - label: Day
     text: Sunday
   - label: Time
-    text: 12:45pm to 7pm
+    text: 10am to 3.30pm or 3pm to 7.30pm
   - label: Stops
     text: Lod Cave, Sai Ngam hot spring, Kiew Lom viewpoint and a sunset stop
 photoFocus: middle
