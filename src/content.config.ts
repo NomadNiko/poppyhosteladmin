@@ -69,6 +69,9 @@ const home = defineCollection({
         title: text,
         text,
         sizes,
+        board: photo,
+        boardTitle: text,
+        boardText: text,
         days: list(
           z.object({ day: text, events: list(z.object({ name: text, time: text, text, url: plain })) }),
         ),

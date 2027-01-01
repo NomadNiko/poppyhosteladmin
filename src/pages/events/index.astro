@@ -1,4 +1,5 @@
 ---
+import { getImage, Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { pictureCredits, pictureFor } from '../../utils/eventPictures';
 import { textSizes } from '../../utils/textSizes';
@@ -10,6 +11,7 @@ import WeekBoard from '../../components/WeekBoard.astro';
 
 const { events, tubing, closing } = (await getEntry('home', 'home'))!.data;
 const photo = tubing.photos.filter((p) => p.image)[1] ?? { image: pictureFor('/events/tipsy-tubing/'), alt: '' };
+const full = events.board && (await getImage({ src: events.board, width: Math.min(3200, events.board.width), format: 'webp', quality: 70 }));
 ---
 <Base title="What’s on this week | Poppy Hostel, Pai" description="What’s on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more." credits={pictureCredits(events.days)}>
   <PageHero title={events.title || 'Events'} text={events.text} image={photo.image} alt={photo.alt} focus="50% 70%" headingSizes={events.sizes}>
@@ -18,5 +20,22 @@ const photo = tubing.photos.filter((p) => p.image)[1] ?? { image: pictureFor('/e
   <section class="wrap" aria-label="The week" style={textSizes(events.sizes)}>
     <WeekBoard days={events.days} />
   </section>
+  {events.board && full && (
+    <section class="chalk" id="board" aria-labelledby="board-title" style={textSizes(events.sizes)}>
+      <div class="wrap">
+        <div class="chalk-head">
+          <h2 id="board-title">{events.boardTitle || 'The events board'}</h2>
+          {events.boardText && <p>{events.boardText}</p>}
+          <a class="button green" href={full.src} target="_blank" rel="noopener">Open full size</a>
+        </div>
+        <p class="swipe">Swipe the board to see the whole week.</p>
+        <div class="chalk-scroll" tabindex="0" role="group" aria-label="Events board picture">
+          <a href={full.src} target="_blank" rel="noopener">
+            <Image src={events.board} alt="Poppy Hostel’s chalk events board, showing daytime and evening events from Monday to Sunday" widths={[960, 1440, 1920, 2560, 3200]} sizes="(max-width: 900px) 900px, 1600px" quality={70} />
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
   <Closing buttons={[...closing.buttons.filter((b) => b.color === 'green'), { label: 'See the dorms', url: '/hostel/', color: 'secondary' }]} />
 </Base>

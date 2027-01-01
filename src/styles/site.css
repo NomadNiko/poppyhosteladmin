@@ -293,6 +293,24 @@ main > .tubing { margin-top: 0; padding-block: 6rem; }
 .week-band { padding-block: 6rem; background: var(--tint); }
 main > .week-band { margin-top: 0; }
 
+/* The chalk events board, on the Events page. Its background matches the board, in both themes. */
+.chalk { padding-block: 5rem; background: #1c1c1e; color: #fff; }
+.chalk-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .5rem 2rem; margin-bottom: 2rem; }
+.chalk-head h2 { grid-column: 1; }
+.chalk-head p { grid-column: 1; color: #e3e6f7; }
+.chalk-head .button { grid-column: 2; grid-row: 1 / span 2; }
+.chalk-scroll img { display: block; width: 100%; height: auto; }
+.chalk .swipe { display: none; }
+@media (max-width: 900px) {
+  .chalk { padding-block: 4rem; }
+  .chalk-head { display: block; }
+  .chalk-head .button { margin-top: 1rem; }
+  .chalk .swipe { display: block; margin-bottom: .75rem; color: #e3e6f7; font-size: .875rem; }
+  /* Wide enough to read the chalk; swipe sideways for the rest of the week. */
+  .chalk-scroll { overflow-x: auto; margin-inline: calc(-1 * var(--side)); }
+  .chalk-scroll a { display: block; width: 900px; }
+}
+
 /* Reviews */
 .reviews { padding-block: 6rem; background: var(--tint); }
 .reviews .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; }

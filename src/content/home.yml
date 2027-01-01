@@ -153,6 +153,9 @@ events:
   eyebrow: Every week at Poppy
   title: What's on this week
   text: A tour or tubing by day, a party by night. Every day.
+  board: ../assets/site/poppy-events-board.jpg
+  boardTitle: The week in chalk
+  boardText: Our events board, all seven days at a glance. Open it full size to read the details.
   days:
     - day: Monday
       events:
