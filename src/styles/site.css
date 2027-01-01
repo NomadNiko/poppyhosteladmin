@@ -108,6 +108,7 @@ h2 + *, .label + h2 { margin-top: .5rem; }
 .menu { display: flex; align-items: center; gap: 1.25rem; min-height: 4.5rem; }
 .logo { color: #74ff51; font: 400 1.75rem/1.25 var(--brand); text-decoration: none; white-space: nowrap; }
 .logo img { width: auto; height: 2.75rem; }
+@media (min-width: 961px) { .site-header .logo { font-size: 2.5rem; } }
 .menu nav { margin-left: auto; }
 .menu ul { display: flex; align-items: center; gap: 2rem; }
 .menu li a { display: block; padding: .75rem 0; font-size: .9375rem; font-weight: 600; text-decoration: none; }
