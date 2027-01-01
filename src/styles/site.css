@@ -491,8 +491,8 @@ main > .fact-strip { margin-top: 0; background: var(--green); color: var(--navy)
 .photo img { width: 100%; height: auto; }
 
 /* Home page only (the page with .hero): softly rounded boxes and photos. Full-width bands stay square. */
-main:has(> .hero) :is(.book-card, .pillars li, .bar-section .inset, .collage img, .event-photo, .rooms img, .map img) { border-radius: .75rem; }
-main:has(> .hero) :is(.next-part img, .map-pin, .map-street) { border-radius: .5rem; }
+main:has(> .hero) :is(.book-card, .pillars li, .bar-section .inset, .collage img, .event-photo, .rooms img, .map img) { border-radius: .375rem; }
+main:has(> .hero) :is(.next-part img, .map-pin, .map-street) { border-radius: .25rem; }
 
 @media (max-width: 1100px) {
   :root { --side: 2.5rem; --gap: 5.5rem; --h2: 2.75rem; }
@@ -620,7 +620,7 @@ main:has(> .hero) :is(.next-part img, .map-pin, .map-street) { border-radius: .5
   .room-jump em { display: none; }
 
   .reviews ul { display: flex; gap: 1rem; margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); }
-  .reviews li, .reviews li:first-child { flex: 0 0 85%; scroll-snap-align: start; padding: 1.25rem; border: 0; border-radius: .75rem; background: var(--card); }
+  .reviews li, .reviews li:first-child { flex: 0 0 85%; scroll-snap-align: start; padding: 1.25rem; border: 0; border-radius: .375rem; background: var(--card); }
 
   .tickets.two, .extras-part, .shot .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .ticket .price { font-size: calc(4rem * var(--title)); }
