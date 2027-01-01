@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import HostelData from '../components/HostelData.astro';
 import Image from '../components/SiteImage.astro';
 import { quality, sizes, widths } from '../utils/images';
 import { pageFor } from '../utils/eventPictures';
@@ -16,6 +17,7 @@ const { data: hostel } = (await getEntry('hostel', 'hostel'))!;
 const book = welcome.actions.find((b) => b.color === 'green');
 ---
 <Base title="Poppy Bar | Karaoke, pool and nightlife in Pai" description={data.description} image={data.image} imageAlt={data.imageAlt}>
+  <HostelData slot="head" page="bar" />
   <PageHero title={data.title} text={data.intro} image={data.image} alt={data.imageAlt} focus="50% 30%">
     <div class="hours"><p>{data.hoursLabel}</p><p>{data.hours}</p></div>
     <Buttons buttons={[{ label: "See what’s happening", url: '#nights', color: 'green' }, { label: 'Get directions', url: '/#location', color: 'secondary' }]} />

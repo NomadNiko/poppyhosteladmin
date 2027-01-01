@@ -1,20 +1,63 @@
 ---
-// Facts about the hostel for search engines. Goes in the page head.
-// `policies` adds check-in, check-out and pets: only for the Hostel page, where visitors can read them too.
+// Facts about the hostel and bar for search engines. Goes in the page head.
+// `page` is 'home', 'hostel' or 'bar'. Each only states what visitors can read on that page.
+import { getImage } from 'astro:assets';
 import { getEntry } from 'astro:content';
-const { policies = false } = Astro.props;
-const { seo, location, social } = (await getEntry('home', 'home'))!.data;
+const { page = 'home' } = Astro.props;
+const { seo, welcome, location, social } = (await getEntry('home', 'home'))!.data;
+const { data: bar } = (await getEntry('bar', 'bar'))!;
 const home = new URL('/', Astro.site).href;
-const data = {
-  '@context': 'https://schema.org',
+
+const photo = async (src: ImageMetadata | undefined) =>
+  src && new URL((await getImage({ src, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src, home).href;
+
+// "Street, Town, Region 12345, Country" in the CMS; anything else is passed on as written.
+const parts = location.address.match(/^(.+), ([^,]+), ([^,\d]+) (\d{5}), ([^,]+)$/);
+const address = parts
+  ? { '@type': 'PostalAddress', streetAddress: parts[1], addressLocality: parts[2], addressRegion: parts[3], postalCode: parts[4], addressCountry: parts[5] === 'Thailand' ? 'TH' : parts[5] }
+  : location.address;
+const point = decodeURIComponent(location.directionsUrl).match(/destination=(-?[\d.]+),(-?[\d.]+)/);
+const place = { address, ...(point && { geo: { '@type': 'GeoCoordinates', latitude: +point[1], longitude: +point[2] } }) };
+
+const email = social.find((s) => s.url.startsWith('mailto:'))?.url.slice(7);
+const sameAs = social.filter((s) => s.url.startsWith('http')).map((s) => s.url);
+
+// "5pm to 1am" in the CMS becomes 17:00 and 01:00.
+const hours = [...bar.hours.matchAll(/(\d{1,2})(?:[:.](\d\d))?\s*(am|pm)/gi)].map(([, h, m = '00', half]) =>
+  `${String((+h % 12) + (half.toLowerCase() === 'pm' ? 12 : 0)).padStart(2, '0')}:${m}`);
+
+const hostel = {
   '@type': 'Hostel',
   '@id': `${home}#hostel`,
   name: 'Poppy Hostel',
   url: home,
   description: seo.description,
-  address: location.address,
-  sameAs: social.filter((s) => s.url.startsWith('http')).map((s) => s.url),
-  ...(policies && { checkinTime: '17:00', checkoutTime: '13:00', petsAllowed: false }),
+  image: await photo(welcome.image),
+  ...place,
+  email,
+  sameAs,
+  ...(page === 'hostel' && { checkinTime: '17:00', checkoutTime: '13:00', petsAllowed: false }),
 };
+const site = { '@type': 'WebSite', '@id': `${home}#website`, name: 'Poppy Hostel', url: home, publisher: { '@id': `${home}#hostel` } };
+const barData = {
+  '@type': 'BarOrPub',
+  '@id': `${home}bar/#bar`,
+  name: bar.title,
+  url: `${home}bar/`,
+  description: bar.description,
+  image: await photo(bar.image),
+  ...place,
+  email,
+  sameAs,
+  ...(hours.length === 2 && {
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: hours[0],
+      closes: hours[1],
+    },
+  }),
+};
+const graph = { home: [site, hostel], hostel: [hostel], bar: [barData] }[page as 'home' | 'hostel' | 'bar'];
 ---
-<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />

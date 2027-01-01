@@ -1,5 +1,5 @@
 ---
-title: Stay at Poppy
+title: Stay at Poppy Hostel
 intro: We are a social and relaxed hostel by day and a party hostel and bar by night, for young backpackers who want to sleep close to Pai's nightlife.
 heroImage: ../assets/site/hostel-front.jpg
 heroAlt: The front of Poppy Hostel and its bar at night

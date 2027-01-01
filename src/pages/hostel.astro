@@ -26,7 +26,7 @@ const showBooking = booking.show && booking.propertyCode;
 const book = welcome.actions.find((b) => b.color === 'green');
 ---
 <Base title="Dorms, facilities and house rules | Poppy Hostel, Pai" description={description} image={heroImage} imageAlt={heroAlt}>
-  <Fragment slot="head">{showBooking && <CloudbedsLoader />}<HostelData policies /></Fragment>
+  <Fragment slot="head">{showBooking && <CloudbedsLoader />}<HostelData page="hostel" /></Fragment>
 
   <PageHero title={title} text={intro} image={heroImage} alt={heroAlt} headingSizes={headingSizes} focus="50% 66%">
     <Buttons buttons={[...(book ? [book] : []), { label: 'Know before you book', url: '#rules', color: 'secondary' }]} track="book_now_hostel" />
