@@ -1,5 +1,8 @@
 ---
 import '../styles/site.css';
+// Uploaded in the CMS, under Site photos > icons. Keep these file names when replacing them.
+import icon from '../assets/site/icons/favicon.ico?url';
+import touchIcon from '../assets/site/icons/apple-touch-icon.png?url';
 import Fonts from '../components/Fonts.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -20,7 +23,8 @@ const url = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={icon} sizes="any" />
+    <link rel="apple-touch-icon" href={touchIcon} />
     {url && <link rel="canonical" href={url} />}
     {url && <meta property="og:url" content={url} />}
     {Astro.site && <meta property="og:image" content={new URL('/card.jpg', Astro.site)} />}
