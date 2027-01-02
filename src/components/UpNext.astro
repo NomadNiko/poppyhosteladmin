@@ -11,7 +11,7 @@ const list = days.flatMap((d) => d.events.map((event) => ({ day: d.day, event })
     <h3 class="label">On today</h3>
     {days.map((d, i) => (
       <div class="day-events" data-today={d.day} hidden={i !== 0}>
-        {d.events.map((event) => <EventCard event={event} heading={4} />)}
+        {d.events.map((event) => <EventCard event={event} on={d.day} heading={4} />)}
       </div>
     ))}
   </div>
@@ -23,7 +23,7 @@ const list = days.flatMap((d) => d.events.map((event) => ({ day: d.day, event })
           {pictureFor(event.url) && <Image src={pictureFor(event.url)!} alt={pictureAlt(event.url)} widths={[120, 240]} sizes="96px" loading="lazy" />}
           <div>
             <p class="event-time">{day} · {event.time}</p>
-            <h4><a href={event.url}>{event.name}</a></h4>
+            <h4><a href={event.url}>{event.name}<span class="unseen"> coming up on {day}</span></a></h4>
           </div>
         </li>
       ))}

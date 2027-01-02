@@ -19,10 +19,10 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       <div class="room-info">
         {room.tag && <p class="label">{room.tag}</p>}
         <Name class="room-name">{room.name}</Name>
-        <p class="occupancy"><strong>{room.beds}</strong> <span>bed mixed dorm</span></p>
+        <p class="occupancy"><span class="beds">{room.beds}</span> <span>bed mixed dorm</span></p>
         {room.price && <p class="room-price">{room.price}</p>}
         <ul class="ticks">{room.facts.filter(Boolean).map((fact) => <li>{fact}</li>)}</ul>
-        <a class="button green" href={book} data-track="room_select" aria-label={`Check availability: ${room.name}`}>Check availability</a>
+        <a class="button green" href={book} data-track="room_select">Check availability<span class="unseen">: {room.name}</span></a>
       </div>
     </li>
   ))}

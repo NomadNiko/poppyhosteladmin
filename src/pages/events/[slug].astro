@@ -78,7 +78,7 @@ const daysFor = (link: string) => events.days.filter((d) => d.events.some((e) =>
     <section class="wrap extras-part">
       <div><h2>{data.extrasTitle}</h2><Text text={data.extrasText} /></div>
       <ul class="extras">
-        {data.extras.map((e) => <li><span>{e.name}</span> <strong>{e.price}</strong></li>)}
+        {data.extras.map((e) => <li><span>{e.name}</span> <span class="cost">{e.price}</span></li>)}
       </ul>
     </section>
   )}

@@ -18,21 +18,26 @@ welcome:
       color: secondary
   buttons:
     - label: Hostel
+      footerLabel: Dorms and facilities
       url: /hostel/
       color: secondary
     - label: Bar
+      footerLabel: Poppy Bar
       url: /bar/
       color: secondary
     - label: Events
+      footerLabel: Weekly events
       url: /events/
       color: secondary
     - label: Tipsy Tubing
+      footerLabel: Tubing tickets
       url: /events/tipsy-tubing/
       color: secondary
     - label: Instagram
       url: https://www.instagram.com/poppyhostelbar
       color: secondary
     - label: Book Now
+      footerLabel: Book online
       url: https://us2.cloudbeds.com/en/reservation/sxlQ4Z?currency=thb
       color: green
   image: ../assets/site/hostel-front.jpg
@@ -45,13 +50,13 @@ pillars:
     image: ../assets/site/dorm-pods.jpg
     alt: Dorm with two levels of curtained sleeping pods, lockers and a balcony door
   - title: Play
-    text: Karaoke, pool, games and nights that run until 1am.
+    text: "Play hard: karaoke, pool, games and nights that run until 1am."
     url: /bar/
     linkLabel: Meet Poppy Bar
     image: ../assets/site/bar-karaoke-crowd.jpg
     alt: Two people singing karaoke above a crowd in pink and green light
   - title: Explore
-    text: Tipsy Tubing, tours around Pai and something on every day.
+    text: Experience Tipsy Tubing, tours around Pai and something on every day.
     url: /events/
     linkLabel: See what's on
     image: ../assets/site/tipsey tubing/img-20261208-151021.jpg
@@ -152,7 +157,7 @@ events:
     text: Normal
   eyebrow: Every week at Poppy
   title: What's on this week
-  text: A tour or tubing by day, a party by night. Every day.
+  text: "Here's what's on this week: a tour or tubing by day, a party by night. Every day."
   board: ../assets/site/poppy-events-board.jpg
   boardTitle: The week in chalk
   boardText: Our events board, all seven days at a glance. Open it full size to read the details.
@@ -254,7 +259,7 @@ location:
 closing:
   title: Your Pai Adventure Starts Here.
   buttons:
-    - label: Book your stay
+    - label: Book your bed
       url: https://us2.cloudbeds.com/en/reservation/sxlQ4Z?currency=thb
       color: green
     - label: Check out our events

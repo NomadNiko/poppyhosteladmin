@@ -42,7 +42,11 @@ content:
             label: Menu links (green ones show as a button)
             type: object
             list: { collapsible: { summary: '{label}' } }
-            fields: *buttons
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: footerLabel, label: Label in the footer, type: string, description: If empty, the label above is used. }
+              - { name: url, label: Link, type: string }
+              - { name: color, label: Color, type: select, default: secondary, options: { values: [green, secondary] } }
           - { name: image, label: Photo, type: image, options: { media: site } }
           - { name: imageAlt, label: Photo description, type: string, description: Read out by screen readers. }
       - name: pillars

@@ -20,8 +20,8 @@ const groups = (events: { url: string }[]) =>
       <div class="day-events">
         {groups(d.events).map((g) => (
           <div>
-            <h3 class="label">{g.kind === 'day' ? 'By day' : 'By night'}</h3>
-            {g.events.map((event) => <EventCard event={event} heading={4} />)}
+            <h3 class="label">{g.kind === 'day' ? 'By day' : 'By night'}<span class="unseen"> on {d.day}</span></h3>
+            {g.events.map((event) => <EventCard event={event} on={d.day} heading={4} />)}
           </div>
         ))}
       </div>

@@ -40,7 +40,7 @@ const book = welcome.actions.find((b) => b.color === 'green');
       <div><Text text={accommodation.text} /></div>
     </div>
     <ul class="room-jump">
-      {accommodation.rooms.map((r) => <li><a href={`#${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}><strong>{r.beds}</strong><span>{r.name}<em>{r.tag}</em></span></a></li>)}
+      {accommodation.rooms.map((r) => <li><a href={`#${r.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}><span class="beds">{r.beds}</span><span>{r.name}<em>{r.tag}</em></span></a></li>)}
     </ul>
     <Rooms feature />
   </section>

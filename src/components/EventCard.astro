@@ -3,7 +3,8 @@
 import Image from './SiteImage.astro';
 import { widths, quality, sizes } from '../utils/images';
 import { pictureAlt, pictureFor, pageFor } from '../utils/eventPictures';
-const { event, day = '', heading = 3 } = Astro.props;
+// on: the day, added to the link for screen readers, so repeated events can be told apart.
+const { event, day = '', on = day, heading = 3 } = Astro.props;
 const picture = pictureFor(event.url);
 const page = pageFor(event.url);
 const kind = page?.kind ?? 'night';
@@ -19,7 +20,7 @@ const Name = `h${heading}`;
   )}
   <div class="event-info">
     <p class="event-time">{day && <>{day}<span aria-hidden="true"> · </span></>}{event.time}</p>
-    <Name class="event-name">{event.url ? <a href={event.url}>{event.name}</a> : event.name}</Name>
+    <Name class="event-name">{event.url ? <a href={event.url}>{event.name}{on && <span class="unseen"> on {on}</span>}</a> : event.name}</Name>
     {event.text && <p class="text">{event.text}</p>}
     {page?.price && <p class="event-price">{page.price}</p>}
   </div>

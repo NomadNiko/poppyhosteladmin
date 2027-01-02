@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 const { credits = [] } = Astro.props;
 const { welcome, location, social } = (await getEntry('home', 'home'))!.data;
 const shown = [...new Map(credits.map((p) => [p.credit, p])).values()];
-const names = { x: 'X', facebook: 'Facebook', instagram: 'Instagram', email: 'Email' };
+const names = { x: 'X', facebook: 'Facebook', instagram: 'Poppy Hostel on Instagram', email: 'Email' };
 // An icon without an address yet is left out, so no link leads nowhere.
 const links = social.filter((s) => s.url !== '#');
 const email = links.find((s) => s.icon === 'email')?.url.replace('mailto:', '');
@@ -19,8 +19,8 @@ const email = links.find((s) => s.icon === 'email')?.url.replace('mailto:', '');
     </div>
     <nav aria-label="Footer">
       <ul>
-        {welcome.buttons.filter((b) => b.label && b.url.startsWith('/')).map((b) => <li><a href={b.url}>{b.label}</a></li>)}
-        {welcome.buttons.filter((b) => b.color === 'green').map((b) => <li><a href={b.url} data-track="book_now_footer">{b.label}</a></li>)}
+        {welcome.buttons.filter((b) => b.label && b.url.startsWith('/')).map((b) => <li><a href={b.url}>{b.footerLabel || b.label}</a></li>)}
+        {welcome.buttons.filter((b) => b.color === 'green').map((b) => <li><a href={b.url} data-track="book_now_footer">{b.footerLabel || b.label}</a></li>)}
       </ul>
     </nav>
     <ul class="social">

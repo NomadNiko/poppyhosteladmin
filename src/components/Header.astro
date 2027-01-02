@@ -31,7 +31,7 @@ const book = menu.filter((b) => b.color === 'green');
   </div>
 </header>
 {/* Phones: stays at the bottom of the screen once the menu has scrolled away. */}
-{book.length > 0 && <div class="book-bar" role="region" aria-label="Book a room" hidden><a class="button green" href={book[0].url} data-track="book_now_bar">Book your stay</a></div>}
+{book.length > 0 && <div class="book-bar" role="region" aria-label="Book a room" hidden><a class="button green" href={book[0].url} data-track="book_now_bar">Book a bed</a></div>}
 <script>
   // Phone menu: opens from the three-line button; closes on a choice, Escape or a tap elsewhere.
   const nav = document.querySelector<HTMLElement>('.menu')!;

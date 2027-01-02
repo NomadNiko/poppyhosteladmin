@@ -23,6 +23,8 @@ const buttons = list(
     url: link,
     // Green for main actions; anything else is the outlined style.
     color: plain.transform((v) => (v === 'green' || !v ? 'green' : 'secondary')),
+    // Menu links only: different wording for the same link in the footer.
+    footerLabel: text,
   }),
 )
 
