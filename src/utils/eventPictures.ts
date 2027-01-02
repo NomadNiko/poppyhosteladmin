@@ -15,6 +15,17 @@ export const pictureAlt = (url: string) => {
   return page?.photos.find((p) => p.image?.src === pictureFor(url)?.src)?.alt || page?.title || '';
 };
 
+// Every photo of an event, starting with the one used for it elsewhere.
+export const photosFor = (url: string) => {
+  const page = pageFor(url);
+  const main = pictureFor(url);
+  if (!page || !main) return [];
+  const photos = page.photos.filter((p) => p.image);
+  const first = photos.find((p) => p.image!.src === main.src);
+  return [{ ...first, image: main }, ...photos.filter((p) => p !== first)]
+    .map((p) => ({ ...p, image: p.image!, alt: p.alt || page.title }));
+};
+
 // Table pictures taken by other people, whose credit goes in the footer.
 export const pictureCredits = (days: { events: { url: string }[] }[]) =>
   days.flatMap((d) => d.events).flatMap(({ url }) => {

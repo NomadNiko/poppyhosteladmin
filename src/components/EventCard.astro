@@ -1,20 +1,22 @@
 ---
 // One event, the same everywhere on the site. The picture, type and price come from the event's own page.
 import Image from './SiteImage.astro';
+import EventPhotos from './EventPhotos.astro';
 import { widths, quality, sizes } from '../utils/images';
 import { pictureAlt, pictureFor, pageFor } from '../utils/eventPictures';
 // on: the day, added to the link for screen readers, so repeated events can be told apart.
-const { event, day = '', on = day, heading = 3 } = Astro.props;
+// swipe: show all the event's photos to swipe through; then only the event's name is a link.
+const { event, day = '', on = day, heading = 3, swipe = false } = Astro.props;
 const picture = pictureFor(event.url);
 const page = pageFor(event.url);
 const kind = page?.kind ?? 'night';
 const focus = { top: '30%', middle: '45%', bottom: '68%' }[page?.photoFocus ?? 'middle'];
 const Name = `h${heading}`;
 ---
-<article class:list={['event-card', kind === 'day' ? 'daytime' : 'evening']}>
+<article class:list={['event-card', kind === 'day' ? 'daytime' : 'evening', { swipe }]}>
   {picture && (
     <div class="event-photo">
-      <Image src={picture} alt={pictureAlt(event.url)} style={`object-position: 50% ${focus}`} widths={widths} quality={quality} sizes={sizes(100 * Math.max(1, picture.width / picture.height / 1.5), 560 * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />
+      {swipe ? <EventPhotos url={event.url} label={on ? `${event.name} on ${on}` : event.name} focus={focus} /> : <Image src={picture} alt={pictureAlt(event.url)} style={`object-position: 50% ${focus}`} widths={widths} quality={quality} sizes={sizes(100 * Math.max(1, picture.width / picture.height / 1.5), 560 * Math.max(1, picture.width / picture.height / 1.5))} loading="lazy" />}
       <p class="kind">{kind === 'day' ? 'Daytime' : 'Evening'}</p>
     </div>
   )}

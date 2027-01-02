@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import Image from '../../components/SiteImage.astro';
 import { getEntry } from 'astro:content';
-import { pictureCredits, pictureFor } from '../../utils/eventPictures';
+import { photosFor, pictureFor } from '../../utils/eventPictures';
 import { textSizes } from '../../utils/textSizes';
 import Base from '../../layouts/Base.astro';
 import Buttons from '../../components/Buttons.astro';
@@ -14,7 +14,7 @@ const { events, tubing, closing } = (await getEntry('home', 'home'))!.data;
 const photo = tubing.photos.filter((p) => p.image)[1] ?? { image: pictureFor('/events/tipsy-tubing/'), alt: '' };
 const full = events.board && (await getImage({ src: events.board, width: Math.min(3200, events.board.width), format: 'webp', quality: 70 }));
 ---
-<Base title="Weekly events in Pai | Poppy Hostel & Bar" image={photo.image} imageAlt={photo.alt} description="What’s on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more." credits={pictureCredits(events.days)}>
+<Base title="Weekly events in Pai | Poppy Hostel & Bar" image={photo.image} imageAlt={photo.alt} description="What’s on every day and night of the week at Poppy Hostel and Bar in Pai: tours, Tipsy Tubing, karaoke, pub quiz and more." credits={events.days.flatMap((d) => d.events).flatMap((e) => photosFor(e.url)).filter((p) => p.credit)}>
   <PageHero title={events.title || 'Events'} text={events.text} image={photo.image} alt={photo.alt} focus="50% 70%" headingSizes={events.sizes}>
     <Buttons buttons={[{ label: 'Explore Tipsy Tubing', url: '/events/tipsy-tubing/', color: 'green' }]} track="tipsy_tubing_cta" />
   </PageHero>
