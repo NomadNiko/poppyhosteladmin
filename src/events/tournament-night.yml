@@ -2,7 +2,7 @@ title: Tournament Night
 kind: night
 price: 200 THB pool entry
 description: Pool, table football and beer pong tournaments at Poppy Hostel in Pai, every Saturday, 8pm to 10pm. Play one or play them all.
-picture: ../assets/site/bar-pool-table.jpg
+picture: ../assets/site/pool/bar-pool-table.jpg
 infoTitle: About this night
 intro: Every Saturday is tournament night, with three tournaments to enter. Play one or play them all.
 details:
@@ -16,8 +16,14 @@ details:
     text: 200 THB to enter, winner takes 50%
 photoFocus: middle
 photos:
-  - image: ../assets/site/bar-pool-table.jpg
+  - image: ../assets/site/pool/bar-pool-table.jpg
     alt: Pool table beside the dance floor at Poppy Bar
+  - image: ../assets/site/pool/pool-games-2.jpg
+    alt: Player holding a cue beside a pool table mid-game, with a second table behind
+  - image: ../assets/site/pool/9-foot-pool-table.jpg
+    alt: Large pool table with green cloth, beside the chalk events board
+  - image: ../assets/site/pool/bar-01-b.jpg
+    alt: Pool table in the morning sun, with the bar behind
 headingSizes:
   title: Normal
 infoSizes:

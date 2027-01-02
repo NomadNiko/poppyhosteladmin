@@ -123,7 +123,7 @@ bar:
   photos:
     - image: ../assets/site/bar-counter.jpg
       alt: Smiling guests with drinks at Poppy Bar under woven lamps
-    - image: ../assets/site/bar-pool-table.jpg
+    - image: ../assets/site/pool/bar-pool-table.jpg
       alt: Pool table beside the dance floor, with the Easy as Pai shot and country scoreboard on a chalkboard
 tubing:
   eyebrow: Tuesdays and Fridays
